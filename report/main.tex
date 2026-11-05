@@ -1,0 +1,92 @@
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[font=small,skip=3pt]{caption}
+\usepackage{microtype}
+\usepackage{pifont}
+\newcommand{\yes}{\ding{51}}
+\newcommand{\no}{\ding{55}}
+\newcommand{\nonote}[1]{\begin{tabular}[t]{@{}c@{}}\no\\[-2pt]{\scriptsize #1}\end{tabular}}
+\usepackage{array}
+\usepackage{float}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Items still to be confirmed by a teammate.
+\newcommand{\confirm}[1]{\textcolor{red}{[confirm: #1]}}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+\begin{document}
+\raggedbottom
+
+\date{}
+
+\title{\Large \bf Heat-Aware EV Trip Planning\\[2pt]\large CS 220 course project report}
+
+\author{
+{\rm Turki Alsuhaibani}\\
+KAUST
+\and
+{\rm Mohammed Balkhair}\\
+KAUST
+}
+
+\maketitle
+
+%-------------------------------------------------------------------------------
+\section{Introduction}
+%-------------------------------------------------------------------------------
+An electric vehicle's (EV's) range, the distance it can drive on one charge, is not a fixed number: it depends on the weather. In hot weather the car spends part of its battery on air-conditioning the cabin and cooling the battery, so every kilometre costs more energy and the car goes less far on the same charge. Measurements on more than 3,000 real trips in Kuwait show this drop in range as the temperature rises~\cite{hamwi2022kuwait}. Heat also hurts charging: fast chargers deliver less power to a hot battery, so a stop takes longer~\cite{hbku_fastcharger}.
+
+Both effects change through the day, because the temperature does. Consider an EV driving from Riyadh to Jeddah in summer, a trip of about 950\,km that needs several charging stops. When should it leave, at which chargers should it stop, how much should it charge at each, and is it worth waiting at a charger for a cooler hour? A departure in the afternoon heat may need an extra stop and longer charging, while a later departure may arrive sooner overall. We want an algorithm that answers these questions together: given the hourly temperature along the road, it finds the departure time, the charging stops and any waiting that make the EV arrive as early as possible. Today's trip planners use one fixed energy use per kilometre and one fixed charging speed, so they cannot see that the hour of travel changes the trip. This matters most where EVs are now spreading fastest: hot regions such as the Gulf, India, Australia, the US Southwest and southern Europe.
+
+\textbf{Problem statement.} We study single-vehicle intercity trip planning for an EV in a hot climate. The \emph{inputs} are a road graph $G=(V,E)$ whose charging vertices $C\subseteq V$ are DC fast chargers; a vehicle model with battery capacity $B$, a driving-energy function and a charging curve; a trip with origin $s$, destination $d$, departure time $t_0$ and starting charge $b_0$; and an hourly temperature forecast $T(v,t)$ along the corridor. The \emph{output} is one plan: the route, the chargers to stop at and how much to charge at each, and how long to \emph{wait} at the start or at a stop, together with the arrival time. The battery must stay within $[0,B]$ throughout, and the objective is to minimize the total trip time, driving plus charging plus waiting.
+
+\textbf{Who needs it.}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item \emph{EV drivers} in hot regions, to know whether they can reach the next charger and when it is best to leave.
+\item \emph{Navigation and trip-planning apps}, to give routes and charging stops that account for the temperature instead of a fixed range.
+\end{itemize}
+
+\textbf{Research question.} What is the fastest feasible EV trip plan when heat changes driving energy and charging speed hour by hour, and how much do today's planning assumptions cost in summer?
+
+%-------------------------------------------------------------------------------
+\section{Related Work}
+%-------------------------------------------------------------------------------
+\textbf{Why existing planners fall short.} Heat changes both sides of the trip, hour by hour. Air-conditioning load raises driving energy~\cite{hamwi2022kuwait}, and battery heat slows fast charging~\cite{hbku_fastcharger}, so the same trip costs a different amount at 2~pm than at 2~am. Planners that treat energy use and charging speed as fixed get the property ``arriving earlier is never worse'' for free. With hourly heat this property fails: reaching a charger in the hottest hour can make the whole trip slower, so a correct planner must treat \emph{waiting as a decision}. The search space also grows to place $\times$ battery $\times$ time of day, so finding the best plan quickly becomes harder. We judge the closest work against the five pieces this requires (Table~\ref{tab:related}): hourly temperature, heat that slows charging, waiting as a decision, an exact search, and a hot-climate setting.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{L{15mm}ccccc L{28mm}}
+\toprule
+Closest work & \shortstack{Hourly\\heat} & \shortstack{Heat$\to$\\charge} & Wait & Exact & Hot & What it solves; \emph{where it stops} \\
+\midrule
+CHArge 2019~\cite{baum2019charge} & \no & \no & \no & \yes & \no & EV route with charging stops. \emph{Energy and charging fixed in time.} \\
+Zhang 2025~\cite{zhang2025longhaul} & \no & \no & \no & \no & \no & Long-haul route and charging. \emph{Heat by place; cold; heuristic.} \\
+Aghalari 2023~\cite{aghalari2023fastcharger} & \no & \yes & \no & \no & \no & Charger siting, fleet routing. \emph{One fixed temperature; cold.} \\
+Refrig.\ EV 2025~\cite{refrigerated2025} & \yes & \no & \yes & ? & ? & Collection route, hourly cooling. \emph{No charging stops.} \\
+TD-EVRPTW 2020~\cite{tdevrptw2020} & \no & \no & \yes & ? & \no & Fleet routing with delayed departure. \emph{Time effects not from heat.} \\
+\bottomrule
+\end{tabular}
+\caption{Closest work against the five pieces the problem requires. \yes: covered; \no: not covered; ?: not stated in the parts we have read \confirm{also Houalef et al.\ 2025}.}
+\label{tab:related}
+\end{table}
+
+\textbf{Exact EV routing.} CHArge~\cite{baum2019charge} is the strongest exact planner: it chooses the route, the stops and how much to charge, with realistic charging curves, and answers queries on country-sized networks in seconds. Because nothing depends on the time of day, it cannot model heat, and its authors list time-varying costs and waiting at stations as future work.
+
+\textbf{Temperature-aware EV routing.} Zhang et al.~\cite{zhang2025longhaul} and Aghalari et al.~\cite{aghalari2023fastcharger} both model temperature, but in cold climates and without time: Zhang averages it per road segment, Aghalari fixes one value per instance. Only Aghalari lets temperature change charging speed, and both use metaheuristics with no optimality guarantee. The refrigerated-routing paper~\cite{refrigerated2025} is the only one with hourly temperature and waiting, but heat drives cargo cooling, and there are no charging stops to plan.
+
+\textbf{Time-dependent routing with waiting.} The TD-EVRPTW preprint~\cite{tdevrptw2020} shows that waiting and delayed departure must be decisions once costs change with time, which hourly heat also causes. Its time-dependence does not come from heat, its charging speed ignores temperature, and it plans a fleet rather than one trip.
+
+\bibliographystyle{plain}
+\bibliography{main}
+
+\end{document}
