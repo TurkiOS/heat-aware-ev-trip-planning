@@ -20,3 +20,7 @@ Build it from the `report/` folder:
 ```bash
 pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
+
+## License
+
+MIT; see [`LICENSE`](LICENSE).
