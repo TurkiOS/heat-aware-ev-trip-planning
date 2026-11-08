@@ -1,0 +1,38 @@
+# Task log
+
+One file per project task: what the task is, its steps, what was done and what is left.
+
+| Task | File | Status |
+| --- | --- | --- |
+| T06 — Code base | [T06-code-base.md](T06-code-base.md) | Done except adding Mohammed, code reading, AI note |
+
+## Template for a new task
+
+Copy this into `docs/Txx-short-name.md` and add a row to the table above.
+
+```markdown
+# Txx — Name
+
+**Status:** to do / in progress / done
+**Last updated:** YYYY-MM-DD
+
+## What it is
+
+One or two sentences from the plan.
+
+**Done when:** the plan's completion check.
+
+## Steps
+
+| # | Step | Status |
+| --- | --- | --- |
+| 1 | ... | ... |
+
+## What was done
+
+- ...
+
+## What is left
+
+- ...
+```
