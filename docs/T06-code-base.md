@@ -1,7 +1,9 @@
 # T06 — Code base
 
-**Status:** done except steps 4–5 (code reading together, AI note if required)
+**Status:** done except step 4 (code reading) and step 5 (AI note, if required)
 **Last updated:** 2026-11-08
+
+Turki is doing Mohammed's part of this task: the clone-and-run check and the code reading.
 
 ## What it is
 
@@ -13,10 +15,10 @@ The project's code base, starting from the working prototype (`planner.py` and t
 
 | # | Step | Status |
 | --- | --- | --- |
-| 1 | Private GitHub repo with `src/`, `data/`, `experiments/`, `figures/`, `tests/`; add Mohammed | Repo and folders done. **Adding Mohammed is still to do** (Settings → Collaborators). |
+| 1 | Private GitHub repo with `src/`, `data/`, `experiments/`, `figures/`, `tests/`; add Mohammed | Repo and folders done. Adding Mohammed as a collaborator is still to do (Settings → Collaborators), so he can work in the repo later. |
 | 2 | Put `planner.py` in `src/` and the three tests in `tests/` | Done |
-| 3 | Run the 300 km example, the 60-graph A* = UCS check and the corridor test | Done; all three pass, also from a fresh clone |
-| 4 | Read the code together: state, actions, h₂, simulator | To do |
+| 3 | Run the 300 km example, the 60-graph A* = UCS check and the corridor test | Done; all three pass, also from a fresh clone of the GitHub repo |
+| 4 | Read the code: state, actions, h₂, simulator | Turki, with [T06-code-walkthrough.md](T06-code-walkthrough.md); to do |
 | 5 | If the course requires it, add a note acknowledging AI help with the prototype | To do: check the course policy |
 
 ## What was done

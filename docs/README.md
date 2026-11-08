@@ -4,7 +4,7 @@ One file per project task: what the task is, its steps, what was done and what i
 
 | Task | File | Status |
 | --- | --- | --- |
-| T06 — Code base | [T06-code-base.md](T06-code-base.md) | Done except adding Mohammed, code reading, AI note |
+| T06 — Code base | [T06-code-base.md](T06-code-base.md), [walkthrough](T06-code-walkthrough.md) | Done except code reading, AI note, adding Mohammed |
 
 ## Template for a new task
 
