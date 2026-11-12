@@ -14,3 +14,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# Copernicus CDS API key (personal, never commit)
+.cdsapirc
