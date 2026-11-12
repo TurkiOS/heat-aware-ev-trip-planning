@@ -24,11 +24,14 @@ hours.
 | `SLOT` | 15 min | Drive and charge times are rounded **up** to slots |
 | `HORIZON_MIN` | 48 h | No plan may last longer |
 
-**`phi(T)`** is a piecewise-linear energy multiplier shaped after Hamwi et al. 2022:
-1.0 at 20–25 °C, 1.13 at 35 °C, 1.22 at 40 °C, 1.30 at 45 °C, and higher in the cold.
+**`phi(T)`** is a piecewise-linear energy multiplier (sourced in T07, see
+[T07-heat-numbers.md](T07-heat-numbers.md)): 1.0 at 20–25 °C, 1.037 at 35 °C, 1.064 at 40 °C,
+1.085 at 44 °C, 1.117 at 50 °C, and 1.089 at 10 °C, 1.177 at 0 °C in the cold.
+(The prototype's placeholder had 1.30 at 45 °C.)
 
 **`charge_power(b, T)`** is 150 kW below 80 %, then tapers linearly to 40 kW at 100 %.
-Above 35 °C it is multiplied by `max(0.5, 1 − 0.03·(T − 35))`, so at 45 °C it is 70 % of normal.
+It is multiplied by `charger_derate(T)`: 1.0 up to 40 °C, falling linearly to 0.51 at 50 °C.
+`set_heat_model(...)` changes these numbers for the sensitivity test and clears the caches.
 
 **`diurnal(t_min, t_max)`** builds `Tfun`: a smooth daily curve, coolest at 05:00 and hottest at
 15:00. Time is minutes since midnight of day 0, so `t = 27*60` means 03:00 the next day.

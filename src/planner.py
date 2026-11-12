@@ -2,7 +2,7 @@
 Prototype of the heat-aware EV trip planner (CS220 project).
 
 State      : (node, battery %, time in minutes)
-Actions    : drive an edge, charge to a target %, wait 30/60/120 min
+Actions    : drive an edge, charge to a target %, wait 15/60/120 min
 Cost       : elapsed time (minutes)
 Goal       : reach the destination with battery >= reserve
 Heat       : driving energy uses phi(T) over the hours you drive;
@@ -18,9 +18,13 @@ import heapq
 import math
 
 # ---------------------------------------------------------------- vehicle
+# Battery size and P_MAX_KW are design choices: a modern long-range EV.
+# BASE_KWH_PER_KM is checked against the Iora & Tribioli 2019 body model
+# (Table 1, p. 5; rolling resistance Eq. 1, p. 3) at 110 km/h and 25 C:
+# 0.177 kWh/km, within 4 % (worked out in docs/T07-heat-numbers.md).
 CAP_KWH = 75.0            # battery capacity
 UNIT = CAP_KWH / 100.0    # kWh per 1 % of battery
-BASE_KWH_PER_KM = 0.17    # energy use at ~25 C
+BASE_KWH_PER_KM = 0.17    # energy use at 110 km/h, 20-25 C
 RESERVE = 10              # % that must remain on arrival anywhere
 P_MAX_KW = 150.0          # fastest charging power anywhere, any temperature
 CHARGE_TARGETS = [50, 60, 70, 80, 90, 100]
@@ -34,10 +38,70 @@ def up(minutes):
     return SLOT * math.ceil(minutes / SLOT - 1e-9)
 
 # ------------------------------------------------------------ heat models
-# phi(T): energy multiplier vs temperature (shape after Hamwi et al. 2022)
-_PHI = [(0, 1.25), (10, 1.12), (15, 1.05), (20, 1.0), (25, 1.0),
-        (30, 1.06), (35, 1.13), (40, 1.22), (45, 1.30), (50, 1.40)]
-PHI_MIN = min(p for _, p in _PHI)
+# Sources (task T07; details and checks in docs/T07-heat-numbers.md):
+#   [Hamwi] Hamwi, Rushby, Mahdy, Bahaj 2022, Energies 15(9):3178.
+#   [Iora]  Iora & Tribioli 2019, World Electric Vehicle Journal 10(1):2.
+#   [HBKU]  Krama, Kamal, Sezer, Bayhan 2026, Energy Conv. & Mgmt: X 31:101960
+#           (abstract only: the full text could not be opened).
+#   [ABB]   ABB Terra 360 UL data sheet, doc. 9AKK108468A2521, p. 2.
+#   [INL]   Idaho National Laboratory, INL/MIS-16-38450 (2013 Nissan Leaf,
+#           DC fast charging at 0, 25 and 50 C), pp. 1-2 and 15-16.
+#   [T04]   Our gap statement on Grading Essentials (Notion).
+#
+# phi(T): driving-energy multiplier at highway speed, 1.0 at 20-25 C.
+#
+# Hot side.  [Hamwi] Table 5 (p. 10) gives the modelled energy intensity of
+# a Chevrolet Bolt in Kuwait by temperature (minimum 130 Wh/km at 22.8 C,
+# p. 8). Those are city trips with speed not recorded (p. 5), so the +37 %
+# they give at 44 C vs 25 C is far above a highway figure; at highway speed
+# the air-conditioning load is a smaller share of the total. [T04] puts the
+# highway penalty at +5..12 % at 44 C vs 25 C. We keep Hamwi's shape and
+# scale it so that phi(44 C) = 1 + HOT_PENALTY_44, the middle of that
+# range. T16's sensitivity test varies HOT_PENALTY_44 via set_heat_model().
+#
+# Cold side.  [Iora] (Eq. 7, p. 6) model the auxiliary load as linear in
+# temperature, 6 kW at -15 C down to 0.2 kW at 20 C (heating only). The
+# extra load over 0.2 kW, divided by the base driving power at V_REF_KMH,
+# gives phi below 20 C. (That car has a resistive heater; heat pumps use
+# less, so this side is conservative. Our winter days are 12-24 C.)
+HOT_PENALTY_44 = 0.085                     # [T04]: +5..12 % at 44 C, midpoint
+_HAMWI_WH_PER_KM = [(25, 131), (30, 139), (35, 153), (40, 168),
+                    (45, 182), (50, 191)]  # [Hamwi] Table 5, p. 10
+AUX_COLD_KW = (-15.0, 6.0)                 # [Iora] Eq. 7: 6 kW at -15 C ...
+AUX_BASE_KW = (20.0, 0.2)                  # ... down to 0.2 kW at 20 C
+V_REF_KMH = 110                            # highway speed phi is defined at
+
+
+def _hamwi_city(T):
+    """Hamwi's Wh/km at T (25-50 C), linear between the Table 5 rows,
+    held at the 50 C value above 50 C."""
+    pts = _HAMWI_WH_PER_KM
+    if T <= pts[0][0]:
+        return pts[0][1]
+    for (t0, e0), (t1, e1) in zip(pts, pts[1:]):
+        if T <= t1:
+            return e0 + (e1 - e0) * (T - t0) / (t1 - t0)
+    return pts[-1][1]
+
+
+def _phi_exact(T, hot_penalty_44):
+    if T > 25:
+        scale = hot_penalty_44 / (_hamwi_city(44) / _hamwi_city(25) - 1.0)
+        return 1.0 + scale * (_hamwi_city(T) / _hamwi_city(25) - 1.0)
+    if T >= 20:
+        return 1.0
+    (tc, pc), (tb, pb) = AUX_COLD_KW, AUX_BASE_KW
+    extra_kw = (pc - pb) * (tb - max(T, tc)) / (tb - tc)
+    return 1.0 + extra_kw / (BASE_KWH_PER_KM * V_REF_KMH)
+
+
+def _build_phi(hot_penalty_44):
+    """phi as a table every 5 C from -15 to 50 C (interpolated in between)."""
+    return [(T, round(_phi_exact(T, hot_penalty_44), 4)) for T in range(-15, 51, 5)]
+
+
+_PHI = _build_phi(HOT_PENALTY_44)
+PHI_MIN = min(p for _, p in _PHI)          # used by h2; must stay a lower bound
 
 
 def phi(T):
@@ -49,15 +113,64 @@ def phi(T):
     return _PHI[-1][1]
 
 
+# Charging power P(b, T) = vehicle curve(b) x charger derating(T).
+#
+# Vehicle side.  Full power below 80 %, then a linear taper to 40 kW at 100 %
+# (prototype curve; P_MAX_KW is our car's limit, a design choice). [INL]
+# fast-charged four Leafs at 0, 25 and 50 C ambient: at 0 C charging was
+# clearly slowest, but at 50 C it was not clearly slower than at 25 C (total
+# times mixed in the first round, slightly faster in the second; pp. 1-2,
+# 15-16). So the vehicle curve does not depend on T in our 12-50 C range.
+#
+# Charger side.  [ABB] p. 2: operating range -35..+55 C, "de-rating
+# characteristic applies from 40 C" (the amount is not given). [HBKU]
+# abstract: an air-cooled DC fast charger in Qatar (15-55 C ambient) derated
+# sharply as its rectifier neared 55 C; the same SoC window took 169 min in
+# extreme summer vs 86 min in winter, i.e. about half the average power
+# (86 / 169 = 0.51). We derate linearly from 1.0 at DERATE_START_C to
+# DERATE_MIN at DERATE_FULL_C and hold it above. DERATE_FULL_C = 50 C is OUR
+# ASSUMPTION for "extreme summer" (the abstract gives no session ambient);
+# T16's sensitivity test varies it.
+TAPER_START = 80                           # % where the vehicle taper starts
+TAPER_END_KW = 40.0                        # kW at 100 %
+DERATE_START_C = 40.0                      # [ABB] p. 2
+DERATE_FULL_C = 50.0                       # assumption, see above
+DERATE_MIN = 86.0 / 169.0                  # [HBKU] abstract: 86 vs 169 min
+
+
+def charger_derate(T):
+    if T <= DERATE_START_C:
+        return 1.0
+    if T >= DERATE_FULL_C:
+        return DERATE_MIN
+    return 1.0 - (1.0 - DERATE_MIN) * (T - DERATE_START_C) / (DERATE_FULL_C - DERATE_START_C)
+
+
 def charge_power(b, T):
-    """kW at battery b % and temperature T: taper above 80 %, derate in heat."""
-    if b < 80:
+    """kW at battery b % and ambient temperature T (never above P_MAX_KW)."""
+    if b < TAPER_START:
         p = P_MAX_KW
     else:
-        p = P_MAX_KW - (P_MAX_KW - 40.0) * (b - 80) / 20.0
-    if T > 35:
-        p *= max(0.5, 1.0 - 0.03 * (T - 35))
-    return p
+        p = P_MAX_KW - (P_MAX_KW - TAPER_END_KW) * (b - TAPER_START) / (100 - TAPER_START)
+    return p * charger_derate(T)
+
+
+def set_heat_model(hot_penalty_44=None, derate_start_c=None, derate_full_c=None,
+                   derate_min=None):
+    """Change the heat numbers (for the sensitivity test) and clear caches."""
+    global HOT_PENALTY_44, _PHI, PHI_MIN, DERATE_START_C, DERATE_FULL_C, DERATE_MIN
+    if hot_penalty_44 is not None:
+        HOT_PENALTY_44 = hot_penalty_44
+        _PHI = _build_phi(HOT_PENALTY_44)
+        PHI_MIN = min(p for _, p in _PHI)
+    if derate_start_c is not None:
+        DERATE_START_C = derate_start_c
+    if derate_full_c is not None:
+        DERATE_FULL_C = derate_full_c
+    if derate_min is not None:
+        DERATE_MIN = derate_min
+    drive_cost.cache_clear()
+    charge_time.cache_clear()
 
 
 def diurnal(t_min_c, t_max_c, coolest_hour=5.0, hottest_hour=15.0):
