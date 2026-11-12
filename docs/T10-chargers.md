@@ -101,9 +101,12 @@ filter to T09's graph area once the graph exists, not before.
   | Plus Tesla `plan` sites | Zalim km 542 → As Sayl As Saghir km 772: **230 km** |
 
   The prototype car (75 kWh, 0.17 kWh/km) covers about 400 km between 100 % and the 10 %
-  reserve at the best temperature, and about 305 km at 45 °C (φ = 1.30). So with coming-soon
-  chargers a 385 km leg is possible only in cool hours, which is exactly the effect the
-  project studies. These numbers depend on the hand check (status and power of each site).
+  reserve at the best temperature, and about 365 km at 45 °C (φ = 1.09 with the sourced T07
+  numbers; the prototype's placeholder φ = 1.30 gave about 305 km). So with coming-soon
+  chargers the 385 km leg is possible only in cool hours (the full car uses 96 % leaving at
+  14:00 on a 31–46 °C day, 89 % leaving at 03:00), which is exactly the effect the project
+  studies; `tests/test_counterexample.py` uses this gap. These numbers depend on the hand
+  check (status and power of each site).
 - **Tesla's planned sites fill exactly that gap:** Halaban (km 244), Al Humiyat (km 458) and Zalim
   (km 538), all `plan` on supercharge.info, are in `candidates.csv` with `listed_status = plan`.
 - **Decision (2026-11-12): coming-soon stations are included in the experiments as chargers.**
