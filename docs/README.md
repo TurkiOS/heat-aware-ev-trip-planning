@@ -5,6 +5,7 @@ One file per project task: what the task is, its steps, what was done and what i
 | Task | File | Status |
 | --- | --- | --- |
 | T06 — Code base | [T06-code-base.md](T06-code-base.md), [walkthrough](T06-code-walkthrough.md) | Done except code reading, AI note, adding Mohammed |
+| T10 — Chargers | [T10-chargers.md](T10-chargers.md) | All candidates checked: 89 DC chargers (17 coming soon); graph attachment waits for T09 |
 
 ## Template for a new task
 

@@ -1,0 +1,492 @@
+{
+ "fetched": "2026-11-12",
+ "data": [
+  {
+   "id": 10719,
+   "locationId": "28910",
+   "name": "Taif, Saudi Arabia",
+   "status": "OPEN",
+   "address": {
+    "street": "1 Khalid bin Walid Road Aljal",
+    "city": "Taif",
+    "state": "Mecca Province",
+    "zip": "26523",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 21.277542,
+    "longitude": 40.447038
+   },
+   "dateOpened": "2026-02-24",
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 1657,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 0,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   },
+   "facilityName": "Jouri Mall",
+   "plugshareId": 1660110,
+   "osmId": 13688399401
+  },
+  {
+   "id": 10722,
+   "locationId": "460077",
+   "name": "Riyadh, Saudi Arabia - The View Mall",
+   "status": "CONSTRUCTION",
+   "address": {
+    "street": "3224 King Abdulaziz Rd",
+    "city": "Riyadh",
+    "state": "Riyadh Province",
+    "zip": "12411",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 24.69697,
+    "longitude": 46.726673
+   },
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 609,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 152,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   }
+  },
+  {
+   "id": 10720,
+   "locationId": "459962",
+   "name": "Jeddah, Saudi Arabia - Al Amir Sultan",
+   "status": "OPEN",
+   "address": {
+    "street": "3467 Al Amir Sultan",
+    "city": "Jeddah",
+    "state": "Mecca Province",
+    "zip": "23424",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 21.583839,
+    "longitude": 39.140636
+   },
+   "dateOpened": "2026-03-18",
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 4,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 0,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   },
+   "facilityName": "Cenomi U Walk Jeddah",
+   "plugshareId": 1712729,
+   "osmId": 13689376101
+  },
+  {
+   "id": 10374,
+   "locationId": "459856",
+   "name": "Jeddah, Saudi Arabia - Al Ajawad Street",
+   "status": "OPEN",
+   "address": {
+    "street": "Al Ajawad St",
+    "city": "Jeddah",
+    "state": "Mecca Province",
+    "zip": "23462",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 21.593529,
+    "longitude": 39.227552
+   },
+   "dateOpened": "2026-02-05",
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 37,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 0,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   },
+   "plugshareId": 1410844,
+   "osmId": 13556790136
+  },
+  {
+   "id": 10373,
+   "locationId": "28880",
+   "name": "Hofuf, Saudi Arabia - Al Ahsa Mall",
+   "status": "CONSTRUCTION",
+   "address": {
+    "street": "King Abdullah Rd",
+    "city": "Al Hofuf",
+    "state": "Eastern Province",
+    "zip": "36441",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 25.329523,
+    "longitude": 49.548771
+   },
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 148,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 349,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   }
+  },
+  {
+   "id": 10721,
+   "locationId": "459915",
+   "name": "Riyadh, Saudi Arabia - U Walk",
+   "status": "PLAN",
+   "address": {
+    "street": "Prince Turki Bin Abdulaziz Al Awal Rd",
+    "city": "Riyadh",
+    "state": "Riyadh Province",
+    "zip": "12373",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 24.735284,
+    "longitude": 46.632425
+   },
+   "stallCount": 0,
+   "counted": true,
+   "elevationMeters": 636,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 349,
+   "urlDiscuss": false
+  },
+  {
+   "id": 11576,
+   "locationId": "289235",
+   "name": "Zalim, Saudi Arabia",
+   "status": "PLAN",
+   "address": {
+    "street": "x",
+    "city": "Dhalm",
+    "state": "Mecca Province",
+    "zip": "27229",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 22.725536,
+    "longitude": 42.174353
+   },
+   "stallCount": 0,
+   "counted": true,
+   "elevationMeters": 941,
+   "powerKilowatt": 0,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 152,
+   "urlDiscuss": false
+  },
+  {
+   "id": 11575,
+   "locationId": "289113",
+   "name": "Halaban, Saudi Arabia",
+   "status": "PLAN",
+   "address": {
+    "street": "Makkah Al Mukarramah Rd",
+    "city": "Makkah",
+    "state": "Riyadh Province",
+    "zip": "19353",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 23.739788,
+    "longitude": 44.700009
+   },
+   "stallCount": 0,
+   "counted": true,
+   "elevationMeters": 1024,
+   "powerKilowatt": 0,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 152,
+   "urlDiscuss": false
+  },
+  {
+   "id": 11925,
+   "locationId": "459667",
+   "name": "Madinah, Saudi Arabia",
+   "status": "PLAN",
+   "address": {
+    "street": "King Abdullah Branch Rd",
+    "city": "Madinah",
+    "state": "Medina Province",
+    "zip": "42312",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 24.489905,
+    "longitude": 39.590006
+   },
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 599,
+   "powerKilowatt": 0,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 65,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   }
+  },
+  {
+   "id": 11924,
+   "locationId": "459765",
+   "name": "Makkah, Saudi Arabia",
+   "status": "PLAN",
+   "address": {
+    "street": "King Abdullah Rd",
+    "city": "Makkah",
+    "state": "Mecca Province",
+    "zip": "24246",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 21.382554,
+    "longitude": 39.891458
+   },
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 290,
+   "powerKilowatt": 0,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 65,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   }
+  },
+  {
+   "id": 12325,
+   "locationId": "289566",
+   "name": "Al Humiyat, Saudi Arabia",
+   "status": "PLAN",
+   "address": {
+    "street": "x",
+    "city": "Al Humiyat",
+    "state": "Riyadh Province",
+    "zip": "17986",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 23.055861,
+    "longitude": 42.862731
+   },
+   "stallCount": 0,
+   "counted": true,
+   "elevationMeters": 983,
+   "powerKilowatt": 0,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 28,
+   "urlDiscuss": false
+  },
+  {
+   "id": 9757,
+   "locationId": "289581",
+   "name": "Riyadh, Saudi Arabia",
+   "status": "OPEN",
+   "address": {
+    "street": "Yunis Ibn Al Khatib",
+    "city": "Riyadh",
+    "state": "Riyadh Province",
+    "zip": "12483",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 24.765447,
+    "longitude": 46.716396
+   },
+   "dateOpened": "2025-04-10",
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 652,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 0,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   },
+   "facilityName": "Cenomi Al Nakheel Mall",
+   "plugshareId": 752428
+  },
+  {
+   "id": 9758,
+   "locationId": "448210",
+   "name": "Dammam, Saudi Arabia",
+   "status": "OPEN",
+   "address": {
+    "street": "3543 King Fahd Road",
+    "city": "Dammam",
+    "state": "Eastern Province",
+    "zip": "32274",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 26.390082,
+    "longitude": 50.038401
+   },
+   "dateOpened": "2025-04-10",
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 8,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 0,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   },
+   "facilityName": "Al Nakhell Mall",
+   "plugshareId": 752537
+  },
+  {
+   "id": 9756,
+   "locationId": "448464",
+   "name": "Jeddah, Saudi Arabia",
+   "status": "OPEN",
+   "address": {
+    "street": "Al-Madinah Al-Munawarah Rd",
+    "city": "Jeddah",
+    "state": "Mecca Province",
+    "zip": "23532",
+    "countryId": 153,
+    "country": "Saudi Arabia",
+    "regionId": 102,
+    "region": "Asia Pacific"
+   },
+   "gps": {
+    "latitude": 21.632777,
+    "longitude": 39.155361
+   },
+   "dateOpened": "2025-04-10",
+   "stallCount": 8,
+   "counted": true,
+   "elevationMeters": 8,
+   "powerKilowatt": 250,
+   "solarCanopy": false,
+   "battery": false,
+   "otherEVs": false,
+   "statusDays": 0,
+   "urlDiscuss": false,
+   "stalls": {
+    "v4": 8
+   },
+   "plugs": {
+    "ccs2": 8
+   },
+   "facilityName": "Mall Of Arabia",
+   "plugshareId": 752427,
+   "osmId": 12875893945
+  }
+ ]
+}
