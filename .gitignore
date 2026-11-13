@@ -17,3 +17,6 @@ __pycache__/
 
 # Copernicus CDS API key (personal, never commit)
 .cdsapirc
+
+# Raw downloads (rebuilt by the data scripts)
+data/temperature/raw/
