@@ -7,7 +7,8 @@ One file per project task: what the task is, its steps, what was done and what i
 | T06 — Code base | [T06-code-base.md](T06-code-base.md), [walkthrough](T06-code-walkthrough.md) | Done except code reading, AI note, adding Mohammed |
 | T07 — Heat numbers | [T07-heat-numbers.md](T07-heat-numbers.md) | Done; HBKU page numbers still to add (full text blocked) |
 | T08 — Temperatures | [T08-temperatures.md](T08-temperatures.md) | Done: ERA5 2025, summer 2025-07-23, winter 2025-01-12; per-road temperatures in the planner wait for T11 |
-| T10 — Chargers | [T10-chargers.md](T10-chargers.md) | All candidates checked: 89 DC chargers (17 coming soon); graph attachment waits for T09 |
+| T09 — Road graph | [T09-road-graph.md](T09-road-graph.md) | Done: 945 km OSM graph, 72 chargers attached; no plan with open chargers only |
+| T10 — Chargers | [T10-chargers.md](T10-chargers.md) | All candidates checked: 89 DC chargers (17 coming soon); attached to T09's graph |
 
 ## Template for a new task
 
