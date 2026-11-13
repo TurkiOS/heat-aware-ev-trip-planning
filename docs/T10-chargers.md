@@ -1,6 +1,6 @@
 # T10 — Chargers
 
-**Status:** in progress (all 133 candidates checked: 89 DC chargers, 17 coming soon; power values optional; graph attachment waits for T09)
+**Status:** in progress (all 133 candidates checked: 89 DC chargers, 17 coming soon; power values optional; attached to T09's graph)
 **Last updated:** 2026-11-12
 
 ## What it is
@@ -17,7 +17,7 @@ The DC fast chargers along the corridor today.
 | 2 | Add EVIQ's opened sites and Tesla Superchargers (supercharge.info) | Done: 26 EVIQ sites, 11 Tesla sites (4 merged with their OSM node) |
 | 3 | Check each by hand on PlugShare or Google Maps: does it exist, is it DC, what power? | Done for all 133 rows (PlugShare screenshots, plus supercharge.info for Tesla planned sites); power still blank except Tesla (250 kW) |
 | 4 | Save a CSV (name, lat, lon, power kW, source, date checked) | Script done (`chargers.py final`), plus a `status` column; fills up as step 3 is done |
-| 5 | Attach each charger to its nearest graph node | Code ready (`chargers.py attach NODES.csv`), tested on stand-in nodes along the route; waits for T09's graph |
+| 5 | Attach each charger to its nearest graph node | Done by T09's `data/roads/build_graph.py build`: 72 of 89 attached, in `data/processed/chargers_on_graph.csv` (see [T09](T09-road-graph.md)) |
 
 ## Files
 
@@ -28,7 +28,7 @@ All in [`data/chargers/`](../data/chargers/):
 | `chargers.py` | The script. `fetch` builds `candidates.csv`; `final` builds `chargers.csv`. Python 3 only, no packages. |
 | `candidates.csv` | Every candidate within 25 km of the route, sorted by km along the route, with blank columns for the hand check |
 | `chargers.csv` | The result: checked DC chargers that are open or coming soon, with a `status` column (`open` / `coming soon`). Empty until step 3 is done. |
-| `chargers_on_graph.csv` | Step 5 output (once T09 exists): `chargers.csv` plus `node_id` and `node_km`, the nearest graph node and its distance. T09 must provide its nodes as a CSV with `node_id, lat, lon`. |
+| `chargers_on_graph.csv` | Step 5 output, written by T09 to `data/processed/`: `chargers.csv` plus `node_id` and `node_km`, the graph node and its distance |
 | `checkpoints.csv` | 30 circles (30 km radius, every 33 km along the route) that together cover the 25 km band; used to track which parts of the corridor have been searched on PlugShare |
 | `raw/` | The downloads from 2026-11-12: route, OSM, supercharge.info (Saudi sites only), EVIQ. `fetch` reuses them; `fetch --refresh` downloads again. |
 
@@ -133,6 +133,5 @@ filter to T09's graph area once the graph exists, not before.
 ## What is left
 
 - Step 3: the hand check of 81 rows, plus any missing highway chargers.
-- Step 5: once T09's graph exists, attach each charger in `chargers.csv` to its nearest node.
-  The graph needs node coordinates for this.
+- With open chargers only, the real graph has no Riyadh–Jeddah plan (a 443 km gap). Results depend on the coming-soon sites.
 - Decide with Mohammed what to do about the gap if the hand check confirms it.

@@ -20,3 +20,4 @@ __pycache__/
 
 # Raw downloads (rebuilt by the data scripts)
 data/temperature/raw/
+data/roads/raw/
