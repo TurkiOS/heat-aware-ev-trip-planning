@@ -9,6 +9,7 @@ One file per project task: what the task is, its steps, what was done and what i
 | T08 — Temperatures | [T08-temperatures.md](T08-temperatures.md) | Done: ERA5 2025, summer 2025-07-23, winter 2025-01-12; per-road temperatures in the planner wait for T11 |
 | T09 — Road graph | [T09-road-graph.md](T09-road-graph.md) | Done: 945 km OSM graph, 72 chargers attached; no plan with open chargers only |
 | T10 — Chargers | [T10-chargers.md](T10-chargers.md) | All candidates checked: 89 DC chargers (17 coming soon); attached to T09's graph |
+| T13 — h₂ correctness | [T13-h2-correctness.md](T13-h2-correctness.md) | Paragraph and full argument written; A* = UCS on the real graph 48/48; waiting for Turki's review |
 
 ## Template for a new task
 
