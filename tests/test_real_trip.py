@@ -52,4 +52,27 @@ a = search(g, O, D, B0, T0, one, h)
 b = search(g, O, D, B0, T0, same, h)
 assert (a["cost"], a["plan"]) == (b["cost"], b["plan"])
 drive_cost.cache_clear()
+
+# 5. battery in 0.1 % steps, without Tesla's planned sites: the 385 km gap
+#    (Al Quwayiyah -> Zalim) is back. Leaving at 14:00, the no-wait planner
+#    finds no plan and ours waits at a charger for the night (about 15 s).
+import planner  # noqa: E402
+planner.set_battery_steps(10)
+TESLA_PLANNED = {"sc10721", "sc10722", "sc11575", "sc11576", "sc11924", "sc12325"}
+for n in list(info["chargers_at"]):
+    info["chargers_at"][n] = [r for r in info["chargers_at"][n] if r["id"] not in TESLA_PLANNED]
+    if not info["chargers_at"][n]:
+        del info["chargers_at"][n]
+g.chargers = set(info["chargers_at"])
+g.wait_places = g.chargers | {O}
+h = make_h2(g, D)
+p2 = search(g, O, D, B0, T0, clim, h, allow_wait=False, dominance="fifo")
+p3 = search(g, O, D, B0, T0, clim, h, check_consistency=True)
+r3 = simulate(g, p3["plan"], O, B0, T0, clim)
+waits = [w for k, w in p3["plan"] if k == "wait"]
+print(f"0.1 % steps, no Tesla planned: P2 {'no plan' if p2['plan'] is None else p2['cost']}, "
+      f"P3 {p3['cost'] / 60:.2f} h with {sum(waits)} min of waiting, lowest {r3['lowest']} %")
+assert p2["plan"] is None
+assert waits and r3["safe"] and r3["time"] == p3["cost"] and p3["violations"] == 0
+planner.set_battery_steps(1)
 print("ok")

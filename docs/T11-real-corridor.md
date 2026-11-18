@@ -76,15 +76,43 @@ This is a design choice for the team, not a bug (rounding up keeps plans safe, a
 2. Round each drive's energy up once per leg between chargers instead of once per piece (needs the fractional part in the state).
 3. Keep it as is and report the real-corridor result as "with the planned chargers, waiting does not pay".
 
+## Trial: battery in 0.1 % steps (option 1, branch `try-battery-0.1`, 2026-11-18)
+
+`planner.set_battery_steps(10)` keeps the battery in 0.1 % units; `BATTERY_STEPS = 1` (the default) is the old model exactly.
+Plans, charge targets, the reserve and results stay in percent. `real_trip.py --battery-step 0.1` uses it, and
+`--no-tesla-planned` drops Tesla's six planned sites so the 385 km gap comes back.
+(The safe shortcut now keeps a list of (battery, time) per place instead of scanning 0–100 %, which is the same rule but does not slow down with 1,000 battery levels.)
+
+**Without Tesla's planned sites, summer, every departure hour:**
+
+| Leave Riyadh | P1 (25 °C) | P2 (heat, no wait) | P3 (ours) |
+| --- | --- | --- | --- |
+| 20:00–04:00 | safe, 10 h | 10 h | 10 h, no waiting |
+| **05:00–19:00** | **unsafe** (drops below the 10 % reserve) | **no plan** | **safe**: waits, arrives 06:00 the next morning (11–25 h) |
+
+Leaving at 14:00, P3 drives to the Al Quwayiyah charger (km 165), charges to 100 %, **waits 6 h there until 22:00**,
+crosses the 381 km leg at night and reaches Zalim with exactly 10.0 %. P1 makes the same leg in the afternoon heat and reaches Zalim with 6.5 %.
+This is the paper's case on real roads, chargers and temperatures: only the planner that can wait finds a safe plan.
+
+**With all chargers (Tesla's planned sites included), 0.1 % steps:** P2 = P3 at every hour (9.75–10.0 h, no waiting),
+and P1's plan is **unsafe for 14 of 24 departures** (05:00–18:00), arriving at a charger below the reserve. With 1 % steps it was always safe.
+
+**Checks at 0.1 %:** A* = UCS at 14:00 (960 min) and 20:00 (600 min), 0 consistency violations. P3 takes up to 15 s (456,262 states)
+when it has to wait, well under the "few minutes" limit, so no coarsening is needed. `tests/test_real_trip.py` checks the 14:00 case.
+
+**Which chargers this needs.** The waiting case uses PlugShare's coming-soon sites at Al Quwayiyah (km 157) and Zalim (one coming soon, one open).
+With open chargers only there is still no plan (the 443 km gap is too long at any hour).
+
 ## Results to reproduce
 
 ```bash
 python experiments/real_trip.py                  # the table above
 python experiments/real_trip.py --all-hours      # every hour, summer
 python experiments/real_trip.py --all-hours --day winter
+python experiments/real_trip.py --battery-step 0.1 --no-tesla-planned --all-hours   # the trial
 python tests/test_real_trip.py
 ```
 
 ## What is left
 
-- Team decision on the rounding (options above). It decides whether the real corridor can show waiting.
+- Team decision on the rounding. The 0.1 % trial (above) shows waiting on the real corridor; if adopted, make 0.1 % the default and rerun T13's checks.

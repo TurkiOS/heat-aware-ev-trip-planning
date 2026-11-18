@@ -5,6 +5,8 @@ T11: the three planners on the real Riyadh-Jeddah corridor.
     python experiments/real_trip.py --hour 8
     python experiments/real_trip.py --day winter
     python experiments/real_trip.py --all-hours     # one line per departure hour
+    python experiments/real_trip.py --battery-step 0.1   # battery in 0.1 % steps
+    python experiments/real_trip.py --no-tesla-planned   # drop Tesla's planned sites
 
 Graph and chargers from T09/T10 (open + coming soon: with open chargers only
 there is no plan at all), ERA5 temperatures from T08, with each road piece at
@@ -27,6 +29,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from planner import (FLAT_25, RESERVE, charge_time, drive_cost, edge_T,  # noqa: E402
                      make_h2, node_T, search, simulate, up)
 from roadgraph import climate, load_graph  # noqa: E402
+import planner  # noqa: E402
+
+TESLA_PLANNED = {"sc10721", "sc10722", "sc11575", "sc11576", "sc11924", "sc12325"}
 
 B0 = 90                       # start at 90 %, as in T09 and T13
 
@@ -66,7 +71,8 @@ def verdict(p):
 
 def itinerary(g, info, plan, t0, clim):
     """Charging and waiting stops of a plan, replayed under the real heat."""
-    node, b, t = info["origin"], B0, t0
+    S = planner.BATTERY_STEPS
+    node, b, t = info["origin"], B0 * S, t0
     rows, driven_km = [], 0.0
     for kind, arg in plan:
         if kind == "drive":
@@ -79,16 +85,16 @@ def itinerary(g, info, plan, t0, clim):
             here = info["chargers_at"].get(node, [{"name": "start"}])[0]["name"]
             T = node_T(clim, node)(t)
             if kind == "charge":
-                dt = up(charge_time(b, arg, t, node_T(clim, node)))
-                rows.append(f"    {clock(t)}  km {driven_km:4.0f}  charge {b:3d} -> {arg:3d} %  "
+                dt = up(charge_time(b, arg * S, t, node_T(clim, node)))
+                rows.append(f"    {clock(t)}  km {driven_km:4.0f}  charge {b / S:5.1f} -> {arg:3d} %  "
                             f"{dt:3d} min  {T:4.1f} C  {here[:45]}")
                 t += dt
-                b = arg
+                b = arg * S
             else:
                 rows.append(f"    {clock(t)}  km {driven_km:4.0f}  wait   {arg:3d} min"
-                            f"{'':12}{T:4.1f} C  {here[:45]}")
+                            f"{'':14}{T:4.1f} C  {here[:45]}")
                 t += arg
-    rows.append(f"    {clock(t)}  km {driven_km:4.0f}  arrive with {b} %")
+    rows.append(f"    {clock(t)}  km {driven_km:4.0f}  arrive with {b / S:.1f} %")
     return rows
 
 
@@ -97,13 +103,27 @@ def main():
     ap.add_argument("--day", default="summer")
     ap.add_argument("--hour", type=int, default=14)
     ap.add_argument("--all-hours", action="store_true")
+    ap.add_argument("--battery-step", type=float, default=1.0,
+                    help="battery step in percent: 1 (default) or 0.1")
+    ap.add_argument("--no-tesla-planned", action="store_true",
+                    help="drop Tesla's planned sites (the 385 km gap comes back)")
     a = ap.parse_args()
 
+    planner.set_battery_steps(round(1 / a.battery_step))
     g, info = load_graph()
+    if a.no_tesla_planned:
+        for n in list(info["chargers_at"]):
+            info["chargers_at"][n] = [r for r in info["chargers_at"][n]
+                                      if r["id"] not in TESLA_PLANNED]
+            if not info["chargers_at"][n]:
+                del info["chargers_at"][n]
+        g.chargers = set(info["chargers_at"])
+        g.wait_places = g.chargers | {info["origin"]}
     clim = climate(info, a.day)
     h = make_h2(g, info["destination"])
+    which = "open + coming soon" + (", without Tesla planned" if a.no_tesla_planned else "")
     print(f"Riyadh -> Jeddah, ERA5 {clim.label} ({a.day}), start at {B0} %, "
-          f"{len(g.chargers)} charger places (open + coming soon)\n")
+          f"{len(g.chargers)} charger places ({which}), battery step {a.battery_step:g} %\n")
 
     hours = range(24) if a.all_hours else [a.hour]
     if a.all_hours:
