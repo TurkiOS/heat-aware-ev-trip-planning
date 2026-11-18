@@ -12,6 +12,7 @@ One file per project task: what the task is, its steps, what was done and what i
 | T11 — Real corridor | [T11-real-corridor.md](T11-real-corridor.md) | Done: P1, P2, P3 plan and replay real trips; battery now in 0.1 % steps; without Tesla's planned sites only P3 has a plan for 15/24 summer departures |
 | T12 — Method write-up | [T12-method-writeup.md](T12-method-writeup.md) | Written (report §3, one figure); waiting for Mohammed's review |
 | T13 — h₂ correctness | [T13-h2-correctness.md](T13-h2-correctness.md) | Paragraph and full argument written; A* = UCS on the real graph 48/48; waiting for Turki's review |
+| T14 — Gate | [T14-gate.md](T14-gate.md) | Gate passed: 288 runs, no errors, A* = UCS on 5 real trips; T12/T13 reviews and professor questions open |
 
 ## Template for a new task
 

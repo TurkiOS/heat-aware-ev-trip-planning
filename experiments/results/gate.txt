@@ -1,0 +1,27 @@
+T14 gate, battery step 0.1 %, start at 90 %
+
+1. P1, P2, P3 x 24 departure hours x 2 days x 2 charger cases, every plan replayed
+   288 runs finished (144 in case A), 260 plans, all replayed
+
+2. Checks on every run
+   no errors; nobody strands; P1 always has a plan; P2 and P3 plans replay safely in exactly
+   the planned time; P3 has a plan whenever P2 does and is never slower
+
+   case                       day     | P1 safe P1 unsafe P1 no plan | P2 plan | P3 plan P3 waits | P3 faster than P2
+   A all chargers             summer  |      10        14          0 |      24 |      24        0 |                 0
+   A all chargers             winter  |      15         9          0 |      24 |      24        0 |                 0
+   B without Tesla planned    summer  |       9        15          0 |       9 |      24       15 |                 0
+   B without Tesla planned    winter  |      11        13          0 |      11 |      24       13 |                 0
+   (out of 24 departure hours each)
+
+3. Reproducible
+   same as the committed experiments/results/scenarios_0.1.csv (all columns but seconds)
+
+4. A* = UCS on real-corridor trips (P3, waiting allowed)
+   case A summer 14:00  A* 585 min (2,067 states)  UCS 585 min (837,097 states, 6 s)  waits 0 min  ok
+   case A winter 05:00  A* 585 min (2,256 states)  UCS 585 min (888,236 states, 6 s)  waits 0 min  ok
+   case B summer 02:00  A* 600 min (4,615 states)  UCS 600 min (953,430 states, 5 s)  waits 0 min  ok
+   case B summer 14:00  A* 960 min (456,262 states)  UCS 960 min (1,648,156 states, 11 s)  waits 360 min  ok
+   case B winter 20:00  A* 1320 min (1,005,996 states)  UCS 1320 min (2,332,385 states, 14 s)  waits 720 min  ok
+
+GATE PASSED (139 s)
