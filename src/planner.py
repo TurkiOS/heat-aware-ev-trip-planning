@@ -7,6 +7,8 @@ Cost       : elapsed time (minutes)
 Goal       : reach the destination with battery >= reserve
 Heat       : driving energy uses phi(T) over the hours you drive;
              charging power uses P(b, T) at the hour you charge.
+             T is one Tfun(t) for the whole trip, or a Climate with its
+             own Tfun per road piece and per charger (T11).
 
 Planners
   P1 : assumes 25 C all day, no waiting (today's exact planners)
@@ -190,6 +192,36 @@ def diurnal(t_min_c, t_max_c, coolest_hour=5.0, hottest_hour=15.0):
 FLAT_25 = lambda t: 25.0   # what P1 assumes
 
 
+class Climate:
+    """Temperatures that differ by place (T11): each road piece and each
+    charger has its own Tfun(t). Pass a Climate wherever a Tfun is expected;
+    a plain Tfun still means one temperature for the whole trip.
+
+    edge_tfun: (u, v) -> Tfun used while driving that road piece
+    node_tfun: node   -> Tfun used while charging there
+    The Tfuns should be shared objects (one per ERA5 cell, say), because
+    drive_cost and charge_time cache on them.
+    """
+
+    def __init__(self, edge_tfun, node_tfun, label=""):
+        self.edge_tfun = edge_tfun
+        self.node_tfun = node_tfun
+        self.label = label
+
+    def __repr__(self):
+        return f"Climate({self.label})"
+
+
+def edge_T(Tfun, u, v):
+    """The Tfun for driving road piece u -> v."""
+    return Tfun.edge_tfun[(u, v)] if isinstance(Tfun, Climate) else Tfun
+
+
+def node_T(Tfun, node):
+    """The Tfun for charging at node."""
+    return Tfun.node_tfun[node] if isinstance(Tfun, Climate) else Tfun
+
+
 # ------------------------------------------------------- action physics
 @functools.lru_cache(maxsize=None)
 def drive_cost(dist_km, minutes, t_start, Tfun):
@@ -267,14 +299,15 @@ def successors(g, state, Tfun, allow_wait, t0):
     feasible plan still finishes (otherwise drive-charge loops never end)."""
     node, b, t = state
     for v, km, mins in g.edges.get(node, []):
-        used = drive_cost(km, mins, t, Tfun)
+        used = drive_cost(km, mins, t, edge_T(Tfun, node, v))
         step = up(mins)
         if b - used >= RESERVE and t + step - t0 <= HORIZON_MIN:
             yield ("drive", v), (v, b - used, t + step), step
     if node in g.chargers:
+        T_here = node_T(Tfun, node)
         for target in CHARGE_TARGETS:
             if target > b:
-                dt = up(charge_time(b, target, t, Tfun))
+                dt = up(charge_time(b, target, t, T_here))
                 if t + dt - t0 <= HORIZON_MIN:
                     yield ("charge", target), (node, target, t + dt), dt
     if allow_wait and g.can_wait(node):
@@ -358,7 +391,7 @@ def simulate(g, plan, start, b0, t0, Tfun):
     for kind, arg in plan:
         if kind == "drive":
             km, mins = next((k, m) for v, k, m in g.edges[node] if v == arg)
-            b -= drive_cost(km, mins, t, Tfun)
+            b -= drive_cost(km, mins, t, edge_T(Tfun, node, arg))
             t += up(mins)
             node = arg
             lowest = min(lowest, b)
@@ -367,7 +400,7 @@ def simulate(g, plan, start, b0, t0, Tfun):
                         "stranded_at": node, "lowest": lowest}
         elif kind == "charge":
             if arg > b:
-                t += up(charge_time(b, arg, t, Tfun))
+                t += up(charge_time(b, arg, t, node_T(Tfun, node)))
                 b = arg
         elif kind == "wait":
             t += arg

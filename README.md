@@ -16,12 +16,26 @@
 The planner needs only Python 3 (no packages). From the repo root:
 
 ```bash
-python tests/test_counterexample.py   # 300 km gap in summer: no-wait planner finds no plan, ours waits
+python tests/test_counterexample.py   # 385 km gap in summer: no-wait planner finds no plan, ours waits
 python tests/test_optimality.py       # 60 random graphs: A* with h2 gives the same cost as UCS
-python tests/test_corridor.py         # 950 km corridor, every departure hour, summer and winter
+python tests/test_corridor.py         # made-up 950 km corridor, every departure hour, summer and winter
+python tests/test_temperature.py      # ERA5 temperature tables (T08)
+python tests/test_roadgraph.py        # real Riyadh-Jeddah graph (T09) with chargers (T10)
+python tests/test_real_trip.py        # P1, P2, P3 plan and replay a real summer trip (T11)
+python tests/test_h2_real.py          # A* = UCS on the real graph, 48 departures (T13; about 4 min)
 ```
 
 Each test exits with an error if a check fails.
+
+## The real trip
+
+```bash
+python experiments/real_trip.py                 # summer day, leave Riyadh at 14:00
+python experiments/real_trip.py --all-hours     # every departure hour (add --day winter)
+```
+
+Plans Riyadh -> Jeddah with P1 (assumes 25 C), P2 (real heat, no waiting) and P3 (ours),
+then replays each plan in the simulator under the real ERA5 temperatures.
 
 ## Report
 

@@ -1,14 +1,15 @@
 """T13 check on the real data: A* with h2 gives exactly the UCS cost on the
-real Riyadh-Jeddah graph (T09) with ERA5 temperatures (T08), h2 is consistent
+real Riyadh-Jeddah graph (T09) with ERA5 temperatures (T08) per road piece
+and charger (T11), h2 is consistent
 on every step, the safe pruning never changes the cost, and charging is FIFO
 (starting later never finishes earlier), which the pruning argument needs.
-The argument is in docs/T13-h2-correctness.md. Takes about a minute.
+The argument is in docs/T13-h2-correctness.md. Takes about four minutes.
 """
 import time
 
 import _path  # noqa: F401  (puts src/ on the import path)
 from planner import search, make_h2, ZERO_H, UNIT, charge_power
-from roadgraph import load_graph
+from roadgraph import climate, load_graph
 from temperature import Temperatures
 
 g, info = load_graph()
@@ -21,7 +22,7 @@ same = runs = viol = 0
 exp_a = exp_u = 0
 t_a = t_u = 0.0
 for season in ("summer", "winter"):
-    T = Temperatures.load(season).tfun(*info["coords"][O])
+    T = climate(info, season)       # each road piece and charger at its own ERA5 cell (T11)
     for hour in range(24):
         t0 = hour * 60
         s = time.time()

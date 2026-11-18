@@ -71,5 +71,5 @@ Road data © OpenStreetMap contributors, ODbL.
 
 ## What is left
 
-- T11: give each road piece its own temperature (`temps_<season>.csv`) in `drive_cost`, instead of one Tfun for the whole trip.
+- ~~T11: give each road piece its own temperature in `drive_cost`, instead of one Tfun for the whole trip.~~ Done in T11 (`roadgraph.climate`).
 - If the off-corridor chargers matter (other routes via Qassim or Madinah), widen the download area and rebuild.
