@@ -5,6 +5,13 @@ import time
 import _path  # noqa: F401  (puts src/ on the import path)
 from planner import *
 
+# These made-up graphs check the algorithm, not the real model, so they keep
+# whole-percent battery steps (0.1 % makes UCS here about 50x slower; the
+# 0.1 % run of test_optimality also passes, see docs/T13-h2-correctness.md).
+# Pass a step to override, e.g. "python tests/test_optimality.py 0.1".
+import sys  # noqa: E402
+set_battery_steps(round(1 / float(sys.argv[1])) if len(sys.argv) > 1 else 1)
+
 random.seed(7)
 N = 60
 same = mismatch = feasible = 0

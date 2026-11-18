@@ -1,12 +1,14 @@
 """
 Prototype of the heat-aware EV trip planner (CS220 project).
 
-State      : (node, battery %, time in minutes)
+State      : (node, battery in 0.1 % steps, time in minutes)
 Actions    : drive an edge, charge to a target %, wait 15/60/120 min
 Cost       : elapsed time (minutes)
 Goal       : reach the destination with battery >= reserve
 Heat       : driving energy uses phi(T) over the hours you drive;
              charging power uses P(b, T) at the hour you charge.
+             T is one Tfun(t) for the whole trip, or a Climate with its
+             own Tfun per road piece and per charger (T11).
 
 Planners
   P1 : assumes 25 C all day, no waiting (today's exact planners)
@@ -31,6 +33,8 @@ CHARGE_TARGETS = [50, 60, 70, 80, 90, 100]
 WAITS = [15, 60, 120]     # 15 = one slot, so any later slot is reachable
 HORIZON_MIN = 48 * 60     # never plan more than 48 h past departure
 SLOT = 15                 # time is rounded up to 15-minute slots
+BATTERY_STEPS = 10        # battery units per 1 %: 10 = 0.1 % steps (default), 1 = whole percent
+                          # (change with set_battery_steps; the API stays in %)
 
 
 def up(minutes):
@@ -173,6 +177,14 @@ def set_heat_model(hot_penalty_44=None, derate_start_c=None, derate_full_c=None,
     charge_time.cache_clear()
 
 
+def set_battery_steps(steps):
+    """Battery units per 1 % (1 = whole percent, 10 = 0.1 %); clears caches."""
+    global BATTERY_STEPS
+    BATTERY_STEPS = int(steps)
+    drive_cost.cache_clear()
+    charge_time.cache_clear()
+
+
 def diurnal(t_min_c, t_max_c, coolest_hour=5.0, hottest_hour=15.0):
     """Temperature as a function of minutes since day-0 midnight."""
     def T(t_minutes):
@@ -190,23 +202,56 @@ def diurnal(t_min_c, t_max_c, coolest_hour=5.0, hottest_hour=15.0):
 FLAT_25 = lambda t: 25.0   # what P1 assumes
 
 
+class Climate:
+    """Temperatures that differ by place (T11): each road piece and each
+    charger has its own Tfun(t). Pass a Climate wherever a Tfun is expected;
+    a plain Tfun still means one temperature for the whole trip.
+
+    edge_tfun: (u, v) -> Tfun used while driving that road piece
+    node_tfun: node   -> Tfun used while charging there
+    The Tfuns should be shared objects (one per ERA5 cell, say), because
+    drive_cost and charge_time cache on them.
+    """
+
+    def __init__(self, edge_tfun, node_tfun, label=""):
+        self.edge_tfun = edge_tfun
+        self.node_tfun = node_tfun
+        self.label = label
+
+    def __repr__(self):
+        return f"Climate({self.label})"
+
+
+def edge_T(Tfun, u, v):
+    """The Tfun for driving road piece u -> v."""
+    return Tfun.edge_tfun[(u, v)] if isinstance(Tfun, Climate) else Tfun
+
+
+def node_T(Tfun, node):
+    """The Tfun for charging at node."""
+    return Tfun.node_tfun[node] if isinstance(Tfun, Climate) else Tfun
+
+
 # ------------------------------------------------------- action physics
 @functools.lru_cache(maxsize=None)
 def drive_cost(dist_km, minutes, t_start, Tfun):
-    """Battery % used (rounded up, conservative) driving an edge from t_start."""
+    """Battery units used (rounded up, conservative) driving an edge from
+    t_start. One unit is 1 % / BATTERY_STEPS (1 % by default)."""
     steps = max(1, minutes // 5)
     avg_phi = sum(phi(Tfun(t_start + (i + 0.5) * minutes / steps))
                   for i in range(steps)) / steps
     kwh = BASE_KWH_PER_KM * dist_km * avg_phi
-    return math.ceil(kwh / UNIT - 1e-9)
+    return math.ceil(kwh / (UNIT / BATTERY_STEPS) - 1e-9)
 
 
 @functools.lru_cache(maxsize=None)
 def charge_time(b_from, b_to, t_start, Tfun):
-    """Minutes (rounded up) to charge from b_from % to b_to % starting at t_start."""
+    """Minutes (rounded up) to charge from battery unit b_from to b_to
+    (percent when BATTERY_STEPS = 1) starting at t_start."""
     t = float(t_start)
-    for b in range(b_from, b_to):
-        t += UNIT / charge_power(b, Tfun(t)) * 60.0
+    step_kwh = UNIT / BATTERY_STEPS
+    for u in range(b_from, b_to):
+        t += step_kwh / charge_power(u / BATTERY_STEPS, Tfun(t)) * 60.0
     return math.ceil(t - t_start - 1e-9)
 
 
@@ -265,18 +310,20 @@ ZERO_H = lambda node, b: 0.0
 def successors(g, state, Tfun, allow_wait, t0):
     """Every action is cut off at the 48 h horizon, so a trip with no
     feasible plan still finishes (otherwise drive-charge loops never end)."""
-    node, b, t = state
+    node, b, t = state                     # b in battery units
     for v, km, mins in g.edges.get(node, []):
-        used = drive_cost(km, mins, t, Tfun)
+        used = drive_cost(km, mins, t, edge_T(Tfun, node, v))
         step = up(mins)
-        if b - used >= RESERVE and t + step - t0 <= HORIZON_MIN:
+        if b - used >= RESERVE * BATTERY_STEPS and t + step - t0 <= HORIZON_MIN:
             yield ("drive", v), (v, b - used, t + step), step
     if node in g.chargers:
+        T_here = node_T(Tfun, node)
         for target in CHARGE_TARGETS:
-            if target > b:
-                dt = up(charge_time(b, target, t, Tfun))
+            tu = target * BATTERY_STEPS
+            if tu > b:
+                dt = up(charge_time(b, tu, t, T_here))
                 if t + dt - t0 <= HORIZON_MIN:
-                    yield ("charge", target), (node, target, t + dt), dt
+                    yield ("charge", target), (node, tu, t + dt), dt
     if allow_wait and g.can_wait(node):
         for w in WAITS:
             if t + w - t0 <= HORIZON_MIN:
@@ -297,11 +344,13 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
     """
     if dominance is None:
         dominance = "safe" if allow_wait else False
-    s0 = (start, b0, t0)
-    pq = [(h(start, b0), 0, s0)]
+    S = BATTERY_STEPS
+    hu = h if S == 1 else (lambda n, u: h(n, u / S))   # h takes percent
+    s0 = (start, round(b0 * S), t0)
+    pq = [(hu(start, s0[1]), 0, s0)]
     parent = {s0: None}
     closed = set()
-    best_t = {}               # (node, battery) -> earliest expanded time
+    front = {}                # node -> [(battery, time)] expanded there
     expansions = 0
     violations = 0
     pruned = 0
@@ -316,14 +365,14 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
         prune_here = (dominance == "fifo" or
                       (dominance == "safe" and g.can_wait(node)))
         if prune_here and not came_by_wait and any(
-                best_t.get((node, bb), math.inf) <= t for bb in range(b, 101)):
+                bb >= b and tt <= t for bb, tt in front.get(node, ())):
             pruned += 1
             continue
         closed.add(s)
         if prune_here:
-            best_t[(node, b)] = min(t, best_t.get((node, b), math.inf))
+            front.setdefault(node, []).append((b, t))
         expansions += 1
-        if node == goal and b >= RESERVE:
+        if node == goal and b >= RESERVE * S:
             plan = []
             while parent[s] is not None:
                 prev, action = parent[s]
@@ -332,19 +381,19 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
             return {"cost": gcost, "plan": plan[::-1], "expansions": expansions,
                     "violations": violations, "pruned": pruned}
         for action, s2, step in successors(g, s, Tfun, allow_wait, t0):
-            if check_consistency and h(node, b) > step + h(s2[0], s2[1]) + 1e-9:
+            if check_consistency and hu(node, b) > step + hu(s2[0], s2[1]) + 1e-9:
                 violations += 1
             if s2 in closed:
                 continue
             g2 = gcost + step
             if s2 not in parent:
                 parent[s2] = (s, action)
-                heapq.heappush(pq, (g2 + h(s2[0], s2[1]), g2, s2))
+                heapq.heappush(pq, (g2 + hu(s2[0], s2[1]), g2, s2))
             elif action[0] == "wait" and parent[s2][1][0] != "wait":
                 # same state (so same cost) also reachable by waiting:
                 # mark it as wait-reached so it is not pruned
                 parent[s2] = (s, action)
-                heapq.heappush(pq, (g2 + h(s2[0], s2[1]), g2, s2))
+                heapq.heappush(pq, (g2 + hu(s2[0], s2[1]), g2, s2))
     return {"cost": None, "plan": None, "expansions": expansions,
             "violations": violations, "pruned": pruned}
 
@@ -352,24 +401,27 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
 # ------------------------------------------------------------ simulation
 def simulate(g, plan, start, b0, t0, Tfun):
     """Replay a plan under the real temperatures.
-    stranded: battery below 0 %;  unsafe: battery below the reserve."""
-    node, b, t = start, b0, t0
-    lowest = b0
+    stranded: battery below 0 %;  unsafe: battery below the reserve.
+    Battery values in the result are in percent."""
+    S = BATTERY_STEPS
+    pct = (lambda u: u) if S == 1 else (lambda u: u / S)
+    node, b, t = start, round(b0 * S), t0
+    lowest = b
     for kind, arg in plan:
         if kind == "drive":
             km, mins = next((k, m) for v, k, m in g.edges[node] if v == arg)
-            b -= drive_cost(km, mins, t, Tfun)
+            b -= drive_cost(km, mins, t, edge_T(Tfun, node, arg))
             t += up(mins)
             node = arg
             lowest = min(lowest, b)
             if b < 0:
                 return {"ok": False, "safe": False, "time": t - t0,
-                        "stranded_at": node, "lowest": lowest}
+                        "stranded_at": node, "lowest": pct(lowest)}
         elif kind == "charge":
-            if arg > b:
-                t += up(charge_time(b, arg, t, Tfun))
-                b = arg
+            if arg * S > b:
+                t += up(charge_time(b, arg * S, t, node_T(Tfun, node)))
+                b = arg * S
         elif kind == "wait":
             t += arg
-    return {"ok": True, "safe": lowest >= RESERVE, "time": t - t0,
-            "final_battery": b, "lowest": lowest}
+    return {"ok": True, "safe": lowest >= RESERVE * S, "time": t - t0,
+            "final_battery": pct(b), "lowest": pct(lowest)}
