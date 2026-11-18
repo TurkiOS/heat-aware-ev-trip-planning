@@ -1,7 +1,7 @@
 # T12 — Method write-up
 
 **Status:** written; waiting for Mohammed's review
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-18
 
 ## What it is
 
@@ -22,6 +22,8 @@ A clear write-up of our one contribution. It becomes the core of the Method sect
 
 ## What was done
 
+- **2026-11-18 (after T11):** the model now tracks the battery in 0.1 % steps. §3.1, §3.2 (one added sentence on why), §3.3 (battery numbers) and §3.4 (step sizes, state counts) are updated to match.
+
 - Section 3 (Method) is in [`report/main.tex`](../report/main.tex), after Related Work; `report/main.pdf` is rebuilt (pages 2–3).
 - Figure 1 (TikZ, in the `.tex`) shows the state `(v, b, t)`, its three actions and where heat enters each one. It can be reused for slide 9.
 - Notation follows the problem statement in the Introduction (τ, e(u, v, θ), p(b, θ), T(v, t), B, C). The only new symbol is the reserve r = 10 %.
@@ -34,10 +36,11 @@ A clear write-up of our one contribution. It becomes the core of the Method sect
 | φ = 1.0 / 1.04 / 1.065 / 1.085 at 20–25 / 35 / 40 / 44 °C; κ = 0.17 kWh/km | `src/planner.py` after T07 |
 | Charger derating 1.0 to 40 °C, 0.51 at 50 °C; car curve 150 kW → 40 kW above 80 % | `src/planner.py` after T07 |
 | 10 → 80 % takes 30 min at 15:00, 21 min at 05:00 (31–46 °C day) | `charge_time` on `diurnal(31, 46)` |
-| 385 km gap: 96 / 94 / 92 % used leaving at 14:00 / 18:00 / 21:00, 90 % at 23:45; waits 9.75 h, arrives after 795 min | `tests/test_counterexample.py` (and `drive_cost` at 23:45) |
+| 385 km gap: 95.4 / 93.9 / 91.8 % used leaving at 14:00 / 18:00 / 21:00, 90.0 % at 23:45; waits 9.75 h, arrives after 795 min | `tests/test_counterexample.py` at 0.1 % steps (and `drive_cost` at 23:45) |
+| Battery in 0.1 % steps; with whole percent the 381 km real leg (14 road pieces) gains 5–9 points of rounding | T11 (decision 2026-11-18) |
 | Waiting pays only for legs over about 365 km | T07: 90 % of 75 kWh at φ ≈ 1.09 |
-| A* = UCS on 60 random graphs, 76 % fewer states | `tests/test_optimality.py`, T13 |
-| A* = UCS on the real graph, 48 departures, about 99 % fewer states | `tests/test_h2_real.py`, rerun 2026-11-13: 48/48, 93,731 vs 8,845,806 states |
+| A* = UCS on 60 random graphs, 74 % fewer states (0.1 % steps) | `tests/test_optimality.py 0.1`, T13 |
+| A* = UCS on the real graph, 48 departures, 99.7 % fewer states | `tests/test_h2_real.py`, rerun 2026-11-18 at 0.1 %: 48/48, 109,822 vs 40,558,655 states |
 | Pruning never changed the answer | T13 evidence table |
 
 **The example is 385 km, not 300 km.** The task says "the 300 km example", but since T07's highway-corrected numbers a 300–320 km leg fits at any hour.

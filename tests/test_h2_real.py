@@ -3,7 +3,7 @@ real Riyadh-Jeddah graph (T09) with ERA5 temperatures (T08) per road piece
 and charger (T11), h2 is consistent
 on every step, the safe pruning never changes the cost, and charging is FIFO
 (starting later never finishes earlier), which the pruning argument needs.
-The argument is in docs/T13-h2-correctness.md. Takes about four minutes.
+The argument is in docs/T13-h2-correctness.md. Takes about 17 minutes at 0.1 % battery steps (almost all of it UCS).
 """
 import time
 
@@ -42,7 +42,7 @@ for season in ("summer", "winter"):
 print(f"real graph, {runs} runs (2 days x 24 departure hours)")
 print(f"  A* cost == UCS cost : {same}/{runs}")
 print(f"  consistency violations on any step : {viol}")
-print(f"  states expanded  UCS {exp_u:,}  vs  A* {exp_a:,}  ({100 * (1 - exp_a / exp_u):.0f}% fewer)")
+print(f"  states expanded  UCS {exp_u:,}  vs  A* {exp_a:,}  ({100 * (1 - exp_a / exp_u):.1f}% fewer)")
 print(f"  total runtime    UCS {t_u:.1f}s  vs  A* {t_a:.1f}s")
 assert same == runs and viol == 0
 

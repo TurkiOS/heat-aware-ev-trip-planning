@@ -22,8 +22,8 @@ t0 = 14 * 60                   # 14:00, car full at charger A
 print("Temperature at 14:00: %.1f C, at 21:00: %.1f C, at 03:00: %.1f C"
       % (summer(14 * 60), summer(21 * 60), summer(27 * 60)))
 for hour in [14, 18, 21, 23, 27]:
-    used = drive_cost(GAP_KM, g.edges["A"][0][2], hour * 60, summer)
-    print(f"  leave at {hour % 24:02d}:00 -> uses {used}% "
+    used = drive_cost(GAP_KM, g.edges["A"][0][2], hour * 60, summer) / BATTERY_STEPS
+    print(f"  leave at {hour % 24:02d}:00 -> uses {used:g}% "
           f"({'OK' if 100 - used >= RESERVE else 'too much'})")
 
 no_wait = search(g, "A", "B", 100, t0, summer, h, allow_wait=False)

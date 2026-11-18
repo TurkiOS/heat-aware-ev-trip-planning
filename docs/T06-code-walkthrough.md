@@ -1,5 +1,7 @@
 # T06 — Code walkthrough: `src/planner.py`
 
+> **Changed since this walkthrough (T11, 2026-11-18):** the battery is now tracked in steps of 0.1 % (`BATTERY_STEPS = 10`), not whole percent. Where this guide says "whole percent", read "battery unit" (1 % / `BATTERY_STEPS`); plans, charge targets and the reserve are still given in percent. Temperatures can also differ by road piece and charger (`Climate`). See [T11-real-corridor.md](T11-real-corridor.md).
+
 A guide to reading the prototype: the state, the actions, h₂, the pruning and the simulator.
 Read it next to the code; each section names the functions it covers.
 

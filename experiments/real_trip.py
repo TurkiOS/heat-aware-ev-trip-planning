@@ -5,7 +5,7 @@ T11: the three planners on the real Riyadh-Jeddah corridor.
     python experiments/real_trip.py --hour 8
     python experiments/real_trip.py --day winter
     python experiments/real_trip.py --all-hours     # one line per departure hour
-    python experiments/real_trip.py --battery-step 0.1   # battery in 0.1 % steps
+    python experiments/real_trip.py --battery-step 1     # whole-percent battery steps
     python experiments/real_trip.py --no-tesla-planned   # drop Tesla's planned sites
 
 Graph and chargers from T09/T10 (open + coming soon: with open chargers only
@@ -17,7 +17,7 @@ P2: real heat, no waiting, keeps only the earliest arrival per place
 P3: real heat, may wait at chargers and at the start (ours, A* with h2)
 
 Every plan is then replayed in the simulator under the real temperatures.
-Steps are the tested ones: 15-min slots, 1 % battery, charge targets
+Steps: 15-min slots, 0.1 % battery (planner default), charge targets
 50..100 %, waits 15/60/120 min, waiting only at chargers and the start.
 """
 import argparse
@@ -114,8 +114,8 @@ def main():
     ap.add_argument("--day", default="summer")
     ap.add_argument("--hour", type=int, default=14)
     ap.add_argument("--all-hours", action="store_true")
-    ap.add_argument("--battery-step", type=float, default=1.0,
-                    help="battery step in percent: 1 (default) or 0.1")
+    ap.add_argument("--battery-step", type=float, default=0.1,
+                    help="battery step in percent: 0.1 (default) or 1")
     ap.add_argument("--no-tesla-planned", action="store_true",
                     help="drop Tesla's planned sites (the 385 km gap comes back)")
     a = ap.parse_args()

@@ -5,6 +5,7 @@ Needs the tables from `python data/temperature/era5.py build` (committed in
 data/temperature/), not the raw ERA5 downloads.
 """
 import _path  # noqa: F401  (puts src/ on the import path)
+import planner  # noqa: E402
 from planner import drive_cost
 from temperature import Temperatures, HOURS
 
@@ -38,8 +39,8 @@ assert r(15 * 60) > r(5 * 60) + 5, (r(15 * 60), r(5 * 60))
 # interpolation between hours, and the Tfun is usable by the planner's caches
 assert min(r(600), r(660)) <= r(630) <= max(r(600), r(660))
 assert summer.cell(*RIYADH) is summer.tfun(*RIYADH)
-used = drive_cost(100, 55, 14 * 60, r)
-print(f"  100 km from Riyadh at 14:00 on the summer day uses {used}% battery")
+used = drive_cost(100, 55, 14 * 60, r) / planner.BATTERY_STEPS    # in percent
+print(f"  100 km from Riyadh at 14:00 on the summer day uses {used:g}% battery")
 assert 20 <= used <= 26
 
 # T(segment, hour) table for segments given by their midpoints

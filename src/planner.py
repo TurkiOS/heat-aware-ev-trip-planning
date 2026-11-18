@@ -1,7 +1,7 @@
 """
 Prototype of the heat-aware EV trip planner (CS220 project).
 
-State      : (node, battery %, time in minutes)
+State      : (node, battery in 0.1 % steps, time in minutes)
 Actions    : drive an edge, charge to a target %, wait 15/60/120 min
 Cost       : elapsed time (minutes)
 Goal       : reach the destination with battery >= reserve
@@ -33,7 +33,7 @@ CHARGE_TARGETS = [50, 60, 70, 80, 90, 100]
 WAITS = [15, 60, 120]     # 15 = one slot, so any later slot is reachable
 HORIZON_MIN = 48 * 60     # never plan more than 48 h past departure
 SLOT = 15                 # time is rounded up to 15-minute slots
-BATTERY_STEPS = 1         # battery units per 1 %: 1 = whole percent, 10 = 0.1 %
+BATTERY_STEPS = 10        # battery units per 1 %: 10 = 0.1 % steps (default), 1 = whole percent
                           # (change with set_battery_steps; the API stays in %)
 
 

@@ -9,7 +9,7 @@ One file per project task: what the task is, its steps, what was done and what i
 | T08 — Temperatures | [T08-temperatures.md](T08-temperatures.md) | Done: ERA5 2025, summer 2025-07-23, winter 2025-01-12; per-road temperatures in the planner done in T11 |
 | T09 — Road graph | [T09-road-graph.md](T09-road-graph.md) | Done: 945 km OSM graph, 72 chargers attached; no plan with open chargers only |
 | T10 — Chargers | [T10-chargers.md](T10-chargers.md) | All candidates checked: 89 DC chargers (17 coming soon); attached to T09's graph |
-| T11 — Real corridor | [T11-real-corridor.md](T11-real-corridor.md) | Done: P1, P2, P3 plan and replay a real summer trip; per-piece rounding hides waiting (team decision) |
+| T11 — Real corridor | [T11-real-corridor.md](T11-real-corridor.md) | Done: P1, P2, P3 plan and replay real trips; battery now in 0.1 % steps; without Tesla's planned sites only P3 has a plan for 15/24 summer departures |
 | T12 — Method write-up | [T12-method-writeup.md](T12-method-writeup.md) | Written (report §3, one figure); waiting for Mohammed's review |
 | T13 — h₂ correctness | [T13-h2-correctness.md](T13-h2-correctness.md) | Paragraph and full argument written; A* = UCS on the real graph 48/48; waiting for Turki's review |
 

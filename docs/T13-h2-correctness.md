@@ -1,7 +1,7 @@
 # T13 — Why A* with h₂ finds the best plan
 
 **Status:** written; waiting for Turki's review
-**Last updated:** 2026-11-13
+**Last updated:** 2026-11-18
 
 ## What it is
 
@@ -23,8 +23,8 @@ Below the paragraph are the full argument (for Turki's review) and the checks be
 > The planner also skips a state when the same charger was already reached earlier with at least as much battery;
 > this keeps optimality because the earlier visit can wait until the later time and then do anything the later one can.
 > As a check, A* returned exactly the uniform-cost-search answer on 60 random graphs and on the real Riyadh–Jeddah graph at 48 departure times on both ERA5 days.
-> In all of these runs no step broke consistency, and A* expanded 76% fewer states on the random graphs and about 99% fewer on the real one.
-> The plan is optimal within the model's steps: 15-minute time slots, whole battery percent, charge targets of 50–100% in steps of 10, waits of 15, 60 or 120 minutes, and a 48-hour horizon.
+> In all of these runs no step broke consistency, and A* expanded 74% fewer states on the random graphs and 99.7% fewer on the real one.
+> The plan is optimal within the model's steps: 15-minute time slots, battery in 0.1% steps, charge targets of 50–100% in steps of 10, waits of 15, 60 or 120 minutes, and a 48-hour horizon.
 
 Reference: S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, Section 3.5.2 (A* search: admissible and consistent heuristics).
 **Check:** if the course uses a different textbook, swap the reference. The argument does not change.
@@ -44,7 +44,7 @@ Notation, all from `src/planner.py`:
 Its time is driving time + charging time + waiting time.
 
 - *Driving:* the plan drives some route from v to the goal. Each edge is charged `up(minutes)` ≥ minutes, so driving time ≥ D(v).
-- *Charging:* driving an edge uses `ceil(BASE × km × avg φ / U)` percent, and avg φ ≥ `PHI_MIN` (φ is a piecewise-linear table, so its minimum over the table is its minimum anywhere).
+- *Charging:* driving an edge uses `ceil(BASE × km × avg φ / (U / S))` battery units of 1/S percent (S = `BATTERY_STEPS` = 10, so 0.1 %), and avg φ ≥ `PHI_MIN` (φ is a piecewise-linear table, so its minimum over the table is its minimum anywhere).
   So the route uses at least E(v) kWh. The plan starts with (b − r)·U usable kWh and must end at or above the reserve, so it must charge at least E(v) − (b − r)·U kWh.
   `charge_power(b, T)` = vehicle taper × charger derating, both ≤ 1 × P_max, and `charge_time` and `up` only round up. So charging time ≥ that energy / P_max.
 - *Waiting* is ≥ 0.
@@ -64,7 +64,7 @@ If the goal cannot be reached from v at all, D(v) = ∞ and h₂ = ∞, which is
 `tests/test_optimality.py` and `tests/test_h2_real.py` check this inequality on every step generated (`check_consistency=True`).
 
 **3. A* is then optimal.** `search` is A* graph search with a closed set. It stops when it *expands* a goal state, not when it generates one.
-All step costs are positive (at least one 15-minute slot), and there are finitely many states (48 h horizon, whole percent, 15-minute slots).
+All step costs are positive (at least one 15-minute slot), and there are finitely many states (48 h horizon, 0.1 % battery steps, 15-minute slots).
 A consistent heuristic makes f non-decreasing along every path, so the first goal state expanded has the least cost (Russell and Norvig, 2020, Section 3.5.2).
 
 **4. The pruning keeps optimality.** With waiting allowed, `search` skips a state (v, b, t) at a wait place (a charger or the origin)
@@ -87,7 +87,7 @@ States reached by waiting are never pruned, so the copy itself is not cut off.
 - Every charger must be a wait place (`g.wait_places ⊇ g.chargers`). `load_graph` and the tests set wait places = chargers + origin.
 - h₂ must be rebuilt (`make_h2`) after `set_heat_model()` if the change could lower `PHI_MIN`. Today `PHI_MIN` = 1.0 at 20–25 °C for any hot penalty ≥ 0, so T16's sensitivity runs are safe.
 
-**What "optimal" does not cover.** The plan is the best one *in the model*: 15-minute slots (each edge and charge rounded up), whole battery percent, charge targets 50, 60, …, 100%, waits of 15, 60 or 120 minutes, the 48 h horizon, and the φ and charging numbers from T07.
+**What "optimal" does not cover.** The plan is the best one *in the model*: 15-minute slots (each edge and charge rounded up), battery in 0.1 % steps, charge targets 50, 60, …, 100%, waits of 15, 60 or 120 minutes, the 48 h horizon, and the φ and charging numbers from T07.
 A finer model (any charge target, any wait) could find a slightly faster real trip.
 Baseline P2's `dominance="fifo"` pruning is *not* safe in heat, on purpose: it is the classic "arriving earlier is never worse" assumption we compare against.
 
@@ -95,8 +95,8 @@ Baseline P2's `dominance="fifo"` pruning is *not* safe in heat, on purpose: it i
 
 | Check | Where | Result |
 | --- | --- | --- |
-| A* cost = UCS cost, 60 random graphs, random heat days | `tests/test_optimality.py` | 60/60, 0 consistency violations, 0 overestimates at the start, pruning changed the cost 0 times; 76% fewer states |
-| A* cost = UCS cost on the real graph (T09), ERA5 summer and winter (T08), every departure hour | `tests/test_h2_real.py` | 48/48, 0 consistency violations; about 99% fewer states (≈2,000 vs ≈185,000) |
+| A* cost = UCS cost, 60 random graphs, random heat days | `tests/test_optimality.py` (whole percent) and `tests/test_optimality.py 0.1` | Both: 60/60, 0 consistency violations, 0 overestimates at the start, pruning changed the cost 0 times. 74% fewer states at 0.1 % (8,084 vs 31,029), 76% at whole percent |
+| A* cost = UCS cost on the real graph (T09), ERA5 summer and winter (T08), every departure hour | `tests/test_h2_real.py` | 48/48, 0 consistency violations; 99.7% fewer states (109,822 vs 40,558,655). Rerun 2026-11-18 with 0.1 % battery steps and per-road-piece temperatures (T11); 17 min |
 | Pruning off vs on, real graph | `tests/test_h2_real.py` | same cost at every hour tested |
 | Charging is FIFO at every charger, both days | `tests/test_h2_real.py` | holds everywhere |
 
