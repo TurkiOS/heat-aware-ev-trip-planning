@@ -103,6 +103,41 @@ when it has to wait, well under the "few minutes" limit, so no coarsening is nee
 **Which chargers this needs.** The waiting case uses PlugShare's coming-soon sites at Al Quwayiyah (km 157) and Zalim (one coming soon, one open).
 With open chargers only there is still no plan (the 443 km gap is too long at any hour).
 
+## The two charger cases side by side (`experiments/scenarios.py`)
+
+Case A: all chargers (open + coming soon, Tesla's planned sites included). Case B: the same without Tesla's six planned sites,
+so the 385 km gap Al Quwayiyah → Zalim is back. Both ERA5 days, every departure hour, battery in 0.1 % steps;
+every run is in `experiments/results/scenarios_0.1.csv`.
+
+| Case | Day | P1 safe | P1 unsafe | P2 has a plan | P3 has a plan | P3 waits | P3 faster than P2 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A all chargers | summer | 10 | **14** | 24 | 24 | 0 | 0 |
+| A all chargers | winter | 15 | 9 | 24 | 24 | 0 | 0 |
+| B without Tesla planned | summer | 9 | **15** | **9** | 24 | **15** | 0 |
+| B without Tesla planned | winter | 11 | 13 | 11 | 24 | 13 | 0 |
+
+(out of 24 departure hours each). "Unsafe": P1's plan, replayed in the real temperatures, drops below the 10 % reserve; it never strands the car.
+
+- **Case A:** waiting never helps (P2 = P3 at every hour). The heat-aware planners matter because P1, which assumes 25 °C, is unsafe for 14 of 24 summer departures.
+- **Case B:** for every hour where P2 has a plan, P3 has the same one; for every hour where P2 has none, P3 still finds a safe plan by waiting at a charger.
+  Summer: departures 05:00–19:00 wait for the night (P3 arrives 06:00 the next morning).
+  Winter: departures 16:00–05:00 wait for the **warmer** middle of the day, because the model's cold side makes the car use more
+  energy at night (φ = 1.08 at 11 °C, cabin heating). That cold side comes from a car with a resistive heater (T07 calls it conservative),
+  so the winter effect may be overstated.
+- "P3 faster than P2" is 0 everywhere: on this corridor waiting never makes a trip *faster*, it makes trips *possible*. That matches the made-up corridor (T06 notes).
+
+**The same two cases with 1 % steps** (the current default; `scenarios.py --battery-step 1`, `experiments/results/scenarios_1.csv`):
+
+| Case | Day | P1 safe | P1 unsafe | P2 has a plan | P3 has a plan | P3 waits |
+| --- | --- | --- | --- | --- | --- | --- |
+| A all chargers | summer | 24 | 0 | 24 | 24 | 0 |
+| A all chargers | winter | 24 | 0 | 24 | 24 | 0 |
+| B without Tesla planned | summer | 0 | 0 | 0 | 0 | 0 |
+| B without Tesla planned | winter | 0 | 0 | 0 | 0 | 0 |
+
+With 1 % steps nothing separates the planners: in case A all three are always safe, and in case B nobody finds a plan (the rounding makes the 381 km leg look too long at every hour).
+This run took 14 minutes, because in case B every search has to exhaust the 48 h horizon before it reports "no plan".
+
 ## Results to reproduce
 
 ```bash
@@ -110,6 +145,7 @@ python experiments/real_trip.py                  # the table above
 python experiments/real_trip.py --all-hours      # every hour, summer
 python experiments/real_trip.py --all-hours --day winter
 python experiments/real_trip.py --battery-step 0.1 --no-tesla-planned --all-hours   # the trial
+python experiments/scenarios.py                  # both charger cases, both days, every hour (about 3 min)
 python tests/test_real_trip.py
 ```
 

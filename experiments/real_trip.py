@@ -98,6 +98,17 @@ def itinerary(g, info, plan, t0, clim):
     return rows
 
 
+def drop_tesla_planned(g, info):
+    """Remove Tesla's planned sites from the graph (the 385 km gap comes back)."""
+    for n in list(info["chargers_at"]):
+        info["chargers_at"][n] = [r for r in info["chargers_at"][n]
+                                  if r["id"] not in TESLA_PLANNED]
+        if not info["chargers_at"][n]:
+            del info["chargers_at"][n]
+    g.chargers = set(info["chargers_at"])
+    g.wait_places = g.chargers | {info["origin"]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--day", default="summer")
@@ -112,13 +123,7 @@ def main():
     planner.set_battery_steps(round(1 / a.battery_step))
     g, info = load_graph()
     if a.no_tesla_planned:
-        for n in list(info["chargers_at"]):
-            info["chargers_at"][n] = [r for r in info["chargers_at"][n]
-                                      if r["id"] not in TESLA_PLANNED]
-            if not info["chargers_at"][n]:
-                del info["chargers_at"][n]
-        g.chargers = set(info["chargers_at"])
-        g.wait_places = g.chargers | {info["origin"]}
+        drop_tesla_planned(g, info)
     clim = climate(info, a.day)
     h = make_h2(g, info["destination"])
     which = "open + coming soon" + (", without Tesla planned" if a.no_tesla_planned else "")

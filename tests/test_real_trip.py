@@ -53,11 +53,24 @@ b = search(g, O, D, B0, T0, same, h)
 assert (a["cost"], a["plan"]) == (b["cost"], b["plan"])
 drive_cost.cache_clear()
 
-# 5. battery in 0.1 % steps, without Tesla's planned sites: the 385 km gap
-#    (Al Quwayiyah -> Zalim) is back. Leaving at 14:00, the no-wait planner
-#    finds no plan and ours waits at a charger for the night (about 15 s).
+# 5. battery in 0.1 % steps, the two charger cases, leaving at 14:00 in summer
 import planner  # noqa: E402
 planner.set_battery_steps(10)
+
+#    Case A, all chargers: P1's plan drops below the reserve in the real heat;
+#    P2 and P3 find the same safe plan, without waiting.
+p1 = search(g, O, D, B0, T0, FLAT_25, h, allow_wait=False, dominance="fifo")
+p2 = search(g, O, D, B0, T0, clim, h, allow_wait=False, dominance="fifo")
+p3 = search(g, O, D, B0, T0, clim, h)
+r1 = simulate(g, p1["plan"], O, B0, T0, clim)
+print(f"0.1 % steps, case A (all chargers): P1 lowest {r1['lowest']} %, "
+      f"P2 {p2['cost'] / 60:.2f} h, P3 {p3['cost'] / 60:.2f} h")
+assert r1["ok"] and not r1["safe"]
+assert p2["cost"] == p3["cost"] and not any(k == "wait" for k, _ in p3["plan"])
+
+#    Case B, without Tesla's planned sites: the 385 km gap (Al Quwayiyah ->
+#    Zalim) is back. The no-wait planner finds no plan; ours waits at a
+#    charger for the night (about 15 s).
 TESLA_PLANNED = {"sc10721", "sc10722", "sc11575", "sc11576", "sc11924", "sc12325"}
 for n in list(info["chargers_at"]):
     info["chargers_at"][n] = [r for r in info["chargers_at"][n] if r["id"] not in TESLA_PLANNED]
@@ -70,7 +83,7 @@ p2 = search(g, O, D, B0, T0, clim, h, allow_wait=False, dominance="fifo")
 p3 = search(g, O, D, B0, T0, clim, h, check_consistency=True)
 r3 = simulate(g, p3["plan"], O, B0, T0, clim)
 waits = [w for k, w in p3["plan"] if k == "wait"]
-print(f"0.1 % steps, no Tesla planned: P2 {'no plan' if p2['plan'] is None else p2['cost']}, "
+print(f"0.1 % steps, case B (without Tesla planned): P2 {'no plan' if p2['plan'] is None else p2['cost']}, "
       f"P3 {p3['cost'] / 60:.2f} h with {sum(waits)} min of waiting, lowest {r3['lowest']} %")
 assert p2["plan"] is None
 assert waits and r3["safe"] and r3["time"] == p3["cost"] and p3["violations"] == 0
