@@ -1,7 +1,7 @@
 # T16 — Map figure, search-speed table and sensitivity test
 
 **Status:** done
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-22
 
 ## What it is
 
@@ -16,7 +16,7 @@ The supporting results: a map of our planner's plan, how much faster A* is than 
 | 1 | Map: P3's summer Riyadh–Jeddah plan with each charging stop and wait labelled | Done: `figures/fig_map.pdf` (both charger cases, leaving 14:00) |
 | 2 | Table: states explored and runtime, UCS vs A*, on the same trips | Done: `figures/table_search_speed.tex`, 16 trips |
 | 3 | Sensitivity: rerun the Fig. 2 experiment with the heat effect at 50 % and 150 %; one sentence | Done: `figures/fig_sensitivity.pdf`, sentence below |
-| 4 | Match the style of Figs. 2–4 | Figs. 2–4 (T15) are not made yet, so T16 sets the style: `experiments/figstyle.py`, for T15 to use too |
+| 4 | Match the style of Figs. 2–4 | Done: all figures use `experiments/figstyle.py`; the map and sensitivity figures were redrawn with T15 (see T15's doc) |
 
 ## Files
 
@@ -37,7 +37,7 @@ python experiments/search_speed.py          # about 2 minutes
 
 ![map](../figures/fig_map.png)
 
-P3's plan on the summer day (2025-07-23), leaving Riyadh at 14:00 with 90 %, drawn on the T09 road graph. Numbered circles are charging stops, and orange marks a stop with a wait. The itinerary is under each map.
+P3's plan on the summer day (2025-07-23), leaving Riyadh at 14:00 with 90 %, drawn on the T09 road graph. Numbered circles are charging stops; a green-filled one is a stop with a wait. Case B labels the 381 km leg without a charger. The itinerary is under each map.
 
 - **Case A (all chargers):** 9.75 h, four short charges (Halaban, Al Humiyat, Zalim, As Sayl As Saghir), no waiting, arriving 23:45 with 18 %.
 - **Case B (without Tesla's planned sites):** 16.00 h. It charges to 100 % at Al Quwayiyah (km 165) at 15:30, **waits 6 h there until 22:00**, crosses the 381 km leg to Zalim at night, and arrives 06:00 the next day with 18 %.
@@ -95,9 +95,9 @@ The 100 % rows are exactly T11's results.
 
 - **Winter does not change** with the heat effect: the winter day stays below about 28 °C on the route, so the hot side of φ hardly applies and chargers never derate.
   P1's 9 and 13 winter failures, and P3's winter waits in case B, come from the cold side of φ (cabin heating, which T07 calls conservative).
-- **In the figure,** lines that lie on top of each other are shifted by ±0.25 so all three stay visible (P3 at 0 is drawn slightly above the axis).
+- **In the figure,** lines that lie on top of each other are shifted slightly sideways so all three stay visible; every value is drawn at its exact height.
 
 ## What is left
 
-- T15 (Turki): Figs. 2–4 should use `experiments/figstyle.py` so all figures match. The failure definition above, "no plan, unsafe or stranded", is a suggestion for Fig. 2's metric (also in T14's notes).
+- T15 used `experiments/figstyle.py` and the failure definition above ("no plan, unsafe or stranded") for Fig. 2.
 - The figures and table are not in `report/main.tex` yet. That is the Experiments section's task (T23).
