@@ -13,7 +13,8 @@ One file per project task: what the task is, its steps, what was done and what i
 | T12 — Method write-up | [T12-method-writeup.md](T12-method-writeup.md) | Written (report §3, one figure); waiting for Mohammed's review |
 | T13 — h₂ correctness | [T13-h2-correctness.md](T13-h2-correctness.md) | Paragraph and full argument written; A* = UCS on the real graph 48/48; waiting for Turki's review |
 | T14 — Gate | [T14-gate.md](T14-gate.md) | Gate passed: 288 runs, no errors, A* = UCS on 5 real trips; T12/T13 reviews and professor questions open |
-| T16 — Map, search speed, sensitivity | [T16-map-speed-sensitivity.md](T16-map-speed-sensitivity.md) | Done: map of P3's plan (both cases), A* vs UCS on 16 trips (85 % fewer states), conclusion holds at 50 % and 150 % heat effect; shared figure style for T15 |
+| T16 — Map, search speed, sensitivity | [T16-map-speed-sensitivity.md](T16-map-speed-sensitivity.md) | Done: map of P3's plan (both cases), A* vs UCS on 16 trips (85 % fewer states), conclusion holds at 50 % and 150 % heat effect; shared figure style (`figstyle.py`) |
+| T15 — Main figures | [T15-main-figures.md](T15-main-figures.md) | Done: Fig. 2 outcomes (P1 fails 14/24 summer hours, P2 no plan on 15/24 without Tesla's sites, P3 safe at all 96), Fig. 3 trip time, Fig. 4 when P3 waits (summer: always until 22:00) |
 
 ## Template for a new task
 

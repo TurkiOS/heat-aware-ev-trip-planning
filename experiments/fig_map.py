@@ -91,12 +91,12 @@ def draw(ax, g, info, case, day, hour):
                label="charger place")
     route, st, t_end, b_end = stops(g, info, p["plan"], hour * 60, clim)
     ax.plot([lon(n) for n in route], [lat(n) for n in route], color=COLORS["P3"], lw=2,
-            zorder=3, label="P3 route")
+            zorder=3, label=f"P3 route, summer, leaving {clock(hour * 60)}")
     for i, s in enumerate(st, 1):
         n = s["node"]
         waited = s["wait"] > 0
         ax.scatter([lon(n)], [lat(n)], s=70, zorder=5, marker="o",
-                   color=COLORS["P1"] if waited else "white", edgecolor="black", linewidth=0.7)
+                   color=COLORS["P3"] if waited else "white", edgecolor="black", linewidth=0.7)
         ax.annotate(str(i), (lon(n), lat(n)), ha="center", va="center", fontsize=6,
                     fontweight="bold", color="white" if waited else "black", zorder=6)
         line = (f"{i}  {place_name(info['chargers_at'][n])} (km {s['km']:.0f}), {clock(s['arrive'])}: "
@@ -104,21 +104,30 @@ def draw(ax, g, info, case, day, hour):
         if waited:
             line += f"; wait {s['wait'] / 60:.0f} h, leave {clock(s['wait_to'])}"
         s["text"] = line
-    for n, name, off, ha in [(O, "Riyadh", (0, 7), "center"), (D, "Jeddah", (0, 7), "center")]:
+    for n, name, off, va in [(O, "Riyadh", (0, 7), "bottom"), (D, "Jeddah", (0, -7), "top")]:
         ax.scatter([lon(n)], [lat(n)], s=30, marker="s", color="black", zorder=5)
         ax.annotate(name, (lon(n), lat(n)), xytext=off, textcoords="offset points",
-                    ha=ha, va="bottom", fontsize=7, fontweight="bold", zorder=6)
+                    ha="left" if name == "Jeddah" else "center", va=va, fontsize=7,
+                    fontweight="bold", zorder=6)
+    # the longest leg without a charger stop, labelled where it is
+    k = max(range(len(st) - 1), key=lambda i: st[i + 1]["km"] - st[i]["km"])
+    a, b = st[k], st[k + 1]
+    if b["km"] - a["km"] > 300:
+        mid = route[(route.index(a["node"]) + route.index(b["node"])) // 2]
+        ax.annotate(f"{b['km'] - a['km']:.0f} km\nwithout a charger", (lon(mid), lat(mid)),
+                    xytext=(-4, 14), textcoords="offset points", ha="right", va="bottom",
+                    fontsize=6.5, arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6))
     # the itinerary, under the map
     rows = [f"Leave Riyadh {clock(hour * 60)} with {B0} %"] + [s["text"] for s in st] + \
            [f"Arrive Jeddah {clock(t_end)} with {b_end:.0f} %"]
     ax.text(0.0, -0.14, "\n".join(rows), transform=ax.transAxes, ha="left", va="top",
             fontsize=6.5, linespacing=1.35)
     waits = sum(s["wait"] for s in st)
-    title = {"A": "Case A: all chargers", "B": "Case B: no Tesla planned sites"}[case]
-    ax.set_title(f"{title} — {p['cost'] / 60:.2f} h, "
-                 f"{len(st)} stops, {'no waiting' if not waits else f'waits {waits / 60:.0f} h'}")
+    title = {"A": "Case A, all chargers", "B": "Case B, without Tesla's planned sites"}[case]
+    ax.set_title(f"{title}: {p['cost'] / 60:.2f} h, "
+                 f"{'no waiting' if not waits else f'waits {waits / 60:.0f} h'}")
     ax.set_aspect(1 / math.cos(math.radians(23)))
-    ax.set_xlim(38.8, 47.1)
+    ax.set_xlim(38.5, 47.1)
     ax.set_ylim(20.9, 25.3)
     ax.xaxis.set_major_formatter(lambda x, _: f"{x:.0f}°E")
     ax.yaxis.set_major_formatter(lambda y, _: f"{y:.0f}°N")
@@ -143,7 +152,7 @@ def main():
     from matplotlib.lines import Line2D
     handles, _ = axes[0].get_legend_handles_labels()
     handles += [Line2D([], [], marker="o", ls="", ms=6, mfc="white", mec="black", label="charging stop"),
-                Line2D([], [], marker="o", ls="", ms=6, mfc=COLORS["P1"], mec="black",
+                Line2D([], [], marker="o", ls="", ms=6, mfc=COLORS["P3"], mec="black",
                        label="charging stop with a wait")]
     axes[0].legend(handles=handles, loc="upper left", handlelength=1.5)
     fig.subplots_adjust(wspace=0.08, bottom=0.3)

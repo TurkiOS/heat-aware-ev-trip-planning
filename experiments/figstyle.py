@@ -28,7 +28,49 @@ MARKERS = {"P1": "s", "P2": "^", "P3": "o"}
 LINES = {"P1": "--", "P2": ":", "P3": "-"}
 LABELS = {"P1": "P1: assumes 25 °C", "P2": "P2: real heat, no waiting",
           "P3": "P3: real heat + waiting (ours)"}
+SHORT = {"P1": "P1  heat-blind", "P2": "P2  no waiting", "P3": "P3  ours"}
 GREY, LIGHT = "#6b6b6b", "#d4d4d4"
+
+# outcome of one departure (Fig. 2): light = fine, darker = worse; still
+# ordered light -> dark in grey print
+OUTCOME = {"safe": "#e4e4e4", "unsafe": "#CC79A7", "no plan": "#2b2b2b"}
+OUTCOME_LABEL = {"safe": "safe", "unsafe": "goes below the 10 % reserve",
+                 "no plan": "no plan found"}
+RESULTS = Path(__file__).resolve().parent / "results"
+
+
+def outcome(verdict):
+    """Map a scenarios.csv verdict to safe / unsafe / no plan (stranded counts as unsafe)."""
+    if verdict == "safe":
+        return "safe"
+    if verdict == "no plan":
+        return "no plan"
+    return "unsafe"
+
+
+def load_scenarios(name="scenarios_0.1.csv"):
+    """T11/T14 runs as {(case, day, hour, planner): row}, numbers converted."""
+    import csv
+    out = {}
+    with (RESULTS / name).open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            for k in ("planned_h", "replayed_h", "lowest_pct", "wait_min"):
+                r[k] = float(r[k]) if r[k] else None
+            r["outcome"] = outcome(r["verdict"])
+            out[(r["case"], r["day"], int(r["depart_hour"]), r["planner"])] = r
+    return out
+
+
+def hour_axis(ax, lo=0, hi=24, step=6, which="x"):
+    """Clock labels (00:00, 06:00, ... 00:00 +1d) on an hours axis."""
+    ticks = list(range(lo, hi + 1, step))
+    lab = [f"{t % 24:02d}:00" + (" +1d" if t >= 24 else "") for t in ticks]
+    if which == "x":
+        ax.set_xticks(ticks)
+        ax.set_xticklabels(lab)
+    else:
+        ax.set_yticks(ticks)
+        ax.set_yticklabels(lab)
 
 
 def apply():

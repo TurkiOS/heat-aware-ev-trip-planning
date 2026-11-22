@@ -77,24 +77,27 @@ def plot(fails):
     import matplotlib.pyplot as plt
     from figstyle import COLORS, LABELS, LINES, MARKERS, TWO_COL, apply, save
     apply()
-    fig, axes = plt.subplots(1, 4, figsize=(TWO_COL, 1.9), sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(TWO_COL, 1.95), sharey=True)
     panels = [(c, d) for c in ("A", "B") for d in ("summer", "winter")]
-    x = [s * 100 for s in SCALES]
     for ax, (case, day) in zip(axes, panels):
         for i, p in enumerate(PLANNERS):
             y = [fails.get((s, case, day, p), 0) for s in SCALES]
-            ax.plot(x, [v + (i - 1) * 0.25 for v in y], color=COLORS[p], ls=LINES[p],
-                    marker=MARKERS[p], label=LABELS[p])     # small offsets: lines that coincide stay visible
+            x = [k + (i - 1) * 0.09 for k in range(len(SCALES))]   # shifted sideways, values exact
+            ax.plot(x, y, color=COLORS[p], ls=LINES[p], marker=MARKERS[p], label=LABELS[p],
+                    clip_on=False, zorder=3 + i)
         ax.set_title(f"Case {case}, {day}")
-        ax.set_xticks(x)
-        ax.set_xticklabels([f"{v:.0f} %" for v in x])
-        ax.axvline(100, color="#bbbbbb", lw=0.6, zorder=0)
-        ax.set_xlabel("heat effect (T07 = 100 %)")
-    axes[0].set_ylabel("failed departure hours (of 24)")
-    axes[0].set_ylim(-1, 25)
+        ax.set_xticks(range(len(SCALES)))
+        ax.set_xticklabels([f"{s:.0%}".replace("%", " %") for s in SCALES])
+        ax.set_xlim(-0.35, len(SCALES) - 0.65)
+        ax.axvline(1, color="#bbbbbb", lw=0.6, zorder=0)
+    axes[0].set_ylabel("failed departures (of 24)")
+    axes[0].set_ylim(0, 24)
     axes[0].set_yticks([0, 6, 12, 18, 24])
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=3,
-               bbox_to_anchor=(0.5, 1.1))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3,
+               bbox_to_anchor=(0.5, 0.98))
+    fig.supxlabel("heat effect on driving energy and charger power (100 % = our model)",
+                  fontsize=8, y=-0.1)
+    fig.subplots_adjust(wspace=0.1)
     return save(fig, "fig_sensitivity")
 
 
