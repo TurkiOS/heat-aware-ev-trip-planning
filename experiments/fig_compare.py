@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
-from figstyle import COLORS, OUTCOME, TWO_COL, apply, load_scenarios, save  # noqa: E402
+from figstyle import OUTCOME, TWO_COL, apply, load_scenarios, save  # noqa: E402
 
 PLANNERS = ["P1", "P2", "P3"]
 TITLE = {"P1": "P1: ignores the heat", "P2": "P2: heat, but no waiting",
@@ -33,6 +33,8 @@ TRIPS = [("riyadh-madinah", "Riyadh → Madinah"), ("makkah-buraydah", "Makkah �
          ("riyadh-jeddah", "Riyadh → Jeddah"), ("dammam-buraydah", "Dammam → Buraydah"),
          ("madinah-dammam", "Madinah → Dammam"), ("jeddah-dammam", "Jeddah → Dammam")]
 KINDS = ["safe", "unsafe", "no plan"]
+# one colour per outcome, the same in every panel
+COLOR = {"safe": "#009E73", "unsafe": OUTCOME["unsafe"], "no plan": OUTCOME["no plan"]}
 
 
 def shares(runs, trips, planner):
@@ -53,7 +55,7 @@ def main():
             left = 0.0
             for kind in KINDS:
                 w = 100 * c[kind] / n
-                color = COLORS[p] if kind == "safe" else OUTCOME[kind]
+                color = COLOR[kind]
                 ax.barh(y, w, left=left, height=0.72 if y else 0.86, color=color, lw=0)
                 left += w
             pct = 100 * c["safe"] / n
@@ -66,7 +68,7 @@ def main():
                 ax.text(pct + 2, y, txt, ha="left", va="center", fontsize=7,
                         color="white" if c["safe"] < n else "black", **bold)
         total, n = shares(runs, groups[0], p)
-        ax.set_title(TITLE[p], color=COLORS[p], fontweight="bold", fontsize=8)
+        ax.set_title(TITLE[p], fontweight="bold", fontsize=8)
         ax.set_xlim(0, 100)
         ax.set_xticks([0, 25, 50, 75, 100])
         ax.set_xticklabels(["0", "", "50", "", "100"])
@@ -83,9 +85,9 @@ def main():
     axes[0].get_yticklabels()[0].set_fontweight("bold")
     axes[0].set_ylim(ys[-1] + 0.6, -0.6)
     axes[1].set_xlabel("share of the departures, % (each trip: 24 hours × 2 days × 2 charger cases)")
-    handles = [Patch(color="#9a9a9a", label="safe plan (bar in the planner's colour)"),
-               Patch(color=OUTCOME["unsafe"], label="plan goes below the 10 % reserve"),
-               Patch(color=OUTCOME["no plan"], label="no plan found")]
+    handles = [Patch(color=COLOR["safe"], label="safe plan"),
+               Patch(color=COLOR["unsafe"], label="plan goes below the 10 % reserve"),
+               Patch(color=COLOR["no plan"], label="no plan found")]
     fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.55, 0.985),
                handlelength=1.2, columnspacing=1.6)
     fig.subplots_adjust(wspace=0.12)
