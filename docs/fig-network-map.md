@@ -39,7 +39,7 @@ One map with everything the experiment runs on, for the start of the report: the
 
 ## What it shows
 
-- **The heat is in the interior.** At 15:00 the inland roads (Riyadh, Al Quwayiyah, Dammam road) are at 45–48 °C, while the Red Sea coast stays near 30–35 °C. The two 381 km stretches that decide our results both run through the hottest part.
+- **The heat is in the interior.** At 15:00 the inland roads are at 43–45 °C (Riyadh 44.1, Al Quwayiyah 44.4, Zalim 43.1, halfway to Dammam 44.4), while the Red Sea coast is cooler (Jeddah 36.9, Jazan 32.3). The two 381 km stretches that decide our results both run through the hottest part.
 - **The chargers are in the cities and along Riyadh–Makkah.** Away from them there are long empty stretches. Two of them (381 km) are just inside the car's range, which is exactly where heat and waiting matter. The others are longer than the range, so those trips are impossible today.
 - **Tesla's planned sites sit inside one of the two 381 km stretches.** That is the whole difference between case A and case B.
 
