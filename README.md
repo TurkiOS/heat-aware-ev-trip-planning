@@ -20,9 +20,9 @@ python tests/test_counterexample.py   # 385 km gap in summer: no-wait planner fi
 python tests/test_optimality.py       # 60 random graphs: A* with h2 gives the same cost as UCS
 python tests/test_corridor.py         # made-up 950 km corridor, every departure hour, summer and winter
 python tests/test_temperature.py      # ERA5 temperature tables (T08)
-python tests/test_roadgraph.py        # real Riyadh-Jeddah graph (T09) with chargers (T10); about 2 min
+python tests/test_roadgraph.py        # real road graph (T09, T17) with chargers (T10), Riyadh-Jeddah; about 2 min
 python tests/test_real_trip.py        # P1, P2, P3 plan and replay a real summer trip, both charger cases (T11); about 1 min
-python tests/test_h2_real.py          # A* = UCS on the real graph, 48 departures (T13); about 17 min
+python tests/test_h2_real.py          # A* = UCS on the real graph, 48 departures (T13); about 3 min
 ```
 
 Each test exits with an error if a check fails.
@@ -31,18 +31,26 @@ The battery is tracked in steps of 0.1 % (`planner.BATTERY_STEPS = 10`; see docs
 The two tests on made-up graphs (`test_optimality`, `test_corridor`) use whole-percent steps for speed;
 `python tests/test_optimality.py 0.1` runs the 0.1 % version (slower).
 
-## The real trip
+## The real trips
+
+Twelve trips between ten Saudi cities (`data/trips.csv`, T17), each planned on its own
+corridor of the OSM road graph with the real chargers and ERA5 temperatures.
 
 ```bash
-python experiments/real_trip.py                     # summer day, leave Riyadh at 14:00
-python experiments/real_trip.py --no-tesla-planned  # without Tesla's planned chargers (385 km gap)
-python experiments/real_trip.py --all-hours         # every departure hour (add --day winter)
-python experiments/scenarios.py                     # both charger cases, both days, every hour (about 3 min)
+python experiments/real_trip.py                     # Riyadh -> Jeddah, summer day, leave at 14:00
+python experiments/real_trip.py --trip jeddah-dammam --all-hours   # any trip, every departure hour
+python experiments/real_trip.py --no-tesla-planned  # without Tesla's planned chargers (381 km gap)
+python experiments/scenarios.py --jobs 2            # all trips, both charger cases, both days, every hour (about 6 min)
+python experiments/gate.py                          # checks every run (T14); about 6 min
+python experiments/fig_trips.py                     # all-trips figure and table (T17)
 ```
 
-Plans Riyadh -> Jeddah with P1 (assumes 25 C), P2 (real heat, no waiting) and P3 (ours),
-then replays each plan in the simulator under the real ERA5 temperatures.
-`scenarios.py` writes every run to `experiments/results/`.
+Each trip is planned with P1 (assumes 25 C), P2 (real heat, no waiting) and P3 (ours),
+then each plan is replayed in the simulator under the real ERA5 temperatures.
+`scenarios.py` writes every run to `experiments/results/`; results are in docs/T17.
+
+Rebuilding the data needs the packages in `requirements.txt` (osmnx, xarray, cdsapi, ...) and,
+for ERA5, a Copernicus CDS key in `.cdsapirc` at the repo root (git-ignored).
 
 ## Report
 

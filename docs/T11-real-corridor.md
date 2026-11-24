@@ -3,6 +3,8 @@
 **Status:** done
 **Last updated:** 2026-11-18
 
+> **T17 update (2026-11-24):** rerun on the T17 graph with the other 11 trips: Riyadh → Jeddah gives the same picture (case B summer: P2 plans 8/24, P3 waits on 16/24, at 14:00 P3 takes 16.00 h and waits 6 h at Al Quwayiyah). The case-B gap is 381 km. See [T17](T17-more-trips.md).
+
 ## What it is
 
 Moving the three planners from the made-up corridor to the real one.

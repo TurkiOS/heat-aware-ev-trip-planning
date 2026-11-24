@@ -48,16 +48,21 @@ def outcome(verdict):
     return "unsafe"
 
 
-def load_scenarios(name="scenarios_0.1.csv"):
-    """T11/T14 runs as {(case, day, hour, planner): row}, numbers converted."""
+def load_scenarios(name="scenarios_0.1.csv", trip="riyadh-jeddah"):
+    """One trip's runs as {(case, day, hour, planner): row}, numbers converted.
+    trip=None: every trip, keyed {(trip, case, day, hour, planner): row}."""
     import csv
     out = {}
     with (RESULTS / name).open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
+            r.setdefault("trip", "riyadh-jeddah")        # files from before T17
+            if trip is not None and r["trip"] != trip:
+                continue
             for k in ("planned_h", "replayed_h", "lowest_pct", "wait_min"):
                 r[k] = float(r[k]) if r[k] else None
             r["outcome"] = outcome(r["verdict"])
-            out[(r["case"], r["day"], int(r["depart_hour"]), r["planner"])] = r
+            key = (r["case"], r["day"], int(r["depart_hour"]), r["planner"])
+            out[key if trip is not None else (r["trip"],) + key] = r
     return out
 
 

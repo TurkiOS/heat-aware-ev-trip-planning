@@ -5,7 +5,7 @@ wait labelled, for both charger cases (T11), leaving Riyadh at 14:00.
     .venv/bin/python experiments/fig_map.py [--hour 14] [--day summer]
 
 Left: case A (all chargers), P3 does not wait. Right: case B (without
-Tesla's planned sites, the 385 km gap), P3 waits at Al Quwayiyah for the
+Tesla's planned sites, the 381 km gap), P3 waits at Al Quwayiyah for the
 night. Grey: the T09 road graph; small dots: charger places.
 Writes figures/fig_map.pdf and .png.
 """

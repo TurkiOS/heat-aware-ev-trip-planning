@@ -1,0 +1,1868 @@
+{
+ "fetched": "2026-11-23",
+ "data": [
+  {
+   "type": "node",
+   "id": 4375537390,
+   "lat": 24.6505045,
+   "lon": 46.8391131,
+   "tags": {
+    "amenity": "charging_station",
+    "name": "مستودعات أرامكس الرئيسيه",
+    "name:ar": "مستودعات أرامكس الرئيسيه"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4409337190,
+   "lat": 26.3014562,
+   "lon": 43.7725477,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4424783792,
+   "lat": 21.4554775,
+   "lon": 39.8783259,
+   "tags": {
+    "amenity": "charging_station",
+    "name": "البسامي لشحن السيارات والبضائع",
+    "name:ar": "البسامي لشحن السيارات والبضائع"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4530210290,
+   "lat": 21.6518798,
+   "lon": 39.1580476,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715381389,
+   "lat": 24.6522236,
+   "lon": 46.8089551,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4943482623,
+   "lat": 29.0827718,
+   "lon": 48.1245788,
+   "tags": {
+    "amenity": "charging_station",
+    "operator": "prabhu"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5003953224,
+   "lat": 29.368546,
+   "lon": 47.9762158,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5287776123,
+   "lat": 24.650215,
+   "lon": 46.740835,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7272376161,
+   "lat": 24.8286,
+   "lon": 46.8159,
+   "tags": {
+    "amenity": "charging_station",
+    "name": "البسامي لنقل السيارات"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7273175068,
+   "lat": 24.8298,
+   "lon": 46.8146,
+   "tags": {
+    "amenity": "charging_station",
+    "name": "البسامي لنقل السيارات"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435730,
+   "lat": 25.6702543,
+   "lon": 39.2976827,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435731,
+   "lat": 21.6167738,
+   "lon": 39.1717101,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435732,
+   "lat": 24.4712325,
+   "lon": 39.5828712,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435733,
+   "lat": 24.0839594,
+   "lon": 38.0896157,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435734,
+   "lat": 18.0812682,
+   "lon": 43.0961841,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435735,
+   "lat": 24.1312746,
+   "lon": 47.2700608,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435736,
+   "lat": 20.0036821,
+   "lon": 42.6143468,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435737,
+   "lat": 24.8638402,
+   "lon": 46.6435558,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435738,
+   "lat": 23.487809,
+   "lon": 46.8685556,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435740,
+   "lat": 24.8035697,
+   "lon": 46.7505008,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435741,
+   "lat": 24.6328037,
+   "lon": 46.5639639,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435742,
+   "lat": 24.6659529,
+   "lon": 46.6990882,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435743,
+   "lat": 24.6898232,
+   "lon": 46.5942192,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435744,
+   "lat": 19.1177699,
+   "lon": 42.1286469,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435745,
+   "lat": 26.6541087,
+   "lon": 49.9173581,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435746,
+   "lat": 24.4928554,
+   "lon": 44.3692893,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435747,
+   "lat": 26.3734206,
+   "lon": 50.0909722,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435748,
+   "lat": 24.0780627,
+   "lon": 45.2843516,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435749,
+   "lat": 26.367577,
+   "lon": 50.058952,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435750,
+   "lat": 24.5297946,
+   "lon": 46.6536141,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435751,
+   "lat": 19.564486,
+   "lon": 41.9576025,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435752,
+   "lat": 25.2451326,
+   "lon": 45.2594233,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435753,
+   "lat": 25.9198578,
+   "lon": 49.6559019,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435754,
+   "lat": 24.6980942,
+   "lon": 46.7730582,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435755,
+   "lat": 25.3550986,
+   "lon": 49.5411462,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435756,
+   "lat": 26.5783233,
+   "lon": 37.9427218,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435757,
+   "lat": 18.9363989,
+   "lon": 42.1871567,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435758,
+   "lat": 24.7010476,
+   "lon": 46.7700755,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435759,
+   "lat": 22.107952,
+   "lon": 39.3104339,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435760,
+   "lat": 26.7080994,
+   "lon": 50.0526005,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435761,
+   "lat": 21.6328515,
+   "lon": 39.1634542,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435762,
+   "lat": 28.4251325,
+   "lon": 48.4843182,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435763,
+   "lat": 21.5819473,
+   "lon": 39.1506492,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435764,
+   "lat": 21.7463561,
+   "lon": 39.1482621,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435765,
+   "lat": 21.5986844,
+   "lon": 39.1920626,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435766,
+   "lat": 27.158233,
+   "lon": 49.5433832,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435767,
+   "lat": 28.4203298,
+   "lon": 45.9819889,
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443435768,
+   "lat": 22.7985114,
+   "lon": 39.0344292,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450169,
+   "lat": 21.6146343,
+   "lon": 39.6927936,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450170,
+   "lat": 21.5809718,
+   "lon": 39.2296726,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450171,
+   "lat": 21.4748454,
+   "lon": 39.9192148,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450172,
+   "lat": 26.380519,
+   "lon": 50.0116969,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450173,
+   "lat": 25.8671352,
+   "lon": 43.48261,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450174,
+   "lat": 21.5273968,
+   "lon": 39.2157143,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450175,
+   "lat": 19.8709528,
+   "lon": 41.5737998,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450176,
+   "lat": 24.8647552,
+   "lon": 40.4976708,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450177,
+   "lat": 16.965096,
+   "lon": 42.8108293,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450178,
+   "lat": 16.900702,
+   "lon": 42.547794,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450179,
+   "lat": 24.48523,
+   "lon": 39.6818608,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450180,
+   "lat": 25.8636597,
+   "lon": 44.2183077,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450181,
+   "lat": 27.5211932,
+   "lon": 41.6884803,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450182,
+   "lat": 21.3735273,
+   "lon": 39.8040032,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450183,
+   "lat": 21.7691848,
+   "lon": 39.1945517,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450184,
+   "lat": 26.3069383,
+   "lon": 44.8047781,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450185,
+   "lat": 20.0055119,
+   "lon": 41.5033865,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450186,
+   "lat": 21.5882446,
+   "lon": 39.2058223,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450187,
+   "lat": 21.604505,
+   "lon": 39.2108595,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450188,
+   "lat": 21.2837311,
+   "lon": 40.4026455,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450189,
+   "lat": 26.0885996,
+   "lon": 43.9844513,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450190,
+   "lat": 26.2555204,
+   "lon": 36.444515,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450191,
+   "lat": 17.5464779,
+   "lon": 44.2302275,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450193,
+   "lat": 24.7373553,
+   "lon": 46.707269,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450195,
+   "lat": 28.389191,
+   "lon": 36.590309,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450197,
+   "lat": 29.9529592,
+   "lon": 40.1926447,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450198,
+   "lat": 21.805478,
+   "lon": 39.1503166,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450200,
+   "lat": 26.2992968,
+   "lon": 50.1818508,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450202,
+   "lat": 26.4111374,
+   "lon": 50.0927049,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450203,
+   "lat": 17.4807763,
+   "lon": 47.0990029,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450204,
+   "lat": 27.3409839,
+   "lon": 35.7080234,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-18:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450205,
+   "lat": 26.4308246,
+   "lon": 50.0680447,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450206,
+   "lat": 26.2926215,
+   "lon": 50.2072727,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450207,
+   "lat": 21.5260495,
+   "lon": 39.7883123,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450208,
+   "lat": 18.1958625,
+   "lon": 42.5242675,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450209,
+   "lat": 19.0949851,
+   "lon": 41.9399589,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450210,
+   "lat": 24.8080899,
+   "lon": 46.6635292,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450211,
+   "lat": 26.3738243,
+   "lon": 43.900482,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450212,
+   "lat": 21.3735723,
+   "lon": 39.8039764,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450213,
+   "lat": 19.1321994,
+   "lon": 41.0823762,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450214,
+   "lat": 21.2690397,
+   "lon": 40.4043942,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450215,
+   "lat": 21.3566366,
+   "lon": 39.7912521,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450216,
+   "lat": 18.3073666,
+   "lon": 42.7072799,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450217,
+   "lat": 24.5238405,
+   "lon": 44.4205248,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450218,
+   "lat": 21.5631273,
+   "lon": 39.2125386,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450219,
+   "lat": 21.296007,
+   "lon": 40.4179153,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450220,
+   "lat": 18.2894591,
+   "lon": 42.7400673,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450221,
+   "lat": 17.109457,
+   "lon": 42.599167,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450222,
+   "lat": 21.6047992,
+   "lon": 39.1093111,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450224,
+   "lat": 21.6043903,
+   "lon": 39.1092843,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450225,
+   "lat": 21.6031484,
+   "lon": 39.1093486,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450227,
+   "lat": 24.6909784,
+   "lon": 46.7323154,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450229,
+   "lat": 26.2866672,
+   "lon": 50.2071602,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11443450230,
+   "lat": 21.6251121,
+   "lon": 39.1284353,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Fr 17:00-21:00; Mo-Th,Sa-Su 09:00-22:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0331",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12046092503,
+   "lat": 27.0018178,
+   "lon": 49.6553898,
+   "tags": {
+    "amenity": "charging_station",
+    "contact:instagram": "electrominksa",
+    "contact:linkedin": "electromin-emobility",
+    "email": "operations@electromin.com",
+    "name": "Electromin",
+    "opening_hours": "Mo-Th,Sa-Su 09:00-21:00",
+    "operator": "Electromin",
+    "phone": "+966 800 244 0332",
+    "website": "https://electromin.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12875893945,
+   "lat": 21.6330998,
+   "lon": 39.1551115,
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "brand": "Tesla Supercharger",
+    "brand:wikidata": "Q17089620",
+    "capacity": "8",
+    "fee": "yes",
+    "name": "Jeddah Supercharger",
+    "operator": "Tesla",
+    "operator:wikidata": "Q478214"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13556790136,
+   "lat": 21.5935322,
+   "lon": 39.2275739,
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "brand": "Tesla Supercharger",
+    "brand:wikidata": "Q17089620",
+    "capacity": "8",
+    "fee": "yes",
+    "name": "Jeddah Supercharger",
+    "opening_hours": "24/7",
+    "operator": "Tesla",
+    "operator:wikidata": "Q478214",
+    "socket:type2_combo:output": "250 kW",
+    "website": "https://www.tesla.com/de_ch/findus?bounds=21.59577920566486%2C39.2319172845146%2C21.5914845986262%2C39.22290506222456&location=459856"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13662440497,
+   "lat": 24.7421685,
+   "lon": 46.6037939,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13665136279,
+   "lat": 23.2885666,
+   "lon": 39.9340734,
+   "tags": {
+    "amenity": "charging_station",
+    "bicycle": "no",
+    "motorcar": "yes",
+    "panoramax": "036fbcfa-8f0a-4ebb-bd97-6709d22174cd"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13688399401,
+   "lat": 21.2774272,
+   "lon": 40.4470306,
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "brand": "Tesla Supercharger",
+    "brand:website": "https://www.tesla.com/supercharger",
+    "brand:wikidata": "Q17089620",
+    "fee": "yes",
+    "frequency": "0",
+    "motorcar": "designated",
+    "name": "Jouri Mall Supercharger",
+    "network": "Supercharger",
+    "network:website": "https://www.tesla.com/supercharger",
+    "network:wikidata": "Q17089620",
+    "opening_hours": "24/7",
+    "operator": "Tesla",
+    "operator:wikidata": "Q478214",
+    "ref:tesla": "28910",
+    "website": "https://www.tesla.com/findus/location/supercharger/28910"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13689376101,
+   "lat": 21.5836062,
+   "lon": 39.141094,
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "brand:website": "https://www.tesla.com/supercharger",
+    "brand:wikidata": "Q17089620",
+    "fee": "yes",
+    "frequency": "0",
+    "motorcar": "designated",
+    "network:website": "https://www.tesla.com/supercharger",
+    "network:wikidata": "Q17089620",
+    "opening_hours": "24/7",
+    "operator:wikidata": "Q478214",
+    "ref:tesla": "459962",
+    "website": "https://www.tesla.com/findus/location/supercharger/459962"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13761202142,
+   "lat": 26.3890075,
+   "lon": 50.1495256,
+   "tags": {
+    "amenity": "charging_station",
+    "capacity": "160kW",
+    "operator": "SASCO"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13761205358,
+   "lat": 26.2903599,
+   "lon": 49.7862005,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1301758311,
+   "center": {
+    "lat": 24.808251,
+    "lon": 46.6634392
+   },
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1499193915,
+   "center": {
+    "lat": 29.2737629,
+    "lon": 48.0450781
+   },
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "capacity": "2",
+    "fee": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1551771781,
+   "center": {
+    "lat": 24.7651937,
+    "lon": 46.7163931
+   },
+   "tags": {
+    "addr:city": "Riyadh",
+    "addr:postcode": "12483",
+    "addr:street": "Yunis Ibn Al Khatib",
+    "amenity": "charging_station",
+    "brand": "Tesla Supercharger",
+    "brand:wikidata": "Q17089620",
+    "capacity": "8",
+    "covered": "yes",
+    "fixme": "exact location to be confirmed once updated sat data is available; EVIQ fast charger nearby (shared spots?)",
+    "level": "0",
+    "name": "Supercharger Riyadh, Saudi Arabia",
+    "operator": "Tesla",
+    "operator:wikidata": "Q478214"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1552112871,
+   "center": {
+    "lat": 26.3901229,
+    "lon": 50.0384961
+   },
+   "tags": {
+    "amenity": "charging_station",
+    "brand": "Tesla"
+   }
+  }
+ ]
+}

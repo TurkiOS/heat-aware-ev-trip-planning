@@ -3,6 +3,8 @@
 **Status:** done
 **Last updated:** 2026-11-22
 
+> **T17 update (2026-11-24):** Figs. 2–4 stay the Riyadh → Jeddah detail and were regenerated on the T17 graph (case B summer: P1 and P2 fail 16/24, P3 0; P3 waits until 22:15). The new `fig_trips.pdf` shows all 12 trips; see [T17](T17-more-trips.md).
+
 ## What it is
 
 The main results of the project, as three figures. Fig. 2 is the headline.

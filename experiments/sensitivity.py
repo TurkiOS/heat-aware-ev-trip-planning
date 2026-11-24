@@ -3,7 +3,8 @@ T16 sensitivity test: rerun the Fig. 2 experiment (which planners fail, for
 each departure hour, summer and winter) with the heat effect at 50 %, 100 %
 and 150 % of T07's numbers.
 
-    .venv/bin/python experiments/sensitivity.py     # about 4.5 minutes
+    .venv/bin/python experiments/sensitivity.py              # every trip, about 3 x scenarios.py
+    .venv/bin/python experiments/sensitivity.py --plot-only  # redraw from sensitivity.csv
 
 "Heat effect" is both ways heat enters the model (T07), scaled together:
   - the driving-energy penalty, phi(44 C) - 1 = 0.085 -> 0.0425 / 0.1275
@@ -11,13 +12,15 @@ and 150 % of T07's numbers.
   - the charger derating depth, 1 - DERATE_MIN = 0.49 -> 0.25 / 0.74
     (power at 50 C: 51 % of full -> 75 % / 26 %).
 The cold side of phi (cabin heating) is not heat and stays as it is.
-Everything else is T11's setup (scenarios.py): both charger cases, 24
-departure hours, P1 / P2 / P3, every plan replayed under the real (scaled)
-model.
+Everything else is T11's setup (scenarios.py): every trip of data/trips.csv
+(T17), both charger cases, 24 departure hours, P1 / P2 / P3, every plan
+replayed under the real (scaled) model.
 
 A departure hour FAILS for a planner if it has no plan, or its plan replays
 below the 10 % reserve (unsafe) or strands the car. This is the failure
-rate T15 plots in Fig. 2.
+rate T15 plots in Fig. 2. The figure counts only the trips that are possible
+at all: a trip with a charger gap longer than the car's range fails for every
+planner at every heat setting, so it would only add a constant.
 
 Writes experiments/results/sensitivity.csv and figures/fig_sensitivity.pdf.
 """
@@ -52,28 +55,34 @@ def run_all():
         s = time.time()
         print(f"heat effect {scale:.0%}: phi(44 C) = {planner.phi(44):.3f}, "
               f"charger power at 50 C = {planner.charger_derate(50):.2f} of full")
-        for r in scenarios.run(0.1):
+        for r in scenarios.run(0.1, jobs=2):
             rows.append({"heat_scale": scale, **r})
         print(f"  {time.time() - s:.0f} s")
     planner.set_heat_model(hot_penalty_44=BASE_PENALTY, derate_min=1.0 - BASE_DEPTH)
     return rows
 
 
-def table(rows):
-    """Failed departure hours (out of 24) per scale, case, day and planner."""
-    out = {}
+def possible_trips(rows):
+    """Trips where some planner has a plan (at some scale and hour)."""
+    return list(dict.fromkeys(r["trip"] for r in rows if r.get("planned_h") not in (None, "")))
+
+
+def table(rows, trips):
+    """Failed departure hours per scale, case, day and planner, summed over
+    `trips` (out of 24 x len(trips)); and P3's departures with a wait."""
+    out, waits = {}, {}
     for r in rows:
+        if r["trip"] not in trips:
+            continue
         k = (r["heat_scale"], r["case"], r["day"], r["planner"])
         out[k] = out.get(k, 0) + failed(r)
-    waits = {}
-    for r in rows:
         if r["planner"] == "P3" and r.get("waits"):
             k = (r["heat_scale"], r["case"], r["day"])
             waits[k] = waits.get(k, 0) + 1
     return out, waits
 
 
-def plot(fails):
+def plot(fails, n_trips):
     import matplotlib.pyplot as plt
     from figstyle import COLORS, LABELS, LINES, MARKERS, TWO_COL, apply, save
     apply()
@@ -81,7 +90,7 @@ def plot(fails):
     panels = [(c, d) for c in ("A", "B") for d in ("summer", "winter")]
     for ax, (case, day) in zip(axes, panels):
         for i, p in enumerate(PLANNERS):
-            y = [fails.get((s, case, day, p), 0) for s in SCALES]
+            y = [100 * fails.get((s, case, day, p), 0) / (24 * n_trips) for s in SCALES]
             x = [k + (i - 1) * 0.09 for k in range(len(SCALES))]   # shifted sideways, values exact
             ax.plot(x, y, color=COLORS[p], ls=LINES[p], marker=MARKERS[p], label=LABELS[p],
                     clip_on=False, zorder=3 + i)
@@ -90,9 +99,9 @@ def plot(fails):
         ax.set_xticklabels([f"{s:.0%}".replace("%", " %") for s in SCALES])
         ax.set_xlim(-0.35, len(SCALES) - 0.65)
         ax.axvline(1, color="#bbbbbb", lw=0.6, zorder=0)
-    axes[0].set_ylabel("failed departures (of 24)")
-    axes[0].set_ylim(0, 24)
-    axes[0].set_yticks([0, 6, 12, 18, 24])
+    axes[0].set_ylabel(f"failed departures (%)\n{n_trips} trips × 24 hours")
+    axes[0].set_ylim(0, 100)
+    axes[0].set_yticks([0, 25, 50, 75, 100])
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3,
                bbox_to_anchor=(0.5, 0.98))
     fig.supxlabel("heat effect on driving energy and charger power (100 % = our model)",
@@ -109,23 +118,33 @@ def main():
         for r in rows:
             r["heat_scale"] = float(r["heat_scale"])
             r["waits"] = int(r["waits"]) if r["waits"] else None
+            r.setdefault("trip", "riyadh-jeddah")          # file from before T17
     else:
         rows = run_all()
         with OUT.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["heat_scale"] + scenarios.COLS)
             w.writeheader()
             w.writerows(rows)
-    fails, waits = table(rows)
-    print(f"\nFailed departure hours out of 24 (no plan, unsafe or stranded); "
-          f"P3 waits in brackets")
-    print(f"{'case':<5}{'day':<8}{'heat':>6} | {'P1':>3} {'P2':>3} {'P3':>3} | P3 waits")
+    trips = possible_trips(rows)
+    fails, waits = table(rows, trips)
+    print(f"\nFailed departure hours out of {24 * len(trips)} ({len(trips)} possible trips "
+          f"x 24; no plan, unsafe or stranded) and P3 departures with a wait")
+    print(f"{'case':<5}{'day':<8}{'heat':>6} | {'P1':>4} {'P2':>4} {'P3':>4} | P3 waits")
     for case in ("A", "B"):
         for day in ("summer", "winter"):
             for s in SCALES:
                 f = [fails.get((s, case, day, p), 0) for p in PLANNERS]
-                print(f"{case:<5}{day:<8}{s:>6.0%} | {f[0]:3d} {f[1]:3d} {f[2]:3d} | "
-                      f"{waits.get((s, case, day), 0):3d}")
-    print("wrote", plot(fails).relative_to(HERE.parent), f"({time.time() - t:.0f} s)")
+                print(f"{case:<5}{day:<8}{s:>6.0%} | {f[0]:4d} {f[1]:4d} {f[2]:4d} | "
+                      f"{waits.get((s, case, day), 0):4d}")
+    print("\nPer trip at 50 / 100 / 150 %: failed departures P1/P2/P3 (of 24)")
+    for trip in trips:
+        f1, _ = table(rows, [trip])
+        for case in ("A", "B"):
+            print(f"  {trip:<16} {case}  " + "   ".join(
+                f"{day[:3]} " + "  ".join("/".join(str(f1.get((s, case, day, p), 0))
+                                                   for p in PLANNERS) for s in SCALES)
+                for day in ("summer", "winter")))
+    print("wrote", plot(fails, len(trips)).relative_to(HERE.parent), f"({time.time() - t:.0f} s)")
 
 
 if __name__ == "__main__":

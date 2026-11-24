@@ -10,9 +10,9 @@ Open P1 markers: the plan goes below the 10 % reserve. Crosses on the axis:
 P2 finds no plan. P3 is shown for every hour because it never fails.
 
 The plan asked for "extra time of P1 and P2 compared with P3". Whenever P2
-has a plan it takes exactly as long as P3 (68 of 68 departures), and P1 is
-faster than P3 only where its plan goes below the reserve (the 28 case-B
-departures where P3 waits). So the extra time is zero wherever the
+has a plan it takes exactly as long as P3 (67 of 67 departures, T17 graph),
+and P1 is faster than P3 only where its plan goes below the reserve (44
+departures, among them all 29 case-B departures where P3 waits). So the extra time is zero wherever the
 comparison is fair; the honest picture is the trip time itself, with the
 failures marked.
 
@@ -65,11 +65,11 @@ def main():
     axes[0].set_yticks([0, 5, 10, 15, 20, 25])
     axes[0].set_ylabel("trip time to Jeddah (h)")
     # the explanation where it matters: case B, P3's waiting
-    axes[0].text(11.5, 17.5, "All three take about 9.75 h:\nP2 and P3 are safe at no extra time,\n"
+    axes[0].text(11.5, 17.5, "All three take about 10 h:\nP2 and P3 are safe at no extra time,\n"
                  "P1 goes below the reserve on 14 of 24\ndepartures and is up to 30 min late",
                  fontsize=6.5, ha="center", va="center")
     b = axes[1]
-    b.annotate("P3 waits at Al Quwayiyah\nuntil 22:00, then crosses\nthe 381 km gap at night",
+    b.annotate("P3 waits at Al Quwayiyah\nuntil 22:15, then crosses\nthe 381 km gap at night",
                xy=(9, 21), xytext=(12.2, 22.2), fontsize=6.5, ha="left", va="center",
                arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6))
     b.annotate("P2: no plan", xy=(12, 0.7), xytext=(12, 4.2), fontsize=6.5, ha="center",

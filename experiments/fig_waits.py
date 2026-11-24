@@ -106,7 +106,7 @@ def main():
               f"leg; waits end at {sorted(clock_min(x) for x in ends)}; "
               f"leg temperature {min(temp):.1f}-{max(temp):.1f} C")
     fig.legend(handles=[Patch(color=TRAVEL, label="driving and charging"),
-                        Patch(color=COLORS["P3"], label="waiting at Al Quwayiyah (km 165)")],
+                        Patch(color=COLORS["P3"], label="waiting at Al Quwayiyah (km 147)")],
                loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.975))
     print("wrote", save(fig, "fig_waits").relative_to(HERE.parent))
     a = sum(bool(runs[("A", d, hr, "P3")]["wait_min"]) for d in ("summer", "winter")

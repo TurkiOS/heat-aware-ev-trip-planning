@@ -1,10 +1,12 @@
 """
-Riyadh-Jeddah road graph from OpenStreetMap (task T09).
+Saudi intercity road graph from OpenStreetMap (task T09; widened to the
+10 cities and 12 trips of data/trips.csv in T17).
 
     python data/roads/build_graph.py download [--refresh]
         Download motorway and trunk roads (and their links) within 25 km of
-        the OSRM Riyadh-Jeddah route (T10's data/chargers/raw/route_osrm.json)
-        with osmnx, as one Overpass query, into raw/corridor.graphml.
+        the OSRM route of every trip (data/chargers/raw/routes_osrm.json,
+        written by data/chargers/chargers.py fetch) with osmnx, into
+        raw/network.graphml.
 
     python data/roads/build_graph.py build
         Turn the OSM graph into the planner's graph and write data/processed/:
@@ -16,21 +18,28 @@ Riyadh-Jeddah road graph from OpenStreetMap (task T09).
 How the OSM graph is simplified:
   1. Keep the largest strongly connected part; drive times from speed limits
      (OSM maxspeed, else SPEEDS by road type).
-  2. Key places: the origin (Riyadh centre), the destination (Jeddah centre)
-     and the chargers in data/chargers/chargers.csv. Chargers are grouped
+  2. Key places: the 10 city centres of data/cities.csv (node_id = city
+     name, kind "city") and the chargers in data/chargers/chargers.csv. Chargers are grouped
      into one key place when their OSM nodes are within CLUSTER_KM, so a
      city's many chargers do not become many short roads (each road's time
-     is rounded up to 15 minutes in the planner).
-  3. From each key place, a Dijkstra search (by drive time) that does not
-     pass through other key places finds its neighbouring key places; each
-     such fastest road becomes one road of the planner's graph (the faster
-     direction when the two differ, e.g. on divided highways).
+     is rounded up to 15 minutes in the planner). A charger place holds
+     every OSM node within MEMBER_KM of its chargers' nodes, so it is on both
+     carriageways of a divided highway (T17; a station serves both
+     directions by U-turn).
+  3. From each key place (from any of its OSM nodes), a Dijkstra search (by
+     drive time) that does not pass through other key places finds its
+     neighbouring key places; each such fastest road becomes one road of the
+     planner's graph (the faster direction when the two differ, e.g. on
+     divided highways).
   4. Each road is cut at OSM nodes into pieces of at most SEG_MIN = 15
      minutes ("waypoints"). The planner rounds every piece up to a 15-minute
      slot, so pieces just under 15 minutes lose little time; and each piece
      gets its own temperature (T08) at its midpoint. Roads meet at key
      places, which is where the planner's choices (charge, wait) are; a
      stretch shared by two roads is kept once.
+  5. Each piece lists the trips whose corridor (BUFFER_DEG around the trip's
+     OSRM route) holds any of its OSM nodes (edges.csv column trips); a trip
+     is planned on its own corridor only (src/roadgraph.py), as T09 did.
 
 Needs: osmnx, networkx, shapely (see requirements.txt).
 Road data (c) OpenStreetMap contributors, ODbL.
@@ -46,19 +55,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 RAW = HERE / "raw"
-GRAPHML = RAW / "corridor.graphml"
-ROUTE = ROOT / "data" / "chargers" / "raw" / "route_osrm.json"
+GRAPHML = RAW / "network.graphml"
+ROUTES = ROOT / "data" / "chargers" / "raw" / "routes_osrm.json"   # all trips (T17)
+CITIES = ROOT / "data" / "cities.csv"
 CHARGERS = ROOT / "data" / "chargers" / "chargers.csv"
 OUT = ROOT / "data" / "processed"
 
-ORIGIN = (24.7136, 46.6753)       # Riyadh centre (same as T10)
-DEST = (21.4858, 39.1925)         # Jeddah centre
 BUFFER_DEG = 0.25                 # ~25 km around the route (same as T10)
 ATTACH_KM = 5.0                   # a charger farther than this from a road is left out
 CLUSTER_KM = 5.0                  # chargers this close share one key place
+MEMBER_KM = 0.3                   # OSM nodes this close to a charger belong to its place
+                                  # (both carriageways of a divided highway, T17)
 SEG_MIN = 15.0                    # road pieces at most this long (the planner's slot)
+EDGE_MARGIN_DEG = 0.5             # road pieces this far outside the ERA5 table use its edge
+                                  # cell (T17: 14 pieces of Hail-Tabuk, up to 29.9 N)
 SPEEDS = {"motorway": 120, "trunk": 100, "motorway_link": 60, "trunk_link": 50}
-OVERPASS = "https://overpass.kumi.systems/api"
+OVERPASS = "https://overpass-api.de/api"   # kumi.systems hung in T17
 FILTER = '["highway"~"^(motorway|trunk)(_link)?$"]'
 
 
@@ -76,12 +88,16 @@ def download(refresh):
     if GRAPHML.exists() and not refresh:
         print(f"have {GRAPHML.relative_to(ROOT)}")
         return
-    coords = json.loads(ROUTE.read_text())["data"]["coordinates"]
-    poly = LineString(coords).simplify(0.01).buffer(BUFFER_DEG)
+    from shapely.ops import unary_union
+    routes = json.loads(ROUTES.read_text(encoding="utf-8"))["data"]
+    poly = unary_union([LineString(r["coordinates"]).simplify(0.01).buffer(BUFFER_DEG)
+                        for r in routes.values()])
     ox.settings.cache_folder = str(RAW / "cache")
     ox.settings.requests_timeout = 900
-    ox.settings.max_query_area_size = 1e13      # one query instead of ~30
+    ox.settings.max_query_area_size = 5e10      # a few dozen queries over the network
     ox.settings.overpass_url = OVERPASS
+    ox.settings.log_console = True               # progress per sub-query
+    ox.settings.overpass_rate_limit = True
     # simplify=False keeps a node every few hundred metres, so a charger's
     # nearest node is about its nearest point on the road
     G = ox.graph_from_polygon(poly, custom_filter=FILTER, simplify=False,
@@ -121,7 +137,8 @@ def nearest(pos, point):
 
 
 def key_places(pos):
-    """origin, destination and charger clusters -> {osm node: kind}."""
+    """The cities (data/cities.csv) and charger clusters -> {osm node: kind},
+    plus {osm node: city name} for the cities."""
     with open(CHARGERS, encoding="utf-8", newline="") as f:
         chargers = list(csv.DictReader(f))
     # snap each charger to its nearest OSM node (a coarse grid first, for speed)
@@ -144,30 +161,53 @@ def key_places(pos):
         (snapped if km <= ATTACH_KM else far).append((c, n, km))
     # greedy clustering: chargers in order along the route, a new key place
     # whenever a charger's node is farther than CLUSTER_KM from all existing ones
-    places = []
+    places, member = [], {}
     for c, n, km in snapped:
         for p in places:
             if haversine_km(pos[p], pos[n]) <= CLUSTER_KM:
                 break
         else:
             places.append(n)
-    origin, dest = nearest(pos, ORIGIN), nearest(pos, DEST)
+            p = n
+        member[n] = p
+    # a place is reachable from every road within MEMBER_KM of its chargers'
+    # nodes: on a divided highway both carriageways (T17; a station serves
+    # both directions by U-turn, and T09's graph only reached Zalim by luck)
+    for n, p in list(member.items()):
+        la, lo = round(pos[n][0], 1), round(pos[n][1], 1)
+        for dla in (-0.1, 0, 0.1):
+            for dlo in (-0.1, 0, 0.1):
+                for m in cell.get((round(la + dla, 1), round(lo + dlo, 1)), []):
+                    if m not in member and haversine_km(pos[m], pos[n]) <= MEMBER_KM:
+                        member[m] = p
     kinds = {p: "charger" for p in places}
-    kinds[origin], kinds[dest] = "origin", "destination"
-    return kinds, snapped, far
+    city_of = {}
+    with open(CITIES, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            centre = (float(r["lat"]), float(r["lon"]))
+            n = nearest(pos, centre)
+            kinds[n], city_of[n] = "city", r["city"]
+            print(f"  {r['city']}: nearest motorway/trunk node {haversine_km(pos[n], centre):.1f} km from the centre")
+            member[n] = n
+    return kinds, snapped, far, city_of, member
 
 
-def neighbours(adj, src, keys):
-    """Shortest roads (by time) from src to key places, not through others."""
-    dist, prev = {src: 0.0}, {src: None}
-    pq = [(0.0, src)]
+def neighbours(adj, src, member):
+    """Shortest roads (by time) from key place src (from any of its OSM
+    nodes) to other key places (to any of theirs), not through others.
+    member: OSM node -> its key place. Returns {key place: OSM node path}."""
+    starts = [n for n, k in member.items() if k == src]
+    dist, prev = {n: 0.0 for n in starts}, {n: None for n in starts}
+    pq = [(0.0, n) for n in starts]
     found = {}
     while pq:
         d, u = heapq.heappop(pq)
         if d > dist[u]:
             continue
-        if u != src and u in keys:
-            found[u] = d
+        k = member.get(u)
+        if k is not None and k != src:
+            if k not in found or d < found[k][0]:
+                found[k] = (d, u)
             continue                      # do not pass through a key place
         for v, km, mins, hwy, name in adj[u]:
             nd = d + mins
@@ -175,8 +215,8 @@ def neighbours(adj, src, keys):
                 dist[v], prev[v] = nd, u
                 heapq.heappush(pq, (nd, v))
     paths = {}
-    for k in found:
-        path, x = [], k
+    for k, (_, end) in found.items():
+        path, x = [], end
         while x is not None:
             path.append(x)
             x = prev[x]
@@ -186,16 +226,19 @@ def neighbours(adj, src, keys):
 
 def build():
     pos, adj = load_osm()
-    kinds, snapped, far = key_places(pos)
+    kinds, snapped, far, city_of, member = key_places(pos)
     keys = set(kinds)
+    member = {n: k for n, k in member.items() if k in keys}   # a city may replace a place
     print(f"OSM: {len(pos):,} nodes; key places: {len(keys)} "
-          f"({sum(k == 'charger' for k in kinds.values())} charger places)")
+          f"({sum(k == 'charger' for k in kinds.values())} charger places, "
+          f"{len(member)} OSM nodes in them)")
     edge_of = {(u, e[0]): e for u in adj for e in adj[u]}
+    rep = lambda n: member.get(n, n)            # an OSM node -> its key place (or itself)
 
     # 1. key-to-key roads as OSM node paths (one per unordered pair, the faster)
     roads = {}
     for k in keys:
-        for j, path in neighbours(adj, k, keys).items():
+        for j, path in neighbours(adj, k, member).items():
             mins = sum(edge_of[(a, b)][2] for a, b in zip(path, path[1:]))
             pair = frozenset((k, j))
             if pair not in roads or mins < roads[pair][0]:
@@ -214,13 +257,14 @@ def build():
             t += e[2]
         cuts.append(len(path) - 1)
         for i0, i1 in zip(cuts, cuts[1:]):
-            u, v, es = path[i0], path[i1], es_all[i0:i1]
+            u, v, es = rep(path[i0]), rep(path[i1]), es_all[i0:i1]
             for n in (u, v):
                 nodes.setdefault(n, "waypoint")
             main = max(es, key=lambda x: x[1])
             edges.append({"u": u, "v": v, "km": sum(x[1] for x in es),
                           "min": sum(x[2] for x in es), "mid": pos[path[(i0 + i1) // 2]],
-                          "highway": main[3], "name": main[4], "road": ri})
+                          "highway": main[3], "name": main[4], "road": ri,
+                          "osm": path[i0:i1 + 1]})
     # roads leaving the same place share their first stretch, so the same
     # piece can come from several roads: keep each piece once (the faster)
     best = {}
@@ -229,20 +273,30 @@ def build():
         if pair not in best or e["min"] < best[pair]["min"]:
             best[pair] = e
     edges = list(best.values())
-    nid = {n: (k if k in ("origin", "destination") else
+    nid = {n: (city_of[n] if k == "city" else
                 f"c{n}" if k == "charger" else f"w{n}") for n, k in nodes.items()}
+    # 3. each piece's trips: those whose corridor (BUFFER_DEG around the
+    #    trip's OSRM route, as downloaded) holds any of its OSM nodes, i.e.
+    #    the roads T09's download would have had for that trip alone. The
+    #    planner plans a trip on its own corridor only (T17), as T09 did for
+    #    Riyadh-Jeddah: on the whole network P3's search explores roads to
+    #    every other city and becomes far too slow.
+    inside = corridors(pos, {n for e in edges for n in e["osm"]})
+    for e in edges:
+        e["trips"] = ";".join(t for t in inside if any(n in inside[t] for n in e["osm"]))
     OUT.mkdir(exist_ok=True)
-    with open(OUT / "nodes.csv", "w", newline="") as f:
+    with open(OUT / "nodes.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["node_id", "lat", "lon", "kind"])
         for n, k in sorted(nodes.items(), key=lambda x: -pos[x[0]][1]):    # east to west
             w.writerow([nid[n], f"{pos[n][0]:.6f}", f"{pos[n][1]:.6f}", k])
-    with open(OUT / "edges.csv", "w", newline="") as f:
+    with open(OUT / "edges.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["u", "v", "km", "minutes", "mid_lat", "mid_lon", "highway", "name"])
+        w.writerow(["u", "v", "km", "minutes", "mid_lat", "mid_lon", "highway", "name", "trips"])
         for e in edges:
             w.writerow([nid[e["u"]], nid[e["v"]], f"{e['km']:.2f}", max(1, round(e["min"])),
-                        f"{e['mid'][0]:.6f}", f"{e['mid'][1]:.6f}", e["highway"], e["name"]])
+                        f"{e['mid'][0]:.6f}", f"{e['mid'][1]:.6f}", e["highway"], e["name"],
+                        e["trips"]])
     # 4. chargers on their key place
     places = [n for n, k in kinds.items() if k == "charger"]
     rows = []
@@ -250,7 +304,7 @@ def build():
         p = min(places, key=lambda p: haversine_km(pos[p], pos[n]))
         rows.append({**c, "node_id": nid[p],
                      "node_km": f"{haversine_km(pos[p], (float(c['lat']), float(c['lon']))):.2f}"})
-    with open(OUT / "chargers_on_graph.csv", "w", newline="") as f:
+    with open(OUT / "chargers_on_graph.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
@@ -259,6 +313,18 @@ def build():
     for c, n, km in far:
         print(f"  not attached ({km:.0f} km from a motorway/trunk road): {c['id']} {c['name'][:50]}")
     write_temps(edges, nid)
+
+
+def corridors(pos, nodes):
+    """{trip: set of graph nodes within BUFFER_DEG of the trip's OSRM route}."""
+    from shapely.geometry import LineString, Point
+    from shapely.prepared import prep
+    routes = json.loads(ROUTES.read_text(encoding="utf-8"))["data"]
+    out = {}
+    for trip, r in routes.items():
+        area = prep(LineString(r["coordinates"]).simplify(0.01).buffer(BUFFER_DEG))
+        out[trip] = {n for n in nodes if area.contains(Point(pos[n][1], pos[n][0]))}
+    return out
 
 
 def write_temps(edges, nid):
@@ -272,7 +338,18 @@ def write_temps(edges, nid):
             print(f"  no T08 table for {season}; skipped temps_{season}.csv")
             continue
         segs = [(f"{nid[e['u']]}|{nid[e['v']]}", *e["mid"]) for e in edges]
-        with open(OUT / f"temps_{season}.csv", "w", newline="") as f:
+        outside = [s for s in segs if not temps.covers(s[1], s[2], margin=EDGE_MARGIN_DEG)]
+        near = [s for s in segs if not temps.covers(s[1], s[2]) and s not in outside]
+        if near:
+            print(f"  {season}: {len(near)} road pieces lie up to {EDGE_MARGIN_DEG} deg outside "
+                  f"the ERA5 table (up to {max(s[1] for s in near):.2f} N); they use the nearest "
+                  "edge cell")
+        if outside:
+            print(f"  T08 table for {season} does not cover {len(outside)} road pieces "
+                  f"(e.g. {outside[0][1]:.2f} N, {outside[0][2]:.2f} E); skipped temps_{season}.csv. "
+                  "Run data/temperature/era5.py download and build for the wider area first.")
+            continue
+        with open(OUT / f"temps_{season}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["segment", "local_hour", "t_c"])
             for seg, h, t in temps.segment_table(segs):
