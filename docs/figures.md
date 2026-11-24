@@ -1,0 +1,53 @@
+# All figures, in report order
+
+**Last updated:** 2026-11-24 (on branch `figures-revision`, built on T17)
+
+Every figure was redrawn and checked by eye. There is no overlapping text and no clipped labels, every number matches `experiments/results/`, and every figure that shows only Riyadh → Jeddah says so. All figures use one style (`experiments/figstyle.py`): each planner has the same colour, marker and line everywhere, and the figures still read in grey print.
+
+| # | File | Script | What it shows | Main text or appendix |
+| --- | --- | --- | --- | --- |
+| 1 | `fig_network` | `fig_network.py` | The setting: all roads, 98 chargers, the long stretches without a charger, summer heat ([details](fig-network-map.md)) | main |
+| 2 | `fig_compare` | `fig_compare.py` | **The headline: how often each planner gives a safe plan, on all six possible trips** | main |
+| 3 | `fig_outcomes` | `fig_outcomes.py` | Riyadh → Jeddah: which departure hours fail, for each planner | main |
+| 4 | `fig_waits` | `fig_waits.py` | Riyadh → Jeddah, case B: when and why P3 waits | main |
+| 5 | `fig_trip_time` | `fig_trip_time.py` | Riyadh → Jeddah, summer: what safety costs in time | main or appendix |
+| 6 | `fig_map` | `fig_map.py` | One plan on the map (14:00, summer), cases A and B | appendix |
+| 7 | `fig_trips` + `table_trips.tex` | `fig_trips.py` | Per trip and season: failed departures, P3's waits, the impossible trips | appendix (the table in the main text if space) |
+| 8 | `fig_sensitivity` | `sensitivity.py --plot-only` | The result at 50 % and 150 % of our heat model | main or appendix |
+| — | `table_search_speed.tex` | `search_speed.py` | A* against uniform-cost search: same answers, 94.8 % fewer states | main |
+
+## Fig. 2 — Ours against the other approaches (new)
+
+![compare](../figures/fig_compare.png)
+
+P1 stands for the planners that ignore the day's heat, and P2 for time-dependent planners that cannot wait. Both run on the same roads, chargers, car and weather as ours, so only the idea differs. Each bar covers one trip's 96 departures (24 hours × 2 days × 2 charger cases).
+
+| Planner | Safe | Below the 10 % reserve | No plan |
+| --- | ---: | ---: | ---: |
+| P1: ignores the heat | **28 %** (160 / 576) | 416 | 0 |
+| P2: heat, no waiting | **55 %** (318 / 576) | 0 | 258 |
+| P3: heat + waiting (ours) | **99.8 %** (575 / 576) | 0 | 1 |
+
+- **P1 looks like it always has a plan, but 72 % of its plans break the safety reserve.** On the three Dammam trips that is every departure.
+- **P2 is always safe but often has nothing to offer.** On the Dammam trips it has a plan for only 11–27 % of departures.
+- **P3 is safe on all of them but one,** and that one departure (Jeddah → Dammam, case B, winter, 14:00) has no safe plan at all. P3 finds a plan whenever one exists (T13).
+- **The safety does not cost speed:** wherever P2 has a plan, P3's is exactly as fast (318 of 318). The time P3 adds is waiting, and only where nothing else is safe.
+
+## What changed in this revision
+
+| Figure | Change |
+| --- | --- |
+| `fig_compare` | **new**: the "ours against the others" figure |
+| `fig_network` | new earlier today ([fig-network-map.md](fig-network-map.md)) |
+| `fig_trip_time` | Case A has its own zoomed scale (9:45–10:15). On the shared 0–26 h scale the three lines were indistinguishable. The note "P2 and P3 are safe at no extra time" was no longer true on the T17 graph. It now says what the data shows: P1 is 15 min faster only at the five hours where its plan goes below the reserve. |
+| `fig_outcomes`, `fig_waits` | Say "Riyadh → Jeddah", now that there are 12 trips. Fig. 4: grid lines no longer cut through the bars, and the "waits end" labels no longer touch the temperature curve. |
+| `fig_sensitivity` | P3's rise at 150 % in summer is marked with *: no safe plan exists there (the summer Dammam trips), so it is not a P3 failure. Without the mark, it read as "P3 fails as often as P2". |
+| `fig_map`, `fig_trips` | Checked, no change needed |
+
+## Run them all
+
+```bash
+for f in fig_network fig_compare fig_outcomes fig_trip_time fig_map fig_trips; do .venv/bin/python experiments/$f.py; done
+.venv/bin/python experiments/fig_waits.py              # about 1.5 min (reruns P3 for case B)
+.venv/bin/python experiments/sensitivity.py --plot-only
+```

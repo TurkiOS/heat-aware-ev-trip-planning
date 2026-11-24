@@ -17,6 +17,7 @@ One file per project task: what the task is, its steps, what was done and what i
 | T15 — Main figures | [T15-main-figures.md](T15-main-figures.md) | Done: Fig. 2 outcomes (P1 fails 14/24 summer hours, P2 no plan on 15/24 without Tesla's sites, P3 safe at all 96), Fig. 3 trip time, Fig. 4 when P3 waits (summer: always until 22:00). Regenerated in T17 (now 16/24, until 22:15) |
 | T17 — More trips | [T17-more-trips.md](T17-more-trips.md) | Done: 10 cities, 12 trips; 6 possible, 6 impossible (no DC charger for 418–1,055 km); P3 safe on 575/576 departures, P1 unsafe on every Dammam departure, P2 no plan on 16–23 of 24 there; graph fixes, same-time pruning (all trips in 6 min); gate passed |
 | Fig. 1 — Network map | [fig-network-map.md](fig-network-map.md) | Done: all 12 trips' roads, 98 DC chargers (open, coming soon, Tesla planned), stretches of 370+ km without a charger, summer 15:00 temperature |
+| All figures | [figures.md](figures.md) | Report order and one-line message per figure; new headline `fig_compare` (safe plans on the six possible trips: P1 28 %, P2 55 %, P3 99.8 %); revision of every figure |
 
 ## Template for a new task
 

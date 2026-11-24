@@ -83,8 +83,10 @@ def main():
     handles = [Patch(color=OUTCOME[k], label=OUTCOME_LABEL[k]) for k in KINDS]
     handles.append(Line2D([], [], marker="o", ls="", ms=2.5, color="black",
                           label="P3 plan includes a wait"))
-    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.985),
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.56, 0.985),
                handlelength=1.1, columnspacing=1.4)
+    fig.text(0.0, 1.035, "Riyadh → Jeddah", fontsize=9, fontweight="bold", ha="left",
+             va="center")
     fig.subplots_adjust(wspace=0.16, hspace=0.32)
     print("wrote", save(fig, "fig_outcomes").relative_to(HERE.parent))
     for case in "AB":

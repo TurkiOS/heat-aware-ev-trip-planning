@@ -1,9 +1,9 @@
 # T15 — Main figures: failures, trip time, waiting
 
 **Status:** done
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-24
 
-> **T17 update (2026-11-24):** Figs. 2–4 stay the Riyadh → Jeddah detail and were regenerated on the T17 graph (case B summer: P1 and P2 fail 16/24, P3 0; P3 waits until 22:15). The new `fig_trips.pdf` shows all 12 trips; see [T17](T17-more-trips.md).
+> **Updated 2026-11-24 for T17's graph.** Figs. 2–4 show Riyadh → Jeddah, now on the T17 road graph (926 km, Al Quwayiyah at km 147). The numbers below are the new ones. For all 12 trips see the headline comparison `fig_compare` ([figures.md](figures.md)) and [T17](T17-more-trips.md).
 
 ## What it is
 
@@ -14,8 +14,8 @@ The main results of the project, as three figures. Fig. 2 is the headline.
 ## Headline
 
 > In summer, a planner that ignores heat (P1) plans trips that go below the 10 % battery reserve on **14 of 24** departure hours, even with every charger available.
-> Without Tesla's planned sites, the heat-aware planner that cannot wait (P2) finds **no plan** on **15 of 24** summer departure hours.
-> Our planner (P3) finds a safe plan at **all 96** departures (24 hours × 2 days × 2 charger cases). It waits on 15 of the 24 summer departures without Tesla's sites, and never needs to with them.
+> Without Tesla's planned sites, the heat-aware planner that cannot wait (P2) finds **no plan** on **16 of 24** summer departure hours.
+> Our planner (P3) finds a safe plan at **all 96** departures (24 hours × 2 days × 2 charger cases). It waits on 16 of the 24 summer departures without Tesla's sites, and never needs to with them.
 
 ## Steps
 
@@ -49,15 +49,15 @@ One cell per planner and departure hour. Grey: safe. Pink: the plan, replayed un
 | Case | Day | P1 heat-blind | P2 no waiting | P3 ours |
 | --- | --- | --- | --- | --- |
 | A all chargers | summer | 14 | 0 | 0 |
-| A all chargers | winter | 9 | 0 | 0 |
-| B without Tesla's planned sites | summer | 15 | 15 | 0 |
-| B without Tesla's planned sites | winter | 13 | 13 | 0 |
+| A all chargers | winter | 10 | 0 | 0 |
+| B without Tesla's planned sites | summer | 16 | 16 | 0 |
+| B without Tesla's planned sites | winter | 14 | 13 | 0 |
 
 What it shows:
 
-- **Knowing the heat makes plans safe.** P1 fails from 05:00 to 18:00 in summer, the departures that drive through the afternoon heat. P2 and P3, which know the hourly temperature, never go below the reserve.
-- **Waiting is what makes a plan possible across the long gap.** In case B, P2 fails at exactly the hours where P3 waits. Without waiting, the heat-aware planner can only report "no plan".
-- **No plan strands the car.** P1's failures go down to 5.5 % at the lowest. They break the safety margin but do not run out. That is why the reserve is the metric: without it, P1 would look fine.
+- **Knowing the heat makes plans safe.** P1 fails from 05:00 to 18:00 in summer (case A), the departures that drive through the afternoon heat. P2 and P3, which know the hourly temperature, never go below the reserve.
+- **Waiting is what makes a plan possible across the long gap.** In case B, P2 has no plan at exactly the hours where P3 waits. Without waiting, the heat-aware planner can only report "no plan".
+- **No plan strands the car.** P1's failures on this trip go down to 5.7 % at the lowest. They break the safety margin but do not run out. That is why the reserve is the metric: without it, P1 would look fine.
 - **Winter has failures too,** from the cold side of φ (cabin heating, which T07 calls conservative). It is the only part of the result that does not come from heat.
 
 ## Fig. 3 — What the trips take (summer)
@@ -66,10 +66,10 @@ What it shows:
 
 Trip time from Riyadh to Jeddah by departure hour, as replayed under the real temperatures.
 
-- **Case A:** all three take about 9.75 h. P2 and P3 are safe at no extra time. P1 plans 9.75 h but takes up to 10.25 h, because it charges in heat it did not plan for.
-- **Case B:** P3 takes 10 h at night and up to 25 h during the day: it waits at Al Quwayiyah until 22:00 and crosses the 381 km leg at night. P1 takes 10 h but goes below the reserve at every one of those hours. P2 has no plan.
+- **Case A** (drawn zoomed in, 9:45–10:15): P2 and P3 have the same plan at every hour and are always safe: 9.75 h at night, 10 h by day. P1 always plans 9.75 h. At 05:00–08:00 and 17:00 it is 15 min faster than P3, and at each of those hours its plan goes below the reserve. At other hours it charges in heat it did not plan for and takes up to 30 min longer than it planned (10.25 h at 10:00).
+- **Case B:** P3 takes 10 h at night and up to 26 h during the day: it waits at Al Quwayiyah until 22:15 and crosses the 381 km leg at night. P1 takes 10 h but goes below the reserve at every one of those hours. P2 has no plan.
 
-**Why trip time instead of "extra time compared with P3":** when P2 has a plan, it is exactly as fast as P3 (all 68 such departures). P1 is faster than P3 only on the 28 case-B departures where P3 waits, and every one of those P1 plans goes below the reserve. So wherever the comparison is fair the extra time is zero, and the real story is where each planner fails and what the safe plan costs. The cost of safety in case B is the wait (up to 15 h), not a slower drive.
+**Why trip time instead of "extra time compared with P3":** when P2 has a plan, it is exactly as fast as P3 (all 67 such departures on this trip, and all 318 on the six possible trips). P1 is faster than P3 on 44 departures: the 29 case-B departures where P3 waits, and 15 others where P3 takes 15 min longer. Every one of those P1 plans goes below the reserve. So wherever the comparison is fair the extra time is zero, and the real story is where each planner fails and what the safe plan costs. The cost of safety is at most 15 min of driving and charging, plus the wait in case B (up to 16 h).
 
 ## Fig. 4 — When P3 waits
 
@@ -81,13 +81,13 @@ Case B. One bar per departure: grey while driving and charging, green while wait
 | --- | --- | --- | --- | --- |
 | A | summer | 0 of 24 | — | — |
 | A | winter | 0 of 24 | — | — |
-| B | summer | 15 of 24 (05:00–19:00) | Al Quwayiyah (km 165) | 22:00, every time |
-| B | winter | 13 of 24 (01:00–05:00, 16:00–23:00) | Al Quwayiyah (km 165) | 07:45 the same day, or 10:00 the next day |
+| B | summer | 16 of 24 (04:00–19:00) | Al Quwayiyah (km 147) | 22:15, every time |
+| B | winter | 13 of 24 (01:00–05:00, 16:00–23:00) | Al Quwayiyah (km 147) | 07:45 the same day, or 09:45 the next day |
 
 What it shows:
 
-- **P3 waits for a temperature window, not for night as such.** In summer it waits until the leg cools (36.5 °C at 22:00, down from 43.6 °C at 15:00). In winter it times the crossing (about 4 h) for the warmer late morning, because a cold night costs cabin heating.
-- **All waiting plans leave at the same time** (22:00 in summer), so a later departure only shortens the wait. This is the "wait as an action" idea in its simplest form: the best plan is set by the temperature, not by when you leave.
+- **P3 waits for a temperature window, not for night as such.** In summer it waits until the leg cools (36.0 °C at 22:15, down from 43.6 °C at 15:00). In winter it times the crossing (about 4 h) for the warmer late morning, because a cold night costs cabin heating.
+- **All waiting plans leave at the same time** (22:15 in summer), so a later departure only shortens the wait. This is the "wait as an action" idea in its simplest form: the best plan is set by the temperature, not by when you leave.
 - **With every charger available (case A) P3 never waits.** Waiting matters when chargers are far apart, as on today's road before Tesla's planned sites open.
 
 ## Changes to T16's figures (same style, mistakes fixed)
@@ -100,8 +100,8 @@ Every figure was checked by eye after it was drawn: no overlapping text, no clip
 
 ## Text for the report (Experiments section, T23)
 
-> Figure 2 shows the outcome of each planner for every departure hour. Ignoring heat (P1) gives plans that go below the 10 % reserve on 14 of 24 summer departures even with all chargers, and on 15 without Tesla's planned sites. Knowing the heat but not waiting (P2) is always safe with all chargers, but without Tesla's sites finds no plan on 15 of 24 summer departures. Our planner finds a safe plan at all 96 departures.
-> Where P2 has a plan, P3's plan is exactly as fast (Fig. 3): heat-awareness costs no time. Where P2 has none, P3 waits at Al Quwayiyah until the 381 km leg cools at 22:00 (Fig. 4), and arrives at 06:00 the next morning whatever time it left.
+> Over the six trips where a plan can exist (576 departures), ignoring heat (P1) gives a safe plan on 28 %, knowing the heat without waiting (P2) on 55 %, and our planner on 99.8 % (Fig. compare); the one departure without a plan has no safe plan at all. On Riyadh → Jeddah (Fig. 2), P1 goes below the 10 % reserve on 14 of 24 summer departures even with all chargers, and on 16 without Tesla's planned sites. Without Tesla's sites, P2 finds no plan on 16 of 24 summer departures.
+> Where P2 has a plan, P3's plan is exactly as fast (Fig. 3). P1 is up to 15 min faster only where its plan goes below the reserve. Where P2 has no plan, P3 waits at Al Quwayiyah until the 381 km leg cools at 22:15 (Fig. 4), and arrives at 06:00 the next morning whatever time it left.
 
 ## What is left
 
