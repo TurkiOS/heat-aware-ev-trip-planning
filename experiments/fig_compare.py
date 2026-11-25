@@ -6,11 +6,13 @@ where a plan can exist.
 
 One panel per planner (P1 assumes 25 C, as heat-blind planners do; P2 knows
 the hourly heat but cannot wait, as time-dependent planners do; P3 is ours).
-One bar per possible trip, plus all six together. Each bar is that trip's 96
-departures (24 hours x 2 ERA5 days x 2 charger cases), split into
-  safe      the plan, replayed under the real temperatures, keeps the 10 % reserve
-  unsafe    it goes below the reserve (no plan ever strands the car)
-  no plan   the planner finds none.
+One bar per possible trip, plus all six together, out of that trip's 96
+departures (24 hours x 2 ERA5 days x 2 charger cases). The filled part, in
+the planner's colour, is the share of departures with a safe plan (replayed
+under the real temperatures, it keeps the 10 % reserve). The empty part is
+the rest; a grey line under each title says what it is for that planner:
+P1's other plans go below the reserve (none strands the car), P2 finds no
+plan, and P3 has no plan on a single departure, where no safe plan exists.
 The six impossible trips (no planner has a plan, T17) are left out.
 
 Reads experiments/results/scenarios_0.1.csv; writes figures/fig_compare.pdf/.png.
@@ -21,9 +23,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
 
-from figstyle import OUTCOME, TWO_COL, apply, load_scenarios, save  # noqa: E402
+from figstyle import COLORS, TWO_COL, apply, load_scenarios, save  # noqa: E402
 
 PLANNERS = ["P1", "P2", "P3"]
 TITLE = {"P1": "P1: ignores the heat", "P2": "P2: heat, but no waiting",
@@ -33,8 +34,10 @@ TRIPS = [("riyadh-madinah", "Riyadh → Madinah"), ("makkah-buraydah", "Makkah �
          ("riyadh-jeddah", "Riyadh → Jeddah"), ("dammam-buraydah", "Dammam → Buraydah"),
          ("madinah-dammam", "Madinah → Dammam"), ("jeddah-dammam", "Jeddah → Dammam")]
 KINDS = ["safe", "unsafe", "no plan"]
-# one colour per outcome, the same in every panel
-COLOR = {"safe": "#009E73", "unsafe": OUTCOME["unsafe"], "no plan": OUTCOME["no plan"]}
+TRACK = "#eeeeee"            # the empty part of a bar
+REST = {"P1": "the rest: plans go below the 10 % reserve",
+        "P2": "the rest: no plan found",
+        "P3": "the rest: no plan found (1 departure)"}
 
 
 def shares(runs, trips, planner):
@@ -52,23 +55,21 @@ def main():
     for ax, p in zip(axes, PLANNERS):
         for y, trips in zip(ys, groups):
             c, n = shares(runs, trips, p)
-            left = 0.0
-            for kind in KINDS:
-                w = 100 * c[kind] / n
-                color = COLOR[kind]
-                ax.barh(y, w, left=left, height=0.72 if y else 0.86, color=color, lw=0)
-                left += w
+            h = 0.72 if y else 0.86
             pct = 100 * c["safe"] / n
+            ax.barh(y, 100, height=h, color=TRACK, lw=0)
+            ax.barh(y, pct, height=h, color=COLORS[p], lw=0)
             txt = f"{pct:.1f} %" if 99 < pct < 100 else f"{pct:.0f} %"
             bold = dict(fontweight="bold") if y == 0 else {}
             if pct >= 22:                                      # inside the safe part
                 ax.text(pct - 2, y, txt, ha="right", va="center", fontsize=7, color="white",
                         **bold)
             else:                                              # too short: just right of it
-                ax.text(pct + 2, y, txt, ha="left", va="center", fontsize=7,
-                        color="white" if c["safe"] < n else "black", **bold)
+                ax.text(pct + 2, y, txt, ha="left", va="center", fontsize=7, color="#333333",
+                        **bold)
         total, n = shares(runs, groups[0], p)
-        ax.set_title(TITLE[p], fontweight="bold", fontsize=8)
+        ax.set_title(TITLE[p], color=COLORS[p], fontweight="bold", fontsize=8, pad=13)
+        ax.text(50, -0.78, REST[p], ha="center", va="bottom", fontsize=6.5, color="#6b6b6b")
         ax.set_xlim(0, 100)
         ax.set_xticks([0, 25, 50, 75, 100])
         ax.set_xticklabels(["0", "", "50", "", "100"])
@@ -84,12 +85,7 @@ def main():
     axes[0].set_yticklabels(labels)
     axes[0].get_yticklabels()[0].set_fontweight("bold")
     axes[0].set_ylim(ys[-1] + 0.6, -0.6)
-    axes[1].set_xlabel("share of the departures, % (each trip: 24 hours × 2 days × 2 charger cases)")
-    handles = [Patch(color=COLOR["safe"], label="safe plan"),
-               Patch(color=COLOR["unsafe"], label="plan goes below the 10 % reserve"),
-               Patch(color=COLOR["no plan"], label="no plan found")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.55, 0.985),
-               handlelength=1.2, columnspacing=1.6)
+    axes[1].set_xlabel("departures with a safe plan, % (each trip: 24 hours × 2 days × 2 charger cases)")
     fig.subplots_adjust(wspace=0.12)
     print("wrote", save(fig, "fig_compare").relative_to(HERE.parent))
 
