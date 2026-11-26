@@ -69,7 +69,7 @@ def main():
     a.set_ylim(9.35, 10.45)
     a.set_yticks([9.75, 10, 10.25])
     a.set_yticklabels(["9:45", "10:00", "10:15"])
-    a.set_ylabel("trip time Riyadh → Jeddah (h:mm)")
+    a.set_ylabel("trip time (h:mm)")
     a.text(11.5, 9.47, "P2 and P3 (same line) are always safe. P1 is 15 min faster only at\n"
            "05:00–08:00 and 17:00, where its plan goes below the reserve",
            fontsize=6.5, ha="center", va="center")
@@ -88,8 +88,9 @@ def main():
                        mec=COLORS["P1"], label="P1 plan goes below the 10 % reserve"),
                 Line2D([], [], ls="", marker="x", ms=3.6, color=COLORS["P2"],
                        label="P2 finds no plan")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.99),
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.56, 0.99),
                handlelength=2.2, columnspacing=1.2)
+    fig.text(0.01, 1.17, "Riyadh → Jeddah", ha="left", fontsize=9, fontweight="bold")
     fig.subplots_adjust(wspace=0.2)
     print("wrote", save(fig, "fig_trip_time").relative_to(HERE.parent))
     for case in "AB":

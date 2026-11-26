@@ -92,15 +92,15 @@ def main():
                        mec=COLORS["P1"], label="P1 plan goes below the 10 % reserve"),
                 Line2D([], [], ls="", marker="x", ms=3.4, color=COLORS["P2"],
                        label="P2 finds no plan")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.96),
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.945),
                handlelength=2.2, columnspacing=1.2)
-    fig.text(0.5, 1.075, "Summer day, all chargers (case A)", ha="center", fontsize=8.5,
+    fig.text(0.5, 1.055, "Summer day, all chargers (case A)", ha="center", fontsize=8.5,
              fontweight="bold")
     axes[0, 0].text(11.5, 22, "P2 and P3 arrive together;\nP1 within 30 min, often\n"
                     "below the reserve", fontsize=6.5, ha="center", va="center")
     axes[1, 1].text(12.5, 30, "P3 waits for the cool\nnight; P1 drives on,\n"
                     "below the reserve", fontsize=6.5, ha="center", va="center")
-    fig.subplots_adjust(wspace=0.08, hspace=0.32, top=0.875)
+    fig.subplots_adjust(wspace=0.08, hspace=0.32, top=0.89)
     print("wrote", save(fig, "fig_trip_time_all").relative_to(HERE.parent))
 
 

@@ -106,14 +106,14 @@ def plot(fails, n_trips):
             ax.annotate("*", (len(SCALES) - 1 + 0.09, y3), xytext=(4, -9),
                         textcoords="offset points", fontsize=10, color=COLORS["P3"],
                         fontweight="bold", ha="left", va="center")
-    axes[0].set_ylabel(f"failed departures (%)\n{n_trips} trips × 24 hours")
+    axes[0].set_ylabel("failed departures (%)")
     axes[0].set_ylim(0, 100)
     axes[0].set_yticks([0, 25, 50, 75, 100])
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3,
                bbox_to_anchor=(0.5, 0.98))
     fig.supxlabel("heat effect on driving energy and charger power (100 % = our model)\n"
                   "* no safe plan exists on the summer Dammam trips at 150 % "
-                  "(P3 finds a plan whenever one exists)", fontsize=8, y=-0.17)
+                  "(P3 finds a plan whenever one exists)", fontsize=8, y=-0.12)
     fig.subplots_adjust(wspace=0.1)
     return save(fig, "fig_sensitivity")
 

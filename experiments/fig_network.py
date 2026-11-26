@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE))
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.patches import Polygon  # noqa: E402
+from matplotlib.patches import Patch, Polygon, Rectangle  # noqa: E402
 
 from figstyle import TWO_COL, apply, save  # noqa: E402
 from real_trip import TESLA_PLANNED, drop_tesla_planned  # noqa: E402
@@ -40,6 +40,7 @@ from roadgraph import load_graph, trips  # noqa: E402
 DATA = ROOT / "data"
 LONG = 370                     # km: drawn if at least this long (best-case range: 397 km)
 LABEL_AT = {1055: (0, -10, "center")}   # label offsets where the default hits a line
+NO_DATA = "#e3e3e3"           # Saudi Arabia outside the ERA5 box
 HOUR = 15                      # summer temperature at 15:00 local time
 XLIM, YLIM = (34.3, 51.2), (16.2, 30.4)
 
@@ -137,7 +138,7 @@ def temperature_grid():
 
 def main():
     apply()
-    fig, ax = plt.subplots(figsize=(TWO_COL, 5.6))
+    fig, ax = plt.subplots(figsize=(TWO_COL, 6.1))
 
     # temperature, then the border, then roads, gaps, chargers, cities
     la, lo, grid = temperature_grid()
@@ -152,6 +153,12 @@ def main():
         for poly in polys:
             x, y = zip(*poly[0])
             ax.plot(x, y, color="#4d4d4d", lw=0.7, zorder=1)
+            # grey where the ERA5 download has no data, white under the data box
+            ax.add_patch(Polygon(poly[0], closed=True, color=NO_DATA, lw=0, zorder=-2))
+            box = Rectangle((lo[0] - step / 2, la[0] - step / 2), lo[-1] - lo[0] + step,
+                            la[-1] - la[0] + step, color="white", lw=0, zorder=-1)
+            ax.add_patch(box)
+            box.set_clip_path(Polygon(poly[0], closed=True, transform=ax.transData))
             clip = Polygon(poly[0], closed=True, transform=ax.transData)
             im.set_clip_path(clip)          # temperature inside Saudi Arabia only
 
@@ -198,7 +205,7 @@ def main():
     offset = {"Riyadh": (9, -2, "left"), "Jeddah": (-6, -6, "right"),
               "Makkah": (6, -9, "left"), "Madinah": (-6, 3, "right"),
               "Dammam": (-6, 7, "right"), "Buraydah": (6, 3, "left"),
-              "Hail": (6, 3, "left"), "Tabuk": (0, 11, "center"),
+              "Hail": (7, 7, "left"), "Tabuk": (0, 11, "center"),
               "Abha": (6, 2, "left"), "Jazan": (6, -3, "left")}
     for c in cities:
         x, y = float(c["lon"]), float(c["lat"])
@@ -222,16 +229,17 @@ def main():
         Line2D([], [], color="#3d3d3d", lw=0.9, label="road graph (OSM motorway and trunk)"),
         Line2D([], [], color="black", lw=2.0, ls=(0, (2.2, 1.4)),
                label=f"{LONG} km or more without a DC charger"),
+        Line2D([], [], ls="", marker="s", ms=5, color="black", label="city (trip start or end)"),
         Line2D([], [], ls="", marker="o", ms=4.5, mfc="#1f1f1f", mec="white",
                label=f"DC charger, open ({n['open']})"),
         Line2D([], [], ls="", marker="o", ms=4.5, mfc="white", mec="#1f1f1f",
                label=f"DC charger, coming soon ({n['coming soon']})"),
         Line2D([], [], ls="", marker="D", ms=4.5, mfc="#0072B2", mec="white",
                label=f"Tesla planned site, case A only ({n['tesla']})"),
-        Line2D([], [], ls="", marker="s", ms=5, color="black", label="city (trip start or end)"),
+        Patch(color=NO_DATA, label="outside the temperature data"),
     ]
-    ax.legend(handles=handles, loc="upper right", frameon=True, framealpha=0.92,
-              edgecolor="none", borderpad=0.6, handlelength=2.2)
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=3,
+              frameon=False, handlelength=2.2, columnspacing=1.5)
     cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.015)
     cb.set_label(f"air temperature, 23 July 2025, {HOUR}:00 (°C, ERA5)")
     cb.outline.set_visible(False)

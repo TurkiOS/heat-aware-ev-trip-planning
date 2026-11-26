@@ -1,6 +1,6 @@
 # All figures, in report order
 
-**Last updated:** 2026-11-24 (on branch `figures-revision`, built on T17)
+**Last updated:** 2026-11-27 (on branch `figures-revision`, built on T17)
 
 Every figure was redrawn and checked by eye. There is no overlapping text and no clipped labels, every number matches `experiments/results/`, and every figure that shows only Riyadh → Jeddah says so. All figures use one style (`experiments/figstyle.py`): each planner has the same colour, marker and line everywhere, and the figures still read in grey print.
 
@@ -46,6 +46,20 @@ P1 stands for the planners that ignore the day's heat, and P2 for time-dependent
 | `fig_outcomes`, `fig_waits` | Say "Riyadh → Jeddah", now that there are 12 trips. Fig. 4: grid lines no longer cut through the bars, and the "waits end" labels no longer touch the temperature curve. |
 | `fig_sensitivity` | P3's rise at 150 % in summer is marked with *: no safe plan exists there (the summer Dammam trips), so it is not a P3 failure. Without the mark, it read as "P3 fails as often as P2". |
 | `fig_map`, `fig_trips` | Checked, no change needed |
+
+## Final-report check (2026-11-27)
+
+Every figure was opened and read as a reviewer would. Fixes:
+
+| Figure | Change |
+| --- | --- |
+| `fig_network` | The ERA5 download covers a box (16.5–29.6° N, 35.3–50.6° E), so the temperature stopped at a hard edge that looked like a drawing error. The parts of Saudi Arabia outside the box are now light grey, with a legend entry. The legend moved under the map, so it no longer covers the north-east. The Hail label no longer touches the dashed line. |
+| `fig_trip_time` | Bold "Riyadh → Jeddah" title, as in Figs. 3–4. Both y labels now say "trip time", with units. |
+| `fig_trip_time_all` | Less empty space between the legend and the panels. |
+| `fig_trips` | A gap separates the six possible trips from the six impossible ones. "1055" is now "1,055". |
+| `fig_sensitivity` | The y label is one line ("failed departures (%)"). The x label sits closer to the axis. |
+| `fig_map` | Titles say "10 h" and "16 h" instead of "10.00 h" and "16.00 h". City names have a white outline, so "Jeddah" is readable over the roads. |
+| `fig_compare`, `fig_outcomes`, `fig_waits` | Checked, no change needed |
 
 ## Run them all
 
