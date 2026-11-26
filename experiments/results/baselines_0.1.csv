@@ -1,0 +1,1153 @@
+trip,case,day,battery_step,depart_hour,planner,planned_h,replayed_h,lowest_pct,verdict,waits,wait_min,charges,states,seconds
+riyadh-madinah,A,summer,0.1,0,B1,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,0,B2,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,1,B1,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,1,B2,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,2,B1,8.75,8.75,21.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,2,B2,8.75,8.75,21.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,3,B1,8.75,8.75,20.4,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,3,B2,8.75,8.75,20.4,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,4,B1,8.75,8.75,19.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,4,B2,8.75,8.75,19.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,5,B1,8.75,9.0,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,5,B2,8.75,9.0,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,6,B1,8.75,9.0,18.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,6,B2,22.75,22.75,22.0,safe,1,840,3,357,0.0
+riyadh-madinah,A,summer,0.1,7,B1,8.75,9.25,17.8,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,7,B2,21.75,21.75,22.0,safe,1,780,3,357,0.0
+riyadh-madinah,A,summer,0.1,8,B1,8.75,9.25,17.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,8,B2,20.75,20.75,22.0,safe,1,720,3,357,0.0
+riyadh-madinah,A,summer,0.1,9,B1,8.75,9.25,17.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,9,B2,19.75,19.75,22.0,safe,1,660,3,357,0.0
+riyadh-madinah,A,summer,0.1,10,B1,8.75,9.25,17.4,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,10,B2,18.75,18.75,22.0,safe,1,600,3,357,0.0
+riyadh-madinah,A,summer,0.1,11,B1,8.75,9.0,17.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,11,B2,17.75,17.75,22.0,safe,1,540,3,357,0.0
+riyadh-madinah,A,summer,0.1,12,B1,8.75,9.25,18.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,12,B2,16.75,16.75,22.0,safe,1,480,3,357,0.0
+riyadh-madinah,A,summer,0.1,13,B1,8.75,9.25,18.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,13,B2,15.75,15.75,22.0,safe,1,420,3,357,0.0
+riyadh-madinah,A,summer,0.1,14,B1,8.75,9.25,19.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,14,B2,14.75,14.75,22.0,safe,1,360,3,357,0.0
+riyadh-madinah,A,summer,0.1,15,B1,8.75,9.0,19.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,15,B2,13.75,13.75,22.0,safe,1,300,3,357,0.0
+riyadh-madinah,A,summer,0.1,16,B1,8.75,8.75,19.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,16,B2,12.75,12.75,22.0,safe,1,240,3,357,0.0
+riyadh-madinah,A,summer,0.1,17,B1,8.75,8.75,20.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,17,B2,11.75,11.75,22.0,safe,1,180,3,357,0.0
+riyadh-madinah,A,summer,0.1,18,B1,8.75,8.75,21.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,18,B2,10.75,10.75,22.0,safe,1,120,3,357,0.0
+riyadh-madinah,A,summer,0.1,19,B1,8.75,8.75,21.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,19,B2,9.75,9.75,22.0,safe,1,60,3,357,0.0
+riyadh-madinah,A,summer,0.1,20,B1,8.75,8.75,22.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,20,B2,8.75,8.75,22.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,21,B1,8.75,8.75,22.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,21,B2,8.75,8.75,22.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,22,B1,8.75,8.75,22.8,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,22,B2,8.75,8.75,22.8,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,23,B1,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,summer,0.1,23,B2,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,0,B1,8.75,8.75,16.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,0,B2,8.75,8.75,16.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,1,B1,8.75,8.75,16.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,1,B2,8.75,8.75,16.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,2,B1,8.75,8.75,16.9,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,2,B2,8.75,8.75,16.9,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,3,B1,8.75,8.75,17.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,3,B2,8.75,8.75,17.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,4,B1,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,4,B2,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,5,B1,8.75,8.75,20.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,5,B2,8.75,8.75,20.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,6,B1,8.75,8.75,21.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,6,B2,8.75,8.75,21.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,7,B1,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,7,B2,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,8,B1,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,8,B2,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,9,B1,8.75,8.75,22.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,9,B2,8.75,8.75,22.6,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,10,B1,8.75,8.75,22.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,10,B2,8.75,8.75,22.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,11,B1,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,11,B2,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,12,B1,8.75,8.75,21.9,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,12,B2,8.75,8.75,21.9,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,13,B1,8.75,8.75,21.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,13,B2,8.75,8.75,21.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,14,B1,8.75,8.75,20.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,14,B2,8.75,8.75,20.7,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,15,B1,8.75,8.75,20.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,15,B2,8.75,8.75,20.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,16,B1,8.75,8.75,19.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,16,B2,8.75,8.75,19.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,17,B1,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,17,B2,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,18,B1,8.75,8.75,18.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,18,B2,8.75,8.75,18.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,19,B1,8.75,8.75,17.4,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,19,B2,8.75,8.75,17.4,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,20,B1,8.75,8.75,17.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,20,B2,8.75,8.75,17.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,21,B1,8.75,8.75,16.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,21,B2,8.75,8.75,16.3,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,22,B1,8.75,8.75,16.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,22,B2,8.75,8.75,16.0,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,23,B1,8.75,9.0,15.2,safe,0,0,3,357,0.0
+riyadh-madinah,A,winter,0.1,23,B2,8.75,9.0,15.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,0,B1,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,0,B2,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,1,B1,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,1,B2,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,2,B1,8.75,8.75,21.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,2,B2,8.75,8.75,21.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,3,B1,8.75,8.75,20.4,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,3,B2,8.75,8.75,20.4,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,4,B1,8.75,8.75,19.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,4,B2,8.75,8.75,19.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,5,B1,8.75,9.0,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,5,B2,8.75,9.0,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,6,B1,8.75,9.0,18.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,6,B2,22.75,22.75,22.0,safe,1,840,3,357,0.0
+riyadh-madinah,B,summer,0.1,7,B1,8.75,9.25,17.8,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,7,B2,21.75,21.75,22.0,safe,1,780,3,357,0.0
+riyadh-madinah,B,summer,0.1,8,B1,8.75,9.25,17.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,8,B2,20.75,20.75,22.0,safe,1,720,3,357,0.0
+riyadh-madinah,B,summer,0.1,9,B1,8.75,9.25,17.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,9,B2,19.75,19.75,22.0,safe,1,660,3,357,0.0
+riyadh-madinah,B,summer,0.1,10,B1,8.75,9.25,17.4,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,10,B2,18.75,18.75,22.0,safe,1,600,3,357,0.0
+riyadh-madinah,B,summer,0.1,11,B1,8.75,9.0,17.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,11,B2,17.75,17.75,22.0,safe,1,540,3,357,0.0
+riyadh-madinah,B,summer,0.1,12,B1,8.75,9.25,18.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,12,B2,16.75,16.75,22.0,safe,1,480,3,357,0.0
+riyadh-madinah,B,summer,0.1,13,B1,8.75,9.25,18.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,13,B2,15.75,15.75,22.0,safe,1,420,3,357,0.0
+riyadh-madinah,B,summer,0.1,14,B1,8.75,9.25,19.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,14,B2,14.75,14.75,22.0,safe,1,360,3,357,0.0
+riyadh-madinah,B,summer,0.1,15,B1,8.75,9.0,19.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,15,B2,13.75,13.75,22.0,safe,1,300,3,357,0.0
+riyadh-madinah,B,summer,0.1,16,B1,8.75,8.75,19.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,16,B2,12.75,12.75,22.0,safe,1,240,3,357,0.0
+riyadh-madinah,B,summer,0.1,17,B1,8.75,8.75,20.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,17,B2,11.75,11.75,22.0,safe,1,180,3,357,0.0
+riyadh-madinah,B,summer,0.1,18,B1,8.75,8.75,21.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,18,B2,10.75,10.75,22.0,safe,1,120,3,357,0.0
+riyadh-madinah,B,summer,0.1,19,B1,8.75,8.75,21.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,19,B2,9.75,9.75,22.0,safe,1,60,3,357,0.0
+riyadh-madinah,B,summer,0.1,20,B1,8.75,8.75,22.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,20,B2,8.75,8.75,22.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,21,B1,8.75,8.75,22.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,21,B2,8.75,8.75,22.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,22,B1,8.75,8.75,22.8,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,22,B2,8.75,8.75,22.8,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,23,B1,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,summer,0.1,23,B2,8.75,8.75,23.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,0,B1,8.75,8.75,16.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,0,B2,8.75,8.75,16.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,1,B1,8.75,8.75,16.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,1,B2,8.75,8.75,16.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,2,B1,8.75,8.75,16.9,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,2,B2,8.75,8.75,16.9,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,3,B1,8.75,8.75,17.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,3,B2,8.75,8.75,17.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,4,B1,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,4,B2,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,5,B1,8.75,8.75,20.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,5,B2,8.75,8.75,20.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,6,B1,8.75,8.75,21.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,6,B2,8.75,8.75,21.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,7,B1,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,7,B2,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,8,B1,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,8,B2,8.75,8.75,22.5,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,9,B1,8.75,8.75,22.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,9,B2,8.75,8.75,22.6,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,10,B1,8.75,8.75,22.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,10,B2,8.75,8.75,22.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,11,B1,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,11,B2,8.75,8.75,22.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,12,B1,8.75,8.75,21.9,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,12,B2,8.75,8.75,21.9,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,13,B1,8.75,8.75,21.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,13,B2,8.75,8.75,21.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,14,B1,8.75,8.75,20.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,14,B2,8.75,8.75,20.7,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,15,B1,8.75,8.75,20.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,15,B2,8.75,8.75,20.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,16,B1,8.75,8.75,19.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,16,B2,8.75,8.75,19.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,17,B1,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,17,B2,8.75,8.75,19.1,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,18,B1,8.75,8.75,18.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,18,B2,8.75,8.75,18.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,19,B1,8.75,8.75,17.4,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,19,B2,8.75,8.75,17.4,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,20,B1,8.75,8.75,17.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,20,B2,8.75,8.75,17.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,21,B1,8.75,8.75,16.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,21,B2,8.75,8.75,16.3,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,22,B1,8.75,8.75,16.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,22,B2,8.75,8.75,16.0,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,23,B1,8.75,9.0,15.2,safe,0,0,3,357,0.0
+riyadh-madinah,B,winter,0.1,23,B2,8.75,9.0,15.2,safe,0,0,3,357,0.0
+makkah-buraydah,A,summer,0.1,0,B1,10.25,10.5,12.7,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,0,B2,10.25,10.5,12.7,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,1,B1,10.25,10.75,12.8,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,1,B2,10.25,10.75,12.8,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,2,B1,10.25,10.75,13.0,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,2,B2,10.25,10.75,13.0,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,3,B1,10.25,10.75,12.8,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,3,B2,10.25,10.75,12.8,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,4,B1,10.25,10.75,12.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,4,B2,10.25,10.75,12.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,5,B1,10.25,10.5,11.4,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,5,B2,10.25,10.5,11.4,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,6,B1,10.25,10.5,10.9,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,6,B2,24.25,24.5,12.5,safe,1,840,4,1185,0.01
+makkah-buraydah,A,summer,0.1,7,B1,10.25,10.75,10.0,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,7,B2,23.25,23.5,12.5,safe,1,780,4,1185,0.01
+makkah-buraydah,A,summer,0.1,8,B1,10.25,10.75,9.3,unsafe (lowest 9.3 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,8,B2,22.25,22.5,12.5,safe,1,720,4,1185,0.01
+makkah-buraydah,A,summer,0.1,9,B1,10.25,10.75,8.6,unsafe (lowest 8.6 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,9,B2,21.25,21.5,12.5,safe,1,660,4,1185,0.01
+makkah-buraydah,A,summer,0.1,10,B1,10.25,10.5,8.5,unsafe (lowest 8.5 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,10,B2,20.25,20.5,12.5,safe,1,600,4,1185,0.01
+makkah-buraydah,A,summer,0.1,11,B1,10.25,10.5,8.6,unsafe (lowest 8.6 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,11,B2,19.25,19.5,12.5,safe,1,540,4,1185,0.01
+makkah-buraydah,A,summer,0.1,12,B1,10.25,10.5,8.8,unsafe (lowest 8.8 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,12,B2,18.25,18.5,12.5,safe,1,480,4,1185,0.01
+makkah-buraydah,A,summer,0.1,13,B1,10.25,10.5,9.2,unsafe (lowest 9.2 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,13,B2,17.25,17.5,12.5,safe,1,420,4,1185,0.01
+makkah-buraydah,A,summer,0.1,14,B1,10.25,10.5,9.3,unsafe (lowest 9.3 %),0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,14,B2,16.25,16.5,12.5,safe,1,360,4,1185,0.01
+makkah-buraydah,A,summer,0.1,15,B1,10.25,10.5,10.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,15,B2,15.25,15.5,12.5,safe,1,300,4,1185,0.01
+makkah-buraydah,A,summer,0.1,16,B1,10.25,10.5,10.4,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,16,B2,14.25,14.5,12.5,safe,1,240,4,1185,0.01
+makkah-buraydah,A,summer,0.1,17,B1,10.25,10.5,11.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,17,B2,13.25,13.5,12.5,safe,1,180,4,1185,0.01
+makkah-buraydah,A,summer,0.1,18,B1,10.25,10.5,11.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,18,B2,12.25,12.5,12.5,safe,1,120,4,1185,0.01
+makkah-buraydah,A,summer,0.1,19,B1,10.25,10.5,11.7,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,19,B2,11.25,11.5,12.5,safe,1,60,4,1185,0.01
+makkah-buraydah,A,summer,0.1,20,B1,10.25,10.5,12.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,20,B2,10.25,10.5,12.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,21,B1,10.25,10.5,12.6,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,21,B2,10.25,10.5,12.6,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,22,B1,10.25,10.5,12.8,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,22,B2,10.25,10.5,12.8,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,23,B1,10.25,10.5,12.9,safe,0,0,4,1185,0.01
+makkah-buraydah,A,summer,0.1,23,B2,10.25,10.5,12.9,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,0,B1,10.25,10.25,10.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,0,B2,10.25,10.25,10.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,1,B1,10.25,10.25,10.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,1,B2,10.25,10.25,10.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,2,B1,10.25,10.25,9.5,unsafe (lowest 9.5 %),0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,2,B2,10.25,10.25,9.5,unsafe (lowest 9.5 %),0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,3,B1,10.25,10.25,9.4,unsafe (lowest 9.4 %),0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,3,B2,10.25,10.25,9.4,unsafe (lowest 9.4 %),0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,4,B1,10.25,10.25,9.6,unsafe (lowest 9.6 %),0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,4,B2,10.25,10.25,9.6,unsafe (lowest 9.6 %),0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,5,B1,10.25,10.25,10.0,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,5,B2,10.25,10.25,10.0,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,6,B1,10.25,10.25,10.9,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,6,B2,10.25,10.25,10.9,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,7,B1,10.25,10.25,12.1,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,7,B2,10.25,10.25,12.1,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,8,B1,10.25,10.25,13.4,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,8,B2,10.25,10.25,13.4,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,9,B1,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,9,B2,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,10,B1,10.25,10.25,14.3,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,10,B2,10.25,10.25,14.3,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,11,B1,10.25,10.25,14.3,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,11,B2,10.25,10.25,14.3,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,12,B1,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,12,B2,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,13,B1,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,13,B2,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,14,B1,10.25,10.25,14.2,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,14,B2,10.25,10.25,14.2,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,15,B1,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,15,B2,10.25,10.25,14.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,16,B1,10.25,10.25,13.6,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,16,B2,10.25,10.25,13.6,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,17,B1,10.25,10.25,13.3,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,17,B2,10.25,10.25,13.3,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,18,B1,10.25,10.25,13.0,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,18,B2,10.25,10.25,13.0,safe,0,0,4,1185,0.0
+makkah-buraydah,A,winter,0.1,19,B1,10.25,10.25,12.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,19,B2,10.25,10.25,12.5,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,20,B1,10.25,10.25,12.2,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,20,B2,10.25,10.25,12.2,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,21,B1,10.25,10.5,11.6,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,21,B2,10.25,10.5,11.6,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,22,B1,10.25,10.5,11.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,22,B2,10.25,10.5,11.1,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,23,B1,10.25,10.5,10.9,safe,0,0,4,1185,0.01
+makkah-buraydah,A,winter,0.1,23,B2,10.25,10.5,10.9,safe,0,0,4,1185,0.01
+makkah-buraydah,B,summer,0.1,0,B1,10.25,10.5,12.7,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,0,B2,10.25,10.5,12.7,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,1,B1,10.25,10.75,12.8,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,1,B2,10.25,10.75,12.8,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,2,B1,10.25,10.75,13.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,2,B2,10.25,10.75,13.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,3,B1,10.25,10.75,12.8,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,3,B2,10.25,10.75,12.8,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,4,B1,10.25,10.75,12.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,4,B2,10.25,10.75,12.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,5,B1,10.25,10.5,11.4,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,5,B2,10.25,10.5,11.4,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,6,B1,10.25,10.5,10.9,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,6,B2,24.25,24.5,12.5,safe,1,840,4,1209,0.01
+makkah-buraydah,B,summer,0.1,7,B1,10.25,10.75,10.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,7,B2,23.25,23.5,12.5,safe,1,780,4,1209,0.01
+makkah-buraydah,B,summer,0.1,8,B1,10.25,10.75,9.3,unsafe (lowest 9.3 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,8,B2,22.25,22.5,12.5,safe,1,720,4,1209,0.01
+makkah-buraydah,B,summer,0.1,9,B1,10.25,10.75,8.6,unsafe (lowest 8.6 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,9,B2,21.25,21.5,12.5,safe,1,660,4,1209,0.01
+makkah-buraydah,B,summer,0.1,10,B1,10.25,10.5,8.5,unsafe (lowest 8.5 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,10,B2,20.25,20.5,12.5,safe,1,600,4,1209,0.01
+makkah-buraydah,B,summer,0.1,11,B1,10.25,10.5,8.6,unsafe (lowest 8.6 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,11,B2,19.25,19.5,12.5,safe,1,540,4,1209,0.01
+makkah-buraydah,B,summer,0.1,12,B1,10.25,10.5,8.8,unsafe (lowest 8.8 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,12,B2,18.25,18.5,12.5,safe,1,480,4,1209,0.01
+makkah-buraydah,B,summer,0.1,13,B1,10.25,10.5,9.2,unsafe (lowest 9.2 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,13,B2,17.25,17.5,12.5,safe,1,420,4,1209,0.01
+makkah-buraydah,B,summer,0.1,14,B1,10.25,10.5,9.3,unsafe (lowest 9.3 %),0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,14,B2,16.25,16.5,12.5,safe,1,360,4,1209,0.01
+makkah-buraydah,B,summer,0.1,15,B1,10.25,10.5,10.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,15,B2,15.25,15.5,12.5,safe,1,300,4,1209,0.01
+makkah-buraydah,B,summer,0.1,16,B1,10.25,10.5,10.4,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,16,B2,14.25,14.5,12.5,safe,1,240,4,1209,0.01
+makkah-buraydah,B,summer,0.1,17,B1,10.25,10.5,11.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,17,B2,13.25,13.5,12.5,safe,1,180,4,1209,0.01
+makkah-buraydah,B,summer,0.1,18,B1,10.25,10.5,11.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,18,B2,12.25,12.5,12.5,safe,1,120,4,1209,0.01
+makkah-buraydah,B,summer,0.1,19,B1,10.25,10.5,11.7,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,19,B2,11.25,11.5,12.5,safe,1,60,4,1209,0.01
+makkah-buraydah,B,summer,0.1,20,B1,10.25,10.5,12.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,20,B2,10.25,10.5,12.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,21,B1,10.25,10.5,12.6,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,21,B2,10.25,10.5,12.6,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,22,B1,10.25,10.5,12.8,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,22,B2,10.25,10.5,12.8,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,23,B1,10.25,10.5,12.9,safe,0,0,4,1209,0.01
+makkah-buraydah,B,summer,0.1,23,B2,10.25,10.5,12.9,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,0,B1,10.25,10.25,10.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,0,B2,10.25,10.25,10.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,1,B1,10.25,10.25,10.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,1,B2,10.25,10.25,10.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,2,B1,10.25,10.25,9.5,unsafe (lowest 9.5 %),0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,2,B2,10.25,10.25,9.5,unsafe (lowest 9.5 %),0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,3,B1,10.25,10.25,9.4,unsafe (lowest 9.4 %),0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,3,B2,10.25,10.25,9.4,unsafe (lowest 9.4 %),0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,4,B1,10.25,10.25,9.6,unsafe (lowest 9.6 %),0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,4,B2,10.25,10.25,9.6,unsafe (lowest 9.6 %),0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,5,B1,10.25,10.25,10.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,5,B2,10.25,10.25,10.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,6,B1,10.25,10.25,10.9,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,6,B2,10.25,10.25,10.9,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,7,B1,10.25,10.25,12.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,7,B2,10.25,10.25,12.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,8,B1,10.25,10.25,13.4,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,8,B2,10.25,10.25,13.4,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,9,B1,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,9,B2,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,10,B1,10.25,10.25,14.3,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,10,B2,10.25,10.25,14.3,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,11,B1,10.25,10.25,14.3,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,11,B2,10.25,10.25,14.3,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,12,B1,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,12,B2,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,13,B1,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,13,B2,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,14,B1,10.25,10.25,14.2,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,14,B2,10.25,10.25,14.2,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,15,B1,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,15,B2,10.25,10.25,14.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,16,B1,10.25,10.25,13.6,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,16,B2,10.25,10.25,13.6,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,17,B1,10.25,10.25,13.3,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,17,B2,10.25,10.25,13.3,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,18,B1,10.25,10.25,13.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,18,B2,10.25,10.25,13.0,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,19,B1,10.25,10.25,12.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,19,B2,10.25,10.25,12.5,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,20,B1,10.25,10.25,12.2,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,20,B2,10.25,10.25,12.2,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,21,B1,10.25,10.5,11.6,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,21,B2,10.25,10.5,11.6,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,22,B1,10.25,10.5,11.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,22,B2,10.25,10.5,11.1,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,23,B1,10.25,10.5,10.9,safe,0,0,4,1209,0.01
+makkah-buraydah,B,winter,0.1,23,B2,10.25,10.5,10.9,safe,0,0,4,1209,0.01
+riyadh-jeddah,A,summer,0.1,0,B1,10.25,10.25,31.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,0,B2,10.25,10.25,31.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,1,B1,10.25,10.25,31.8,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,1,B2,10.25,10.25,31.8,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,2,B1,10.25,10.25,31.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,2,B2,10.25,10.25,31.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,3,B1,10.25,10.25,30.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,3,B2,10.25,10.25,30.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,4,B1,10.25,10.25,29.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,4,B2,10.25,10.25,29.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,5,B1,10.25,10.25,29.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,5,B2,10.25,10.25,29.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,6,B1,10.25,10.25,28.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,6,B2,24.25,24.25,30.7,safe,1,840,3,305,0.0
+riyadh-jeddah,A,summer,0.1,7,B1,10.25,10.25,28.1,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,7,B2,23.25,23.25,30.7,safe,1,780,3,305,0.0
+riyadh-jeddah,A,summer,0.1,8,B1,10.25,10.5,27.8,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,8,B2,22.25,22.25,30.7,safe,1,720,3,305,0.0
+riyadh-jeddah,A,summer,0.1,9,B1,10.25,10.5,27.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,9,B2,21.25,21.25,30.7,safe,1,660,3,305,0.0
+riyadh-jeddah,A,summer,0.1,10,B1,10.25,10.5,27.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,10,B2,20.25,20.25,30.7,safe,1,600,3,305,0.0
+riyadh-jeddah,A,summer,0.1,11,B1,10.25,10.5,27.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,11,B2,19.25,19.25,30.7,safe,1,540,3,305,0.0
+riyadh-jeddah,A,summer,0.1,12,B1,10.25,10.25,27.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,12,B2,18.25,18.25,30.7,safe,1,480,3,305,0.0
+riyadh-jeddah,A,summer,0.1,13,B1,10.25,10.25,27.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,13,B2,17.25,17.25,30.7,safe,1,420,3,305,0.0
+riyadh-jeddah,A,summer,0.1,14,B1,10.25,10.25,28.1,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,14,B2,16.25,16.25,30.7,safe,1,360,3,305,0.0
+riyadh-jeddah,A,summer,0.1,15,B1,10.25,10.25,28.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,15,B2,15.25,15.25,30.7,safe,1,300,3,305,0.0
+riyadh-jeddah,A,summer,0.1,16,B1,10.25,10.25,29.1,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,16,B2,14.25,14.25,30.7,safe,1,240,3,305,0.0
+riyadh-jeddah,A,summer,0.1,17,B1,10.25,10.25,29.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,17,B2,13.25,13.25,30.7,safe,1,180,3,305,0.0
+riyadh-jeddah,A,summer,0.1,18,B1,10.25,10.25,30.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,18,B2,12.25,12.25,30.7,safe,1,120,3,305,0.0
+riyadh-jeddah,A,summer,0.1,19,B1,10.25,10.25,30.3,safe,0,0,3,305,0.01
+riyadh-jeddah,A,summer,0.1,19,B2,11.25,11.25,30.7,safe,1,60,3,305,0.0
+riyadh-jeddah,A,summer,0.1,20,B1,10.25,10.25,30.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,20,B2,10.25,10.25,30.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,21,B1,10.25,10.25,31.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,21,B2,10.25,10.25,31.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,22,B1,10.25,10.25,31.1,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,22,B2,10.25,10.25,31.1,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,23,B1,10.25,10.25,31.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,summer,0.1,23,B2,10.25,10.25,31.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,0,B1,10.25,10.25,30.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,0,B2,10.25,10.25,30.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,1,B1,10.25,10.25,30.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,1,B2,10.25,10.25,30.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,2,B1,10.25,10.25,29.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,2,B2,10.25,10.25,29.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,3,B1,10.25,10.25,29.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,3,B2,10.25,10.25,29.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,4,B1,10.25,10.25,30.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,4,B2,10.25,10.25,30.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,5,B1,10.25,10.25,30.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,5,B2,10.25,10.25,30.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,6,B1,10.25,10.25,31.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,6,B2,10.25,10.25,31.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,7,B1,10.25,10.25,31.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,7,B2,10.25,10.25,31.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,8,B1,10.25,10.25,31.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,8,B2,10.25,10.25,31.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,9,B1,10.25,10.25,32.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,9,B2,10.25,10.25,32.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,10,B1,10.25,10.25,32.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,10,B2,10.25,10.25,32.6,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,11,B1,10.25,10.25,32.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,11,B2,10.25,10.25,32.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,12,B1,10.25,10.25,32.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,12,B2,10.25,10.25,32.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,13,B1,10.25,10.25,31.8,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,13,B2,10.25,10.25,31.8,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,14,B1,10.25,10.25,31.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,14,B2,10.25,10.25,31.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,15,B1,10.25,10.25,31.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,15,B2,10.25,10.25,31.0,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,16,B1,10.25,10.25,30.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,16,B2,10.25,10.25,30.5,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,17,B1,10.25,10.25,29.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,17,B2,10.25,10.25,29.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,18,B1,10.25,10.25,29.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,18,B2,10.25,10.25,29.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,19,B1,10.25,10.25,28.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,19,B2,10.25,10.25,28.7,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,20,B1,10.25,10.25,28.2,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,20,B2,10.25,10.25,28.2,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,21,B1,10.25,10.25,27.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,21,B2,10.25,10.25,27.9,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,22,B1,10.25,10.25,27.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,22,B2,10.25,10.25,27.4,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,23,B1,10.25,10.25,27.3,safe,0,0,3,305,0.0
+riyadh-jeddah,A,winter,0.1,23,B2,10.25,10.25,27.3,safe,0,0,3,305,0.0
+riyadh-jeddah,B,summer,0.1,0,B1,10.5,10.5,10.9,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,0,B2,10.5,10.5,10.9,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,1,B1,10.5,10.5,11.7,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,1,B2,10.5,10.5,11.7,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,2,B1,10.5,10.5,11.6,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,2,B2,10.5,10.5,11.6,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,3,B1,10.5,10.5,10.8,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,3,B2,10.5,10.5,10.8,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,4,B1,10.5,10.5,9.7,unsafe (lowest 9.7 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,4,B2,10.5,10.5,9.7,unsafe (lowest 9.7 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,5,B1,10.5,10.5,8.6,unsafe (lowest 8.6 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,5,B2,10.5,10.5,8.6,unsafe (lowest 8.6 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,6,B1,10.5,10.5,7.7,unsafe (lowest 7.7 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,6,B2,24.5,24.5,10.1,safe,1,840,3,300,0.0
+riyadh-jeddah,B,summer,0.1,7,B1,10.5,10.5,7.0,unsafe (lowest 7.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,7,B2,23.5,23.5,10.1,safe,1,780,3,300,0.0
+riyadh-jeddah,B,summer,0.1,8,B1,10.5,10.5,6.6,unsafe (lowest 6.6 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,8,B2,22.5,22.5,10.1,safe,1,720,3,300,0.0
+riyadh-jeddah,B,summer,0.1,9,B1,10.5,10.5,6.2,unsafe (lowest 6.2 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,9,B2,21.5,21.5,10.1,safe,1,660,3,300,0.0
+riyadh-jeddah,B,summer,0.1,10,B1,10.5,10.5,5.9,unsafe (lowest 5.9 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,10,B2,20.5,20.5,10.1,safe,1,600,3,300,0.0
+riyadh-jeddah,B,summer,0.1,11,B1,10.5,10.5,5.9,unsafe (lowest 5.9 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,11,B2,19.5,19.5,10.1,safe,1,540,3,300,0.0
+riyadh-jeddah,B,summer,0.1,12,B1,10.5,10.5,6.0,unsafe (lowest 6.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,12,B2,18.5,18.5,10.1,safe,1,480,3,300,0.0
+riyadh-jeddah,B,summer,0.1,13,B1,10.5,10.5,6.0,unsafe (lowest 6.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,13,B2,17.5,17.5,10.1,safe,1,420,3,300,0.0
+riyadh-jeddah,B,summer,0.1,14,B1,10.5,10.5,6.6,unsafe (lowest 6.6 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,14,B2,16.5,16.5,10.1,safe,1,360,3,300,0.0
+riyadh-jeddah,B,summer,0.1,15,B1,10.5,10.5,7.3,unsafe (lowest 7.3 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,15,B2,15.5,15.5,10.1,safe,1,300,3,300,0.0
+riyadh-jeddah,B,summer,0.1,16,B1,10.5,10.5,7.8,unsafe (lowest 7.8 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,16,B2,14.5,14.5,10.1,safe,1,240,3,300,0.0
+riyadh-jeddah,B,summer,0.1,17,B1,10.5,10.5,8.4,unsafe (lowest 8.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,17,B2,13.5,13.5,10.1,safe,1,180,3,300,0.0
+riyadh-jeddah,B,summer,0.1,18,B1,10.5,10.5,9.1,unsafe (lowest 9.1 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,18,B2,12.5,12.5,10.1,safe,1,120,3,300,0.0
+riyadh-jeddah,B,summer,0.1,19,B1,10.5,10.5,9.4,unsafe (lowest 9.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,19,B2,11.5,11.5,10.1,safe,1,60,3,300,0.0
+riyadh-jeddah,B,summer,0.1,20,B1,10.5,10.5,10.1,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,20,B2,10.5,10.5,10.1,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,21,B1,10.5,10.5,10.4,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,21,B2,10.5,10.5,10.4,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,22,B1,10.5,10.5,10.6,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,22,B2,10.5,10.5,10.6,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,23,B1,10.5,10.5,10.9,safe,0,0,3,300,0.0
+riyadh-jeddah,B,summer,0.1,23,B2,10.5,10.5,10.9,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,0,B1,10.5,10.5,9.9,unsafe (lowest 9.9 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,0,B2,10.5,10.5,9.9,unsafe (lowest 9.9 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,1,B1,10.5,10.5,9.6,unsafe (lowest 9.6 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,1,B2,10.5,10.5,9.6,unsafe (lowest 9.6 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,2,B1,10.5,10.5,9.0,unsafe (lowest 9.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,2,B2,10.5,10.5,9.0,unsafe (lowest 9.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,3,B1,10.5,10.5,8.5,unsafe (lowest 8.5 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,3,B2,10.5,10.5,8.5,unsafe (lowest 8.5 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,4,B1,10.5,10.5,9.0,unsafe (lowest 9.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,4,B2,10.5,10.5,9.0,unsafe (lowest 9.0 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,5,B1,10.5,10.5,9.5,unsafe (lowest 9.5 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,5,B2,10.5,10.5,9.5,unsafe (lowest 9.5 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,6,B1,10.5,10.5,10.4,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,6,B2,10.5,10.5,10.4,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,7,B1,10.5,10.5,10.8,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,7,B2,10.5,10.5,10.8,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,8,B1,10.5,10.5,11.3,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,8,B2,10.5,10.5,11.3,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,9,B1,10.5,10.5,11.8,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,9,B2,10.5,10.5,11.8,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,10,B1,10.5,10.5,12.1,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,10,B2,10.5,10.5,12.1,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,11,B1,10.5,10.5,12.2,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,11,B2,10.5,10.5,12.2,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,12,B1,10.5,10.5,12.2,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,12,B2,10.5,10.5,12.2,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,13,B1,10.5,10.5,11.6,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,13,B2,10.5,10.5,11.6,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,14,B1,10.5,10.5,11.0,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,14,B2,10.5,10.5,11.0,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,15,B1,10.5,10.5,10.2,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,15,B2,10.5,10.5,10.2,safe,0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,16,B1,10.5,10.5,9.4,unsafe (lowest 9.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,16,B2,10.5,10.5,9.4,unsafe (lowest 9.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,17,B1,10.5,10.5,8.7,unsafe (lowest 8.7 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,17,B2,10.5,10.5,8.7,unsafe (lowest 8.7 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,18,B1,10.5,10.5,8.2,unsafe (lowest 8.2 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,18,B2,10.5,10.5,8.2,unsafe (lowest 8.2 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,19,B1,10.5,10.5,7.4,unsafe (lowest 7.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,19,B2,10.5,10.5,7.4,unsafe (lowest 7.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,20,B1,10.5,10.5,6.8,unsafe (lowest 6.8 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,20,B2,10.5,10.5,6.8,unsafe (lowest 6.8 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,21,B1,10.5,10.5,6.4,unsafe (lowest 6.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,21,B2,10.5,10.5,6.4,unsafe (lowest 6.4 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,22,B1,10.5,10.5,5.8,unsafe (lowest 5.8 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,22,B2,10.5,10.5,5.8,unsafe (lowest 5.8 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,23,B1,10.5,10.5,5.7,unsafe (lowest 5.7 %),0,0,3,300,0.0
+riyadh-jeddah,B,winter,0.1,23,B2,10.5,10.5,5.7,unsafe (lowest 5.7 %),0,0,3,300,0.0
+dammam-buraydah,A,summer,0.1,0,B1,7.75,7.75,8.4,unsafe (lowest 8.4 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,0,B2,7.75,7.75,8.4,unsafe (lowest 8.4 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,1,B1,7.75,7.75,8.8,unsafe (lowest 8.8 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,1,B2,7.75,7.75,8.8,unsafe (lowest 8.8 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,2,B1,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,2,B2,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,3,B1,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,3,B2,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,4,B1,7.75,7.75,8.9,unsafe (lowest 8.9 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,4,B2,7.75,7.75,8.9,unsafe (lowest 8.9 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,5,B1,7.75,7.75,8.0,unsafe (lowest 8.0 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,5,B2,7.75,7.75,8.0,unsafe (lowest 8.0 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,6,B1,7.75,7.75,6.9,unsafe (lowest 6.9 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,6,B2,21.75,21.75,6.4,unsafe (lowest 6.4 %),1,840,2,428,0.01
+dammam-buraydah,A,summer,0.1,7,B1,7.75,7.75,5.6,unsafe (lowest 5.6 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,7,B2,20.75,20.75,6.4,unsafe (lowest 6.4 %),1,780,2,428,0.01
+dammam-buraydah,A,summer,0.1,8,B1,7.75,7.75,4.9,unsafe (lowest 4.9 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,8,B2,19.75,19.75,6.4,unsafe (lowest 6.4 %),1,720,2,428,0.01
+dammam-buraydah,A,summer,0.1,9,B1,7.75,7.75,4.0,unsafe (lowest 4.0 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,9,B2,18.75,18.75,6.4,unsafe (lowest 6.4 %),1,660,2,428,0.01
+dammam-buraydah,A,summer,0.1,10,B1,7.75,7.75,3.6,unsafe (lowest 3.6 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,10,B2,17.75,17.75,6.4,unsafe (lowest 6.4 %),1,600,2,428,0.01
+dammam-buraydah,A,summer,0.1,11,B1,7.75,7.75,3.3,unsafe (lowest 3.3 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,11,B2,16.75,16.75,6.4,unsafe (lowest 6.4 %),1,540,2,428,0.01
+dammam-buraydah,A,summer,0.1,12,B1,7.75,7.75,3.2,unsafe (lowest 3.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,12,B2,15.75,15.75,6.4,unsafe (lowest 6.4 %),1,480,2,428,0.01
+dammam-buraydah,A,summer,0.1,13,B1,7.75,7.75,3.2,unsafe (lowest 3.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,13,B2,14.75,14.75,6.4,unsafe (lowest 6.4 %),1,420,2,428,0.01
+dammam-buraydah,A,summer,0.1,14,B1,7.75,7.75,3.3,unsafe (lowest 3.3 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,14,B2,13.75,13.75,6.4,unsafe (lowest 6.4 %),1,360,2,428,0.01
+dammam-buraydah,A,summer,0.1,15,B1,7.75,7.75,3.7,unsafe (lowest 3.7 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,15,B2,12.75,12.75,6.4,unsafe (lowest 6.4 %),1,300,2,428,0.01
+dammam-buraydah,A,summer,0.1,16,B1,7.75,7.75,3.8,unsafe (lowest 3.8 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,16,B2,11.75,11.75,6.4,unsafe (lowest 6.4 %),1,240,2,428,0.01
+dammam-buraydah,A,summer,0.1,17,B1,7.75,7.75,4.4,unsafe (lowest 4.4 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,17,B2,10.75,10.75,6.4,unsafe (lowest 6.4 %),1,180,2,428,0.01
+dammam-buraydah,A,summer,0.1,18,B1,7.75,7.75,5.0,unsafe (lowest 5.0 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,18,B2,9.75,9.75,6.4,unsafe (lowest 6.4 %),1,120,2,428,0.01
+dammam-buraydah,A,summer,0.1,19,B1,7.75,7.75,6.0,unsafe (lowest 6.0 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,19,B2,8.75,8.75,6.4,unsafe (lowest 6.4 %),1,60,2,428,0.01
+dammam-buraydah,A,summer,0.1,20,B1,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,20,B2,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,21,B1,7.75,7.75,7.2,unsafe (lowest 7.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,21,B2,7.75,7.75,7.2,unsafe (lowest 7.2 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,22,B1,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,22,B2,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,A,summer,0.1,23,B1,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.01
+dammam-buraydah,A,summer,0.1,23,B2,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.01
+dammam-buraydah,A,winter,0.1,0,B1,7.75,7.75,6.1,unsafe (lowest 6.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,0,B2,7.75,7.75,6.1,unsafe (lowest 6.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,1,B1,7.75,7.75,5.9,unsafe (lowest 5.9 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,1,B2,7.75,7.75,5.9,unsafe (lowest 5.9 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,2,B1,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,2,B2,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,3,B1,7.75,7.75,5.3,unsafe (lowest 5.3 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,3,B2,7.75,7.75,5.3,unsafe (lowest 5.3 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,4,B1,7.75,7.75,5.1,unsafe (lowest 5.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,4,B2,7.75,7.75,5.1,unsafe (lowest 5.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,5,B1,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,5,B2,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,6,B1,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,6,B2,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,7,B1,7.75,7.75,7.6,unsafe (lowest 7.6 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,7,B2,7.75,7.75,7.6,unsafe (lowest 7.6 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,8,B1,7.75,7.75,8.7,unsafe (lowest 8.7 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,8,B2,7.75,7.75,8.7,unsafe (lowest 8.7 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,9,B1,7.75,7.75,9.3,unsafe (lowest 9.3 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,9,B2,7.75,7.75,9.3,unsafe (lowest 9.3 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,10,B1,7.75,7.75,9.4,unsafe (lowest 9.4 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,10,B2,7.75,7.75,9.4,unsafe (lowest 9.4 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,11,B1,7.75,7.75,9.5,unsafe (lowest 9.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,11,B2,7.75,7.75,9.5,unsafe (lowest 9.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,12,B1,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,12,B2,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,13,B1,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,13,B2,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,14,B1,7.75,7.75,8.6,unsafe (lowest 8.6 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,14,B2,7.75,7.75,8.6,unsafe (lowest 8.6 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,15,B1,7.75,7.75,8.2,unsafe (lowest 8.2 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,15,B2,7.75,7.75,8.2,unsafe (lowest 8.2 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,16,B1,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,16,B2,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,17,B1,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,17,B2,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,18,B1,7.75,7.75,7.1,unsafe (lowest 7.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,18,B2,7.75,7.75,7.1,unsafe (lowest 7.1 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,19,B1,7.75,7.75,6.8,unsafe (lowest 6.8 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,19,B2,7.75,7.75,6.8,unsafe (lowest 6.8 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,20,B1,7.75,7.75,6.6,unsafe (lowest 6.6 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,20,B2,7.75,7.75,6.6,unsafe (lowest 6.6 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,21,B1,7.75,7.75,6.2,unsafe (lowest 6.2 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,21,B2,7.75,7.75,6.2,unsafe (lowest 6.2 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,22,B1,7.75,7.75,5.8,unsafe (lowest 5.8 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,22,B2,7.75,7.75,5.8,unsafe (lowest 5.8 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,23,B1,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,A,winter,0.1,23,B2,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,0,B1,7.75,7.75,8.4,unsafe (lowest 8.4 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,0,B2,7.75,7.75,8.4,unsafe (lowest 8.4 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,1,B1,7.75,7.75,8.8,unsafe (lowest 8.8 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,1,B2,7.75,7.75,8.8,unsafe (lowest 8.8 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,2,B1,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,2,B2,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,3,B1,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,3,B2,7.75,7.75,9.2,unsafe (lowest 9.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,4,B1,7.75,7.75,8.9,unsafe (lowest 8.9 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,4,B2,7.75,7.75,8.9,unsafe (lowest 8.9 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,5,B1,7.75,7.75,8.0,unsafe (lowest 8.0 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,5,B2,7.75,7.75,8.0,unsafe (lowest 8.0 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,6,B1,7.75,7.75,6.9,unsafe (lowest 6.9 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,6,B2,21.75,21.75,6.4,unsafe (lowest 6.4 %),1,840,2,428,0.0
+dammam-buraydah,B,summer,0.1,7,B1,7.75,7.75,5.6,unsafe (lowest 5.6 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,7,B2,20.75,20.75,6.4,unsafe (lowest 6.4 %),1,780,2,428,0.0
+dammam-buraydah,B,summer,0.1,8,B1,7.75,7.75,4.9,unsafe (lowest 4.9 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,8,B2,19.75,19.75,6.4,unsafe (lowest 6.4 %),1,720,2,428,0.0
+dammam-buraydah,B,summer,0.1,9,B1,7.75,7.75,4.0,unsafe (lowest 4.0 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,9,B2,18.75,18.75,6.4,unsafe (lowest 6.4 %),1,660,2,428,0.0
+dammam-buraydah,B,summer,0.1,10,B1,7.75,7.75,3.6,unsafe (lowest 3.6 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,10,B2,17.75,17.75,6.4,unsafe (lowest 6.4 %),1,600,2,428,0.0
+dammam-buraydah,B,summer,0.1,11,B1,7.75,7.75,3.3,unsafe (lowest 3.3 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,11,B2,16.75,16.75,6.4,unsafe (lowest 6.4 %),1,540,2,428,0.0
+dammam-buraydah,B,summer,0.1,12,B1,7.75,7.75,3.2,unsafe (lowest 3.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,12,B2,15.75,15.75,6.4,unsafe (lowest 6.4 %),1,480,2,428,0.0
+dammam-buraydah,B,summer,0.1,13,B1,7.75,7.75,3.2,unsafe (lowest 3.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,13,B2,14.75,14.75,6.4,unsafe (lowest 6.4 %),1,420,2,428,0.0
+dammam-buraydah,B,summer,0.1,14,B1,7.75,7.75,3.3,unsafe (lowest 3.3 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,14,B2,13.75,13.75,6.4,unsafe (lowest 6.4 %),1,360,2,428,0.0
+dammam-buraydah,B,summer,0.1,15,B1,7.75,7.75,3.7,unsafe (lowest 3.7 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,15,B2,12.75,12.75,6.4,unsafe (lowest 6.4 %),1,300,2,428,0.0
+dammam-buraydah,B,summer,0.1,16,B1,7.75,7.75,3.8,unsafe (lowest 3.8 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,16,B2,11.75,11.75,6.4,unsafe (lowest 6.4 %),1,240,2,428,0.0
+dammam-buraydah,B,summer,0.1,17,B1,7.75,7.75,4.4,unsafe (lowest 4.4 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,17,B2,10.75,10.75,6.4,unsafe (lowest 6.4 %),1,180,2,428,0.0
+dammam-buraydah,B,summer,0.1,18,B1,7.75,7.75,5.0,unsafe (lowest 5.0 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,18,B2,9.75,9.75,6.4,unsafe (lowest 6.4 %),1,120,2,428,0.0
+dammam-buraydah,B,summer,0.1,19,B1,7.75,7.75,6.0,unsafe (lowest 6.0 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,19,B2,8.75,8.75,6.4,unsafe (lowest 6.4 %),1,60,2,428,0.0
+dammam-buraydah,B,summer,0.1,20,B1,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,20,B2,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,21,B1,7.75,7.75,7.2,unsafe (lowest 7.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,21,B2,7.75,7.75,7.2,unsafe (lowest 7.2 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,22,B1,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,22,B2,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,23,B1,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.0
+dammam-buraydah,B,summer,0.1,23,B2,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,0,B1,7.75,7.75,6.1,unsafe (lowest 6.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,0,B2,7.75,7.75,6.1,unsafe (lowest 6.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,1,B1,7.75,7.75,5.9,unsafe (lowest 5.9 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,1,B2,7.75,7.75,5.9,unsafe (lowest 5.9 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,2,B1,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,2,B2,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,3,B1,7.75,7.75,5.3,unsafe (lowest 5.3 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,3,B2,7.75,7.75,5.3,unsafe (lowest 5.3 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,4,B1,7.75,7.75,5.1,unsafe (lowest 5.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,4,B2,7.75,7.75,5.1,unsafe (lowest 5.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,5,B1,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,5,B2,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,6,B1,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,6,B2,7.75,7.75,6.4,unsafe (lowest 6.4 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,7,B1,7.75,7.75,7.6,unsafe (lowest 7.6 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,7,B2,7.75,7.75,7.6,unsafe (lowest 7.6 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,8,B1,7.75,7.75,8.7,unsafe (lowest 8.7 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,8,B2,7.75,7.75,8.7,unsafe (lowest 8.7 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,9,B1,7.75,7.75,9.3,unsafe (lowest 9.3 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,9,B2,7.75,7.75,9.3,unsafe (lowest 9.3 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,10,B1,7.75,7.75,9.4,unsafe (lowest 9.4 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,10,B2,7.75,7.75,9.4,unsafe (lowest 9.4 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,11,B1,7.75,7.75,9.5,unsafe (lowest 9.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,11,B2,7.75,7.75,9.5,unsafe (lowest 9.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,12,B1,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,12,B2,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,13,B1,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,13,B2,7.75,7.75,9.1,unsafe (lowest 9.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,14,B1,7.75,7.75,8.6,unsafe (lowest 8.6 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,14,B2,7.75,7.75,8.6,unsafe (lowest 8.6 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,15,B1,7.75,7.75,8.2,unsafe (lowest 8.2 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,15,B2,7.75,7.75,8.2,unsafe (lowest 8.2 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,16,B1,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,16,B2,7.75,7.75,7.9,unsafe (lowest 7.9 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,17,B1,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,17,B2,7.75,7.75,7.5,unsafe (lowest 7.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,18,B1,7.75,7.75,7.1,unsafe (lowest 7.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,18,B2,7.75,7.75,7.1,unsafe (lowest 7.1 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,19,B1,7.75,7.75,6.8,unsafe (lowest 6.8 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,19,B2,7.75,7.75,6.8,unsafe (lowest 6.8 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,20,B1,7.75,7.75,6.6,unsafe (lowest 6.6 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,20,B2,7.75,7.75,6.6,unsafe (lowest 6.6 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,21,B1,7.75,7.75,6.2,unsafe (lowest 6.2 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,21,B2,7.75,7.75,6.2,unsafe (lowest 6.2 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,22,B1,7.75,7.75,5.8,unsafe (lowest 5.8 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,22,B2,7.75,7.75,5.8,unsafe (lowest 5.8 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,23,B1,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+dammam-buraydah,B,winter,0.1,23,B2,7.75,7.75,5.5,unsafe (lowest 5.5 %),0,0,2,428,0.0
+madinah-dammam,A,summer,0.1,0,B1,12.25,12.25,4.2,unsafe (lowest 4.2 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,0,B2,12.25,12.25,4.2,unsafe (lowest 4.2 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,1,B1,12.25,12.25,3.7,unsafe (lowest 3.7 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,1,B2,12.25,12.25,3.7,unsafe (lowest 3.7 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,2,B1,12.25,12.25,3.5,unsafe (lowest 3.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,2,B2,12.25,12.25,3.5,unsafe (lowest 3.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,3,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,3,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,4,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,4,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,5,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,5,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,6,B1,12.25,12.5,3.5,unsafe (lowest 3.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,6,B2,26.25,26.25,7.8,unsafe (lowest 7.8 %),1,840,3,554,0.01
+madinah-dammam,A,summer,0.1,7,B1,12.25,12.5,4.0,unsafe (lowest 4.0 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,7,B2,25.25,25.25,7.8,unsafe (lowest 7.8 %),1,780,3,554,0.01
+madinah-dammam,A,summer,0.1,8,B1,12.25,12.5,4.5,unsafe (lowest 4.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,8,B2,24.25,24.25,7.8,unsafe (lowest 7.8 %),1,720,3,554,0.01
+madinah-dammam,A,summer,0.1,9,B1,12.25,12.5,5.0,unsafe (lowest 5.0 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,9,B2,23.25,23.25,7.8,unsafe (lowest 7.8 %),1,660,3,554,0.01
+madinah-dammam,A,summer,0.1,10,B1,12.25,12.5,5.5,unsafe (lowest 5.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,10,B2,22.25,22.25,7.8,unsafe (lowest 7.8 %),1,600,3,554,0.01
+madinah-dammam,A,summer,0.1,11,B1,12.25,12.5,5.6,unsafe (lowest 5.6 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,11,B2,21.25,21.25,7.8,unsafe (lowest 7.8 %),1,540,3,554,0.01
+madinah-dammam,A,summer,0.1,12,B1,12.25,12.5,6.5,unsafe (lowest 6.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,12,B2,20.25,20.25,7.8,unsafe (lowest 7.8 %),1,480,3,554,0.01
+madinah-dammam,A,summer,0.1,13,B1,12.25,12.5,7.2,unsafe (lowest 7.2 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,13,B2,19.25,19.25,7.8,unsafe (lowest 7.8 %),1,420,3,554,0.01
+madinah-dammam,A,summer,0.1,14,B1,12.25,12.5,7.3,unsafe (lowest 7.3 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,14,B2,18.25,18.25,7.8,unsafe (lowest 7.8 %),1,360,3,554,0.01
+madinah-dammam,A,summer,0.1,15,B1,12.25,12.25,7.6,unsafe (lowest 7.6 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,15,B2,17.25,17.25,7.8,unsafe (lowest 7.8 %),1,300,3,554,0.01
+madinah-dammam,A,summer,0.1,16,B1,12.25,12.25,7.9,unsafe (lowest 7.9 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,16,B2,16.25,16.25,7.8,unsafe (lowest 7.8 %),1,240,3,554,0.01
+madinah-dammam,A,summer,0.1,17,B1,12.25,12.25,8.1,unsafe (lowest 8.1 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,17,B2,15.25,15.25,7.8,unsafe (lowest 7.8 %),1,180,3,554,0.01
+madinah-dammam,A,summer,0.1,18,B1,12.25,12.25,8.2,unsafe (lowest 8.2 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,18,B2,14.25,14.25,7.8,unsafe (lowest 7.8 %),1,120,3,554,0.01
+madinah-dammam,A,summer,0.1,19,B1,12.25,12.25,8.0,unsafe (lowest 8.0 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,19,B2,13.25,13.25,7.8,unsafe (lowest 7.8 %),1,60,3,554,0.01
+madinah-dammam,A,summer,0.1,20,B1,12.25,12.25,7.8,unsafe (lowest 7.8 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,20,B2,12.25,12.25,7.8,unsafe (lowest 7.8 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,21,B1,12.25,12.25,6.7,unsafe (lowest 6.7 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,21,B2,12.25,12.25,6.7,unsafe (lowest 6.7 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,22,B1,12.25,12.25,5.5,unsafe (lowest 5.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,22,B2,12.25,12.25,5.5,unsafe (lowest 5.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,23,B1,12.25,12.25,4.5,unsafe (lowest 4.5 %),0,0,3,554,0.01
+madinah-dammam,A,summer,0.1,23,B2,12.25,12.25,4.5,unsafe (lowest 4.5 %),0,0,3,554,0.01
+madinah-dammam,A,winter,0.1,0,B1,12.25,12.25,6.9,unsafe (lowest 6.9 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,0,B2,12.25,12.25,6.9,unsafe (lowest 6.9 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,1,B1,12.25,12.25,7.1,unsafe (lowest 7.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,1,B2,12.25,12.25,7.1,unsafe (lowest 7.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,2,B1,12.25,12.25,7.7,unsafe (lowest 7.7 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,2,B2,12.25,12.25,7.7,unsafe (lowest 7.7 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,3,B1,12.25,12.25,8.2,unsafe (lowest 8.2 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,3,B2,12.25,12.25,8.2,unsafe (lowest 8.2 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,4,B1,12.25,12.25,9.1,unsafe (lowest 9.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,4,B2,12.25,12.25,9.1,unsafe (lowest 9.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,5,B1,12.25,12.25,8.8,unsafe (lowest 8.8 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,5,B2,12.25,12.25,8.8,unsafe (lowest 8.8 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,6,B1,12.25,12.25,7.9,unsafe (lowest 7.9 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,6,B2,12.25,12.25,7.9,unsafe (lowest 7.9 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,7,B1,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,7,B2,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,8,B1,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,8,B2,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,9,B1,12.25,12.25,7.3,unsafe (lowest 7.3 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,9,B2,12.25,12.25,7.3,unsafe (lowest 7.3 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,10,B1,12.25,12.25,7.0,unsafe (lowest 7.0 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,10,B2,12.25,12.25,7.0,unsafe (lowest 7.0 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,11,B1,12.25,12.25,6.5,unsafe (lowest 6.5 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,11,B2,12.25,12.25,6.5,unsafe (lowest 6.5 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,12,B1,12.25,12.25,6.1,unsafe (lowest 6.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,12,B2,12.25,12.25,6.1,unsafe (lowest 6.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,13,B1,12.25,12.25,5.8,unsafe (lowest 5.8 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,13,B2,12.25,12.25,5.8,unsafe (lowest 5.8 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,14,B1,12.25,12.25,5.4,unsafe (lowest 5.4 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,14,B2,12.25,12.25,5.4,unsafe (lowest 5.4 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,15,B1,12.25,12.25,5.2,unsafe (lowest 5.2 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,15,B2,12.25,12.25,5.2,unsafe (lowest 5.2 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,16,B1,12.25,12.25,5.0,unsafe (lowest 5.0 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,16,B2,12.25,12.25,5.0,unsafe (lowest 5.0 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,17,B1,12.25,12.25,4.3,unsafe (lowest 4.3 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,17,B2,12.25,12.25,4.3,unsafe (lowest 4.3 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,18,B1,12.25,12.25,3.6,unsafe (lowest 3.6 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,18,B2,12.25,12.25,3.6,unsafe (lowest 3.6 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,19,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,19,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,20,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,20,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,21,B1,12.25,12.25,3.3,unsafe (lowest 3.3 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,21,B2,12.25,12.25,3.3,unsafe (lowest 3.3 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,22,B1,12.25,12.25,3.0,unsafe (lowest 3.0 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,22,B2,12.25,12.25,3.0,unsafe (lowest 3.0 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,23,B1,12.25,12.25,2.7,unsafe (lowest 2.7 %),0,0,3,554,0.0
+madinah-dammam,A,winter,0.1,23,B2,12.25,12.25,2.7,unsafe (lowest 2.7 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,0,B1,12.25,12.25,4.2,unsafe (lowest 4.2 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,0,B2,12.25,12.25,4.2,unsafe (lowest 4.2 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,1,B1,12.25,12.25,3.7,unsafe (lowest 3.7 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,1,B2,12.25,12.25,3.7,unsafe (lowest 3.7 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,2,B1,12.25,12.25,3.5,unsafe (lowest 3.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,2,B2,12.25,12.25,3.5,unsafe (lowest 3.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,3,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,3,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,4,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,4,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,5,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,5,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,6,B1,12.25,12.5,3.5,unsafe (lowest 3.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,6,B2,26.25,26.25,7.8,unsafe (lowest 7.8 %),1,840,3,554,0.0
+madinah-dammam,B,summer,0.1,7,B1,12.25,12.5,4.0,unsafe (lowest 4.0 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,7,B2,25.25,25.25,7.8,unsafe (lowest 7.8 %),1,780,3,554,0.0
+madinah-dammam,B,summer,0.1,8,B1,12.25,12.5,4.5,unsafe (lowest 4.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,8,B2,24.25,24.25,7.8,unsafe (lowest 7.8 %),1,720,3,554,0.0
+madinah-dammam,B,summer,0.1,9,B1,12.25,12.5,5.0,unsafe (lowest 5.0 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,9,B2,23.25,23.25,7.8,unsafe (lowest 7.8 %),1,660,3,554,0.0
+madinah-dammam,B,summer,0.1,10,B1,12.25,12.5,5.5,unsafe (lowest 5.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,10,B2,22.25,22.25,7.8,unsafe (lowest 7.8 %),1,600,3,554,0.0
+madinah-dammam,B,summer,0.1,11,B1,12.25,12.5,5.6,unsafe (lowest 5.6 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,11,B2,21.25,21.25,7.8,unsafe (lowest 7.8 %),1,540,3,554,0.0
+madinah-dammam,B,summer,0.1,12,B1,12.25,12.5,6.5,unsafe (lowest 6.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,12,B2,20.25,20.25,7.8,unsafe (lowest 7.8 %),1,480,3,554,0.0
+madinah-dammam,B,summer,0.1,13,B1,12.25,12.5,7.2,unsafe (lowest 7.2 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,13,B2,19.25,19.25,7.8,unsafe (lowest 7.8 %),1,420,3,554,0.0
+madinah-dammam,B,summer,0.1,14,B1,12.25,12.5,7.3,unsafe (lowest 7.3 %),0,0,3,554,0.01
+madinah-dammam,B,summer,0.1,14,B2,18.25,18.25,7.8,unsafe (lowest 7.8 %),1,360,3,554,0.0
+madinah-dammam,B,summer,0.1,15,B1,12.25,12.25,7.6,unsafe (lowest 7.6 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,15,B2,17.25,17.25,7.8,unsafe (lowest 7.8 %),1,300,3,554,0.0
+madinah-dammam,B,summer,0.1,16,B1,12.25,12.25,7.9,unsafe (lowest 7.9 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,16,B2,16.25,16.25,7.8,unsafe (lowest 7.8 %),1,240,3,554,0.0
+madinah-dammam,B,summer,0.1,17,B1,12.25,12.25,8.1,unsafe (lowest 8.1 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,17,B2,15.25,15.25,7.8,unsafe (lowest 7.8 %),1,180,3,554,0.0
+madinah-dammam,B,summer,0.1,18,B1,12.25,12.25,8.2,unsafe (lowest 8.2 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,18,B2,14.25,14.25,7.8,unsafe (lowest 7.8 %),1,120,3,554,0.0
+madinah-dammam,B,summer,0.1,19,B1,12.25,12.25,8.0,unsafe (lowest 8.0 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,19,B2,13.25,13.25,7.8,unsafe (lowest 7.8 %),1,60,3,554,0.0
+madinah-dammam,B,summer,0.1,20,B1,12.25,12.25,7.8,unsafe (lowest 7.8 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,20,B2,12.25,12.25,7.8,unsafe (lowest 7.8 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,21,B1,12.25,12.25,6.7,unsafe (lowest 6.7 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,21,B2,12.25,12.25,6.7,unsafe (lowest 6.7 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,22,B1,12.25,12.25,5.5,unsafe (lowest 5.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,22,B2,12.25,12.25,5.5,unsafe (lowest 5.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,23,B1,12.25,12.25,4.5,unsafe (lowest 4.5 %),0,0,3,554,0.0
+madinah-dammam,B,summer,0.1,23,B2,12.25,12.25,4.5,unsafe (lowest 4.5 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,0,B1,12.25,12.25,6.9,unsafe (lowest 6.9 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,0,B2,12.25,12.25,6.9,unsafe (lowest 6.9 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,1,B1,12.25,12.25,7.1,unsafe (lowest 7.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,1,B2,12.25,12.25,7.1,unsafe (lowest 7.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,2,B1,12.25,12.25,7.7,unsafe (lowest 7.7 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,2,B2,12.25,12.25,7.7,unsafe (lowest 7.7 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,3,B1,12.25,12.25,8.2,unsafe (lowest 8.2 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,3,B2,12.25,12.25,8.2,unsafe (lowest 8.2 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,4,B1,12.25,12.25,9.1,unsafe (lowest 9.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,4,B2,12.25,12.25,9.1,unsafe (lowest 9.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,5,B1,12.25,12.25,8.8,unsafe (lowest 8.8 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,5,B2,12.25,12.25,8.8,unsafe (lowest 8.8 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,6,B1,12.25,12.25,7.9,unsafe (lowest 7.9 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,6,B2,12.25,12.25,7.9,unsafe (lowest 7.9 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,7,B1,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,7,B2,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,8,B1,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,8,B2,12.25,12.25,7.4,unsafe (lowest 7.4 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,9,B1,12.25,12.25,7.3,unsafe (lowest 7.3 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,9,B2,12.25,12.25,7.3,unsafe (lowest 7.3 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,10,B1,12.25,12.25,7.0,unsafe (lowest 7.0 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,10,B2,12.25,12.25,7.0,unsafe (lowest 7.0 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,11,B1,12.25,12.25,6.5,unsafe (lowest 6.5 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,11,B2,12.25,12.25,6.5,unsafe (lowest 6.5 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,12,B1,12.25,12.25,6.1,unsafe (lowest 6.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,12,B2,12.25,12.25,6.1,unsafe (lowest 6.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,13,B1,12.25,12.25,5.8,unsafe (lowest 5.8 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,13,B2,12.25,12.25,5.8,unsafe (lowest 5.8 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,14,B1,12.25,12.25,5.4,unsafe (lowest 5.4 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,14,B2,12.25,12.25,5.4,unsafe (lowest 5.4 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,15,B1,12.25,12.25,5.2,unsafe (lowest 5.2 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,15,B2,12.25,12.25,5.2,unsafe (lowest 5.2 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,16,B1,12.25,12.25,5.0,unsafe (lowest 5.0 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,16,B2,12.25,12.25,5.0,unsafe (lowest 5.0 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,17,B1,12.25,12.25,4.3,unsafe (lowest 4.3 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,17,B2,12.25,12.25,4.3,unsafe (lowest 4.3 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,18,B1,12.25,12.25,3.6,unsafe (lowest 3.6 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,18,B2,12.25,12.25,3.6,unsafe (lowest 3.6 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,19,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,19,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,20,B1,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,20,B2,12.25,12.25,3.1,unsafe (lowest 3.1 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,21,B1,12.25,12.25,3.3,unsafe (lowest 3.3 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,21,B2,12.25,12.25,3.3,unsafe (lowest 3.3 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,22,B1,12.25,12.25,3.0,unsafe (lowest 3.0 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,22,B2,12.25,12.25,3.0,unsafe (lowest 3.0 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,23,B1,12.25,12.25,2.7,unsafe (lowest 2.7 %),0,0,3,554,0.0
+madinah-dammam,B,winter,0.1,23,B2,12.25,12.25,2.7,unsafe (lowest 2.7 %),0,0,3,554,0.0
+jeddah-dammam,A,summer,0.1,0,B1,14.0,14.0,3.5,unsafe (lowest 3.5 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,0,B2,14.0,14.0,3.5,unsafe (lowest 3.5 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,1,B1,14.0,14.0,3.3,unsafe (lowest 3.3 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,1,B2,14.0,14.0,3.3,unsafe (lowest 3.3 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,2,B1,14.0,14.0,3.2,unsafe (lowest 3.2 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,2,B2,14.0,14.0,3.2,unsafe (lowest 3.2 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,3,B1,14.0,14.0,3.1,unsafe (lowest 3.1 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,3,B2,14.0,14.0,3.1,unsafe (lowest 3.1 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,4,B1,14.0,14.0,3.3,unsafe (lowest 3.3 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,4,B2,14.0,14.0,3.3,unsafe (lowest 3.3 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,5,B1,14.0,14.0,3.8,unsafe (lowest 3.8 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,5,B2,14.0,14.0,3.8,unsafe (lowest 3.8 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,6,B1,14.0,14.25,4.5,unsafe (lowest 4.5 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,6,B2,28.0,28.0,5.7,unsafe (lowest 5.7 %),1,840,4,852,0.01
+jeddah-dammam,A,summer,0.1,7,B1,14.0,14.25,4.8,unsafe (lowest 4.8 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,7,B2,27.0,27.0,5.7,unsafe (lowest 5.7 %),1,780,4,852,0.01
+jeddah-dammam,A,summer,0.1,8,B1,14.0,14.25,5.4,unsafe (lowest 5.4 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,8,B2,26.0,26.0,5.7,unsafe (lowest 5.7 %),1,720,4,852,0.01
+jeddah-dammam,A,summer,0.1,9,B1,14.0,14.25,6.2,unsafe (lowest 6.2 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,9,B2,25.0,25.0,5.7,unsafe (lowest 5.7 %),1,660,4,852,0.01
+jeddah-dammam,A,summer,0.1,10,B1,14.0,14.25,6.6,unsafe (lowest 6.6 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,10,B2,24.0,24.0,5.7,unsafe (lowest 5.7 %),1,600,4,852,0.01
+jeddah-dammam,A,summer,0.1,11,B1,14.0,14.25,7.4,unsafe (lowest 7.4 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,11,B2,23.0,23.0,5.7,unsafe (lowest 5.7 %),1,540,4,852,0.01
+jeddah-dammam,A,summer,0.1,12,B1,14.0,14.25,7.3,unsafe (lowest 7.3 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,12,B2,22.0,22.0,5.7,unsafe (lowest 5.7 %),1,480,4,852,0.01
+jeddah-dammam,A,summer,0.1,13,B1,14.0,14.0,7.4,unsafe (lowest 7.4 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,13,B2,21.0,21.0,5.7,unsafe (lowest 5.7 %),1,420,4,852,0.01
+jeddah-dammam,A,summer,0.1,14,B1,14.0,14.0,7.8,unsafe (lowest 7.8 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,14,B2,20.0,20.0,5.7,unsafe (lowest 5.7 %),1,360,4,852,0.01
+jeddah-dammam,A,summer,0.1,15,B1,14.0,14.0,8.0,unsafe (lowest 8.0 %),0,0,4,852,0.02
+jeddah-dammam,A,summer,0.1,15,B2,19.0,19.0,5.7,unsafe (lowest 5.7 %),1,300,4,852,0.01
+jeddah-dammam,A,summer,0.1,16,B1,14.0,14.0,8.2,unsafe (lowest 8.2 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,16,B2,18.0,18.0,5.7,unsafe (lowest 5.7 %),1,240,4,852,0.01
+jeddah-dammam,A,summer,0.1,17,B1,14.0,14.0,8.1,unsafe (lowest 8.1 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,17,B2,17.0,17.0,5.7,unsafe (lowest 5.7 %),1,180,4,852,0.01
+jeddah-dammam,A,summer,0.1,18,B1,14.0,14.0,7.9,unsafe (lowest 7.9 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,18,B2,16.0,16.0,5.7,unsafe (lowest 5.7 %),1,120,4,852,0.01
+jeddah-dammam,A,summer,0.1,19,B1,14.0,14.0,7.0,unsafe (lowest 7.0 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,19,B2,15.0,15.0,5.7,unsafe (lowest 5.7 %),1,60,4,852,0.01
+jeddah-dammam,A,summer,0.1,20,B1,14.0,14.0,5.7,unsafe (lowest 5.7 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,20,B2,14.0,14.0,5.7,unsafe (lowest 5.7 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,21,B1,14.0,14.0,4.9,unsafe (lowest 4.9 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,21,B2,14.0,14.0,4.9,unsafe (lowest 4.9 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,22,B1,14.0,14.0,4.2,unsafe (lowest 4.2 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,22,B2,14.0,14.0,4.2,unsafe (lowest 4.2 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,23,B1,14.0,14.0,3.6,unsafe (lowest 3.6 %),0,0,4,852,0.01
+jeddah-dammam,A,summer,0.1,23,B2,14.0,14.0,3.6,unsafe (lowest 3.6 %),0,0,4,852,0.01
+jeddah-dammam,A,winter,0.1,0,B1,14.0,14.0,9.5,unsafe (lowest 9.5 %),0,0,4,852,0.01
+jeddah-dammam,A,winter,0.1,0,B2,14.0,14.0,9.5,unsafe (lowest 9.5 %),0,0,4,852,0.01
+jeddah-dammam,A,winter,0.1,1,B1,14.0,14.0,9.6,unsafe (lowest 9.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,1,B2,14.0,14.0,9.6,unsafe (lowest 9.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,2,B1,14.0,14.0,9.4,unsafe (lowest 9.4 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,2,B2,14.0,14.0,9.4,unsafe (lowest 9.4 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,3,B1,14.0,14.0,9.0,unsafe (lowest 9.0 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,3,B2,14.0,14.0,9.0,unsafe (lowest 9.0 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,4,B1,14.0,14.0,8.1,unsafe (lowest 8.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,4,B2,14.0,14.0,8.1,unsafe (lowest 8.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,5,B1,14.0,14.0,7.5,unsafe (lowest 7.5 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,5,B2,14.0,14.0,7.5,unsafe (lowest 7.5 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,6,B1,14.0,14.0,7.4,unsafe (lowest 7.4 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,6,B2,14.0,14.0,7.4,unsafe (lowest 7.4 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,7,B1,14.0,14.0,7.3,unsafe (lowest 7.3 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,7,B2,14.0,14.0,7.3,unsafe (lowest 7.3 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,8,B1,14.0,14.0,7.1,unsafe (lowest 7.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,8,B2,14.0,14.0,7.1,unsafe (lowest 7.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,9,B1,14.0,14.0,6.6,unsafe (lowest 6.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,9,B2,14.0,14.0,6.6,unsafe (lowest 6.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,10,B1,14.0,14.0,6.1,unsafe (lowest 6.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,10,B2,14.0,14.0,6.1,unsafe (lowest 6.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,11,B1,14.0,14.0,5.8,unsafe (lowest 5.8 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,11,B2,14.0,14.0,5.8,unsafe (lowest 5.8 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,12,B1,14.0,14.0,5.5,unsafe (lowest 5.5 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,12,B2,14.0,14.0,5.5,unsafe (lowest 5.5 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,13,B1,14.0,14.0,5.3,unsafe (lowest 5.3 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,13,B2,14.0,14.0,5.3,unsafe (lowest 5.3 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,14,B1,14.0,14.0,5.2,unsafe (lowest 5.2 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,14,B2,14.0,14.0,5.2,unsafe (lowest 5.2 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,15,B1,14.0,14.0,4.4,unsafe (lowest 4.4 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,15,B2,14.0,14.0,4.4,unsafe (lowest 4.4 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,16,B1,14.0,14.0,3.9,unsafe (lowest 3.9 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,16,B2,14.0,14.0,3.9,unsafe (lowest 3.9 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,17,B1,14.0,14.0,3.3,unsafe (lowest 3.3 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,17,B2,14.0,14.0,3.3,unsafe (lowest 3.3 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,18,B1,14.0,14.0,3.0,unsafe (lowest 3.0 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,18,B2,14.0,14.0,3.0,unsafe (lowest 3.0 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,19,B1,14.0,14.0,3.1,unsafe (lowest 3.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,19,B2,14.0,14.0,3.1,unsafe (lowest 3.1 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,20,B1,14.0,14.0,3.7,unsafe (lowest 3.7 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,20,B2,14.0,14.0,3.7,unsafe (lowest 3.7 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,21,B1,14.0,14.0,4.6,unsafe (lowest 4.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,21,B2,14.0,14.0,4.6,unsafe (lowest 4.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,22,B1,14.0,14.0,5.6,unsafe (lowest 5.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,22,B2,14.0,14.0,5.6,unsafe (lowest 5.6 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,23,B1,14.0,14.0,6.7,unsafe (lowest 6.7 %),0,0,4,852,0.0
+jeddah-dammam,A,winter,0.1,23,B2,14.0,14.0,6.7,unsafe (lowest 6.7 %),0,0,4,852,0.0
+jeddah-dammam,B,summer,0.1,0,B1,14.25,14.25,3.5,unsafe (lowest 3.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,0,B2,14.25,14.25,3.5,unsafe (lowest 3.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,1,B1,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,1,B2,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,2,B1,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,2,B2,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,3,B1,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,3,B2,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,4,B1,14.25,14.25,3.5,unsafe (lowest 3.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,4,B2,14.25,14.25,3.5,unsafe (lowest 3.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,5,B1,14.25,14.25,3.9,unsafe (lowest 3.9 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,5,B2,14.25,14.25,3.9,unsafe (lowest 3.9 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,6,B1,14.25,14.25,4.5,unsafe (lowest 4.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,6,B2,28.25,28.25,5.5,unsafe (lowest 5.5 %),1,840,4,874,0.01
+jeddah-dammam,B,summer,0.1,7,B1,14.25,14.25,4.8,unsafe (lowest 4.8 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,7,B2,27.25,27.25,5.5,unsafe (lowest 5.5 %),1,780,4,874,0.01
+jeddah-dammam,B,summer,0.1,8,B1,14.25,14.25,5.4,unsafe (lowest 5.4 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,8,B2,26.25,26.25,5.5,unsafe (lowest 5.5 %),1,720,4,874,0.01
+jeddah-dammam,B,summer,0.1,9,B1,14.25,14.25,5.9,unsafe (lowest 5.9 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,9,B2,25.25,25.25,5.5,unsafe (lowest 5.5 %),1,660,4,874,0.01
+jeddah-dammam,B,summer,0.1,10,B1,14.25,14.5,6.2,unsafe (lowest 6.2 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,10,B2,24.25,24.25,5.5,unsafe (lowest 5.5 %),1,600,4,874,0.01
+jeddah-dammam,B,summer,0.1,11,B1,14.25,14.5,6.7,unsafe (lowest 6.7 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,11,B2,23.25,23.25,5.5,unsafe (lowest 5.5 %),1,540,4,874,0.01
+jeddah-dammam,B,summer,0.1,12,B1,14.25,14.5,7.0,unsafe (lowest 7.0 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,12,B2,22.25,22.25,5.5,unsafe (lowest 5.5 %),1,480,4,874,0.01
+jeddah-dammam,B,summer,0.1,13,B1,14.25,14.25,7.4,unsafe (lowest 7.4 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,13,B2,21.25,21.25,5.5,unsafe (lowest 5.5 %),1,420,4,874,0.01
+jeddah-dammam,B,summer,0.1,14,B1,14.25,14.25,7.9,unsafe (lowest 7.9 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,14,B2,20.25,20.25,5.5,unsafe (lowest 5.5 %),1,360,4,874,0.01
+jeddah-dammam,B,summer,0.1,15,B1,14.25,14.25,8.1,unsafe (lowest 8.1 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,15,B2,19.25,19.25,5.5,unsafe (lowest 5.5 %),1,300,4,874,0.01
+jeddah-dammam,B,summer,0.1,16,B1,14.25,14.25,8.2,unsafe (lowest 8.2 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,16,B2,18.25,18.25,5.5,unsafe (lowest 5.5 %),1,240,4,874,0.01
+jeddah-dammam,B,summer,0.1,17,B1,14.25,14.25,8.0,unsafe (lowest 8.0 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,17,B2,17.25,17.25,5.5,unsafe (lowest 5.5 %),1,180,4,874,0.01
+jeddah-dammam,B,summer,0.1,18,B1,14.25,14.25,7.8,unsafe (lowest 7.8 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,18,B2,16.25,16.25,5.5,unsafe (lowest 5.5 %),1,120,4,874,0.01
+jeddah-dammam,B,summer,0.1,19,B1,14.25,14.25,6.7,unsafe (lowest 6.7 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,19,B2,15.25,15.25,5.5,unsafe (lowest 5.5 %),1,60,4,874,0.01
+jeddah-dammam,B,summer,0.1,20,B1,14.25,14.25,5.5,unsafe (lowest 5.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,20,B2,14.25,14.25,5.5,unsafe (lowest 5.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,21,B1,14.25,14.25,4.5,unsafe (lowest 4.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,21,B2,14.25,14.25,4.5,unsafe (lowest 4.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,22,B1,14.25,14.25,4.0,unsafe (lowest 4.0 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,22,B2,14.25,14.25,4.0,unsafe (lowest 4.0 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,23,B1,14.25,14.25,3.5,unsafe (lowest 3.5 %),0,0,4,874,0.01
+jeddah-dammam,B,summer,0.1,23,B2,14.25,14.25,3.5,unsafe (lowest 3.5 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,0,B1,14.25,14.25,8.7,unsafe (lowest 8.7 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,0,B2,14.25,14.25,8.7,unsafe (lowest 8.7 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,1,B1,14.25,14.25,8.5,unsafe (lowest 8.5 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,1,B2,14.25,14.25,8.5,unsafe (lowest 8.5 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,2,B1,14.25,14.25,9.2,unsafe (lowest 9.2 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,2,B2,14.25,14.25,9.2,unsafe (lowest 9.2 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,3,B1,14.25,14.25,8.8,unsafe (lowest 8.8 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,3,B2,14.25,14.25,8.8,unsafe (lowest 8.8 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,4,B1,14.25,14.25,7.9,unsafe (lowest 7.9 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,4,B2,14.25,14.25,7.9,unsafe (lowest 7.9 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,5,B1,14.25,14.25,7.4,unsafe (lowest 7.4 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,5,B2,14.25,14.25,7.4,unsafe (lowest 7.4 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,6,B1,14.25,14.25,7.4,unsafe (lowest 7.4 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,6,B2,14.25,14.25,7.4,unsafe (lowest 7.4 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,7,B1,14.25,14.25,7.3,unsafe (lowest 7.3 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,7,B2,14.25,14.25,7.3,unsafe (lowest 7.3 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,8,B1,14.25,14.25,7.0,unsafe (lowest 7.0 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,8,B2,14.25,14.25,7.0,unsafe (lowest 7.0 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,9,B1,14.25,14.25,6.5,unsafe (lowest 6.5 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,9,B2,14.25,14.25,6.5,unsafe (lowest 6.5 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,10,B1,14.25,14.25,6.1,unsafe (lowest 6.1 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,10,B2,14.25,14.25,6.1,unsafe (lowest 6.1 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,11,B1,14.25,14.25,5.8,unsafe (lowest 5.8 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,11,B2,14.25,14.25,5.8,unsafe (lowest 5.8 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,12,B1,14.25,14.25,5.4,unsafe (lowest 5.4 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,12,B2,14.25,14.25,5.4,unsafe (lowest 5.4 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,13,B1,14.25,14.25,5.2,unsafe (lowest 5.2 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,13,B2,14.25,14.25,5.2,unsafe (lowest 5.2 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,14,B1,14.25,14.25,5.0,unsafe (lowest 5.0 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,14,B2,14.25,14.25,5.0,unsafe (lowest 5.0 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,15,B1,14.25,14.25,4.3,unsafe (lowest 4.3 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,15,B2,14.25,14.25,4.3,unsafe (lowest 4.3 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,16,B1,14.25,14.25,3.6,unsafe (lowest 3.6 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,16,B2,14.25,14.25,3.6,unsafe (lowest 3.6 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,17,B1,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,17,B2,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,18,B1,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,18,B2,14.25,14.25,3.1,unsafe (lowest 3.1 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,19,B1,14.25,14.25,3.3,unsafe (lowest 3.3 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,19,B2,14.25,14.25,3.3,unsafe (lowest 3.3 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,20,B1,14.25,14.25,3.7,unsafe (lowest 3.7 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,20,B2,14.25,14.25,3.7,unsafe (lowest 3.7 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,21,B1,14.25,14.25,4.8,unsafe (lowest 4.8 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,21,B2,14.25,14.25,4.8,unsafe (lowest 4.8 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,22,B1,14.25,14.25,5.0,unsafe (lowest 5.0 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,22,B2,14.25,14.25,5.0,unsafe (lowest 5.0 %),0,0,4,874,0.0
+jeddah-dammam,B,winter,0.1,23,B1,14.25,14.25,4.5,unsafe (lowest 4.5 %),0,0,4,874,0.01
+jeddah-dammam,B,winter,0.1,23,B2,14.25,14.25,4.5,unsafe (lowest 4.5 %),0,0,4,874,0.01

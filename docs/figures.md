@@ -21,11 +21,13 @@ Every figure was redrawn and checked by eye. There is no overlapping text and no
 
 ![compare](../figures/fig_compare.png)
 
-P1 stands for the planners that ignore the day's heat, and P2 for time-dependent planners that cannot wait. Both run on the same roads, chargers, car and weather as ours, so only the idea differs. Each bar covers one trip's 96 departures (24 hours × 2 days × 2 charger cases).
+P1 stands for the planners that ignore the day's heat, and P2 for time-dependent planners that cannot wait. B1 and B2 are realistic drivers (see below). Both run on the same roads, chargers, car and weather as ours, so only the idea differs. Each bar covers one trip's 96 departures (24 hours × 2 days × 2 charger cases).
 
 | Planner | Safe | Below the 10 % reserve | No plan |
 | --- | ---: | ---: | ---: |
 | P1: ignores the heat | **28 %** (160 / 576) | 416 | 0 |
+| B1: P1, but always fills to 100 % | **41 %** (238 / 576) | 338 | 0 |
+| B2: B1 + leaves at 20:00 in summer | **46 %** (266 / 576) | 310 | 0 |
 | P2: heat, no waiting | **55 %** (318 / 576) | 0 | 258 |
 | P3: heat + waiting (ours) | **99.8 %** (575 / 576) | 0 | 1 |
 
@@ -69,3 +71,34 @@ Summer day, all chargers, one panel per trip, all on one 0–35 h scale. Over al
 - **Top row (chargers close together):** all three take about the same time, and P2 and P3 are on the same line.
 - **Bottom row (the 381 km stretch into or out of Dammam):** P3 waits for the night and takes up to about 33 h. P1 takes 7.5–14 h but goes below the reserve at every hour. P2 has a plan only at the few cool hours.
 - **Waiting never shortens a trip in our results.** It turns a trip that is impossible now into a safe one later.
+
+## Realistic-driver baselines B1 and B2 (`baselines.py`)
+
+**Why.** P1 and P2 are algorithm baselines. A sensible driver with an ordinary, heat-blind route planner would do better than P1, so a reviewer could say we beat a straw man. B1 and B2 model what such a driver does, using only what that driver knows (no hourly temperature model):
+
+| Baseline | Rule |
+| --- | --- |
+| **B1 "fill up"** | Plans like P1 (assumes 25 °C, no waiting), but charges to 100 % at every stop it makes. |
+| **B2 "travel at night"** | B1, plus the common summer rule: a departure between 06:00 and 19:00 waits at home and leaves at 20:00. Drivers do not use this rule in winter, so on the winter day B2 is B1. Trip time counts from the departure the driver wanted, so the wait at home is included. |
+
+`experiments/baselines.py` writes `experiments/results/baselines_0.1.csv` (same columns as `scenarios_0.1.csv`) in about 10 s. Every plan is replayed under the real ERA5 temperatures, as for P1–P3.
+
+**Results (576 departures on the six possible trips):**
+
+| | B1 | B2 | P3 (ours) |
+| --- | ---: | ---: | ---: |
+| Safe | 41 % | 46 % | 99.8 % |
+| Dammam trips safe | 0 % | 0 % | 99–100 % |
+| Where both are safe, compared with P3 | always slower: median +30 min, at most +45 min | always slower: median +30 min, at most +14.75 h | — |
+
+**What it shows:**
+
+- **Common sense helps, but not enough.** Filling up fixes Riyadh → Madinah (44 % → 100 %). Leaving at night helps on Makkah → Buraydah and Riyadh → Jeddah. Neither ever makes a Dammam trip safe.
+- **A full battery is not enough on the 381 km stretch.** B1 starts it at 100 % and still arrives with 3–9 %. What decides is *when* the car crosses, and B2's "leave at 20:00" does not control that: on a 12–14 h trip, leaving at 20:00 puts the stretch in the next morning's heat.
+- **Ours is safer and faster.** Wherever B1 or B2 is safe, our plan arrives earlier at every departure. It charges only as much as needed, instead of to 100 % on the slow part of the charging curve, and it waits only where waiting is needed.
+
+**Honest notes for the report:**
+
+- B1 and B2 never run out of battery. Their failures go down to a median of 6.5 % (lowest 2.7 %), which breaks the 10 % reserve but does not strand the car. The same holds for P1.
+- B1 uses the heat-blind planner's stops. On Dammam → Buraydah it drives 8 km past the first charger in Riyadh (km 388) to the next (km 396), as a 25 °C planner would. A very careful driver might stop at the first one. On those trips the miss is a few percent either way.
+- Speed choice is not modelled. A human could slow down to save energy, which none of the planners (ours included) can do. This is a limitation of the model, not of one planner.
