@@ -10,6 +10,7 @@ Every figure was redrawn and checked by eye. There is no overlapping text and no
 | 2 | `fig_compare` | `fig_compare.py` | **The headline: how often each planner gives a safe plan, on all six possible trips** | main |
 | 3 | `fig_outcomes` | `fig_outcomes.py` | Riyadh → Jeddah: which departure hours fail, for each planner | main |
 | 4 | `fig_waits` | `fig_waits.py` | Riyadh → Jeddah, case B: when and why P3 waits | main |
+| 5b | `fig_trip_time_all` | `fig_trip_time_all.py` | Trip time of every planner on all six trips (summer, all chargers): who arrives when | main or appendix |
 | 5 | `fig_trip_time` | `fig_trip_time.py` | Riyadh → Jeddah, summer: what safety costs in time | main or appendix |
 | 6 | `fig_map` | `fig_map.py` | One plan on the map (14:00, summer), cases A and B | appendix |
 | 7 | `fig_trips` + `table_trips.tex` | `fig_trips.py` | Per trip and season: failed departures, P3's waits, the impossible trips | appendix (the table in the main text if space) |
@@ -51,3 +52,20 @@ for f in fig_network fig_compare fig_outcomes fig_trip_time fig_map fig_trips; d
 .venv/bin/python experiments/fig_waits.py              # about 1.5 min (reruns P3 for case B)
 .venv/bin/python experiments/sensitivity.py --plot-only
 ```
+
+## Trip time on all six trips (`fig_trip_time_all`, new)
+
+![trip time all](../figures/fig_trip_time_all.png)
+
+Summer day, all chargers, one panel per trip, all on one 0–35 h scale. Over all 575 departures where P3 has a plan (both days, both charger cases):
+
+| Comparison | Result |
+| --- | --- |
+| P3 vs P2 | identical arrival time at all 318 departures where P2 has a plan; P3 waits only where P2 has none (257 departures) |
+| P1 arrives earlier than P3 | 335 departures, **every one below the reserve**: by up to 30 min where P3 does not wait (78), by a median of 12 h where P3 waits for the cool night (257) |
+| P1 arrives later than P3 | 21 departures, by up to 15 min |
+| P1's promised arrival time | wrong on 248 departures: it arrives up to 45 min later than it planned, because it charges in heat it ignored. P2 and P3 arrive exactly when they planned (in our model) |
+
+- **Top row (chargers close together):** all three take about the same time, and P2 and P3 are on the same line.
+- **Bottom row (the 381 km stretch into or out of Dammam):** P3 waits for the night and takes up to about 33 h. P1 takes 7.5–14 h but goes below the reserve at every hour. P2 has a plan only at the few cool hours.
+- **Waiting never shortens a trip in our results.** It turns a trip that is impossible now into a safe one later.
