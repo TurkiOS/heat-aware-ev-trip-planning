@@ -95,16 +95,19 @@ def main():
     facts = trip_facts()
     order = sorted(facts, key=lambda t: (not any(facts[t]["possible"].values()), facts[t]["km"]))
     apply()
-    fig, ax = plt.subplots(figsize=(TWO_COL, 0.25 * len(order) + 0.55))
+    fig, ax = plt.subplots(figsize=(TWO_COL, 0.25 * len(order) + 0.65))
     step = 4.5                                   # x distance between the panels
     x_of = lambda k, j: step * k + j
     right = x_of(len(PANELS) - 1, 3) + 0.46
-    for y, trip in enumerate(order):
+    gap = 0.4                                    # space above the impossible trips
+    ys = [i + (gap if not any(facts[t]['possible'].values()) else 0)
+          for i, t in enumerate(order)]
+    for y, trip in zip(ys, order):
         fa = facts[trip]
         if not any(fa["possible"].values()):
             ax.add_patch(plt.Rectangle((-0.46, y - 0.42), right + 0.46, 0.84,
                                        color="#e4e4e4", lw=0))
-            ax.text((right - 0.46) / 2, y, f"no plan for any planner: {fa['gap']:.0f} km without "
+            ax.text((right - 0.46) / 2, y, f"no plan for any planner: {fa['gap']:,.0f} km without "
                     f"a DC charger ({fa['gap_from']} → {fa['gap_to']})", ha="center",
                     va="center", fontsize=6.5, color="#333333")
             continue
@@ -124,13 +127,13 @@ def main():
                     fontweight="bold", color=COLORS.get(name, COLORS["P3"]))
         ax.text(x_of(k, 1.5), -1.3, f"Case {case}, {day}", ha="center", va="bottom", fontsize=8)
     n = len(order)
-    ax.text((right - 0.46) / 2, n - 0.3, "number of the 24 departure hours that fail (no plan, "
+    ax.text((right - 0.46) / 2, ys[-1] + 0.7, "number of the 24 departure hours that fail (no plan, "
             "or the plan goes below the 10 % reserve);\nwait: P3 departures whose plan includes "
             "a wait.  Case B: without Tesla's planned sites.", ha="center", va="top",
             fontsize=6.5, color="#555555")
     ax.set_xlim(-0.5, right + 0.04)
-    ax.set_ylim(n + 0.5, -1.9)
-    ax.set_yticks(range(n))
+    ax.set_ylim(ys[-1] + 1.5, -1.9)
+    ax.set_yticks(ys)
     ax.set_yticklabels([f"{facts[t]['label']}  {facts[t]['km']:,.0f} km" for t in order])
     ax.set_xticks([])
     ax.tick_params(length=0)

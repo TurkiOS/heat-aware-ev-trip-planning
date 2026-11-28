@@ -67,3 +67,16 @@ Everything was rerun. **On the 6 trips, every result is identical to T17's**; on
 
 - Mohammed's review: wording, and which of us presents which slides.
 - Rehearse once with a timer; if it runs long, slide 7 is the easiest to drop (its point is also made on slide 11).
+
+## Colour version (branch `T18-presentation-color`, Mohammed)
+
+Built on this branch without merging it with `main`: the figure scripts from `main` (`figures-revision`) were copied over and rerun on the 6-trip data.
+
+- **Figures in colour:** the deck reads `figures/` (colour) instead of `figures/mono/`; `DECK_MONO=1 node presentation/build_deck.js` still gives the black-and-white deck.
+- **New slides:**
+  - Slide 10: the network map (`fig_network`, now cropped to the six trips' ERA5 box).
+  - Slide 11: the headline comparison (`fig_compare`), with the realistic-driver baselines B1 (always charges to 100 %) and B2 (also leaves at 20:00 in summer), from `experiments/baselines.py`. On the 6 trips: B1 238/576 safe, B2 266/576, the same as on `main`.
+  - A backup slide on trip time (`fig_trip_time_all`).
+- **Corrections:** slide 7 uses the real 381 km example (Al Quwayiyah → Zalim, ERA5 23 July 2025: 94.1 % of the battery leaving at 14:00, 89.9 % at 22:15), not the old 385 km one. The setup table lists B1 and B2. The related-work table and references give the full authors (Osorio-Castañeda 2025; Lera-Romero 2020, an exact method).
+- **Animations:** items appear on click with a fade (`presentation/animate.js`, applied after pptxgenjs writes the file). A shape named `anim:N` appears on click N; a text box named `animp:N` shows one bullet per click. Titles, footers and figures are there from the start. 54 clicks in all.
+- **Time:** the speaker notes now come to 9 min 50 s over 14 timed slides (was 8 min 05 s over 12).
