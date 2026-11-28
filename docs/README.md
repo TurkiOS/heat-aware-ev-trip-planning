@@ -15,7 +15,8 @@ One file per project task: what the task is, its steps, what was done and what i
 | T14 — Gate | [T14-gate.md](T14-gate.md) | Gate passed: 288 runs, no errors, A* = UCS on 5 real trips; T12/T13 reviews and professor questions open |
 | T16 — Map, search speed, sensitivity | [T16-map-speed-sensitivity.md](T16-map-speed-sensitivity.md) | Done: map of P3's plan (both cases), A* vs UCS on 16 trips (85 % fewer states), conclusion holds at 50 % and 150 % heat effect; shared figure style (`figstyle.py`) |
 | T15 — Main figures | [T15-main-figures.md](T15-main-figures.md) | Done: Fig. 2 outcomes (P1 fails 14/24 summer hours, P2 no plan on 15/24 without Tesla's sites, P3 safe at all 96), Fig. 3 trip time, Fig. 4 when P3 waits (summer: always until 22:00). Regenerated in T17 (now 16/24, until 22:15) |
-| T17 — More trips | [T17-more-trips.md](T17-more-trips.md) | Done: 10 cities, 12 trips; 6 possible, 6 impossible (no DC charger for 418–1,055 km); P3 safe on 575/576 departures, P1 unsafe on every Dammam departure, P2 no plan on 16–23 of 24 there; graph fixes, same-time pruning (all trips in 6 min); gate passed |
+| T17 — More trips | [T17-more-trips.md](T17-more-trips.md) | Done: 6 cities, 6 trips (736–1,328 km); P3 safe on 575/576 departures, P1 unsafe on every Dammam departure, P2 no plan on 16–23 of 24 there; graph fixes, same-time pruning; gate passed. Six trips with no DC charger were dropped in T18 |
+| T18 — Presentation | [T18-presentation.md](T18-presentation.md) | `presentation/heat_aware_ev_talk.pptx`: 12 timed slides (about 8 min of notes, for a 10-min slot) plus a backup and references, black on white; built by `presentation/build_deck.js`. Also removed the six impossible trips from the whole project |
 
 ## Template for a new task
 

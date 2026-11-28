@@ -10,7 +10,7 @@ of data/trips.csv, with --trip).
     python experiments/real_trip.py --no-tesla-planned   # drop Tesla's planned sites
     python experiments/real_trip.py --trip jeddah-dammam
 
-Graph and chargers from T09/T10, widened to all 12 trips in T17, each trip
+Graph and chargers from T09/T10, widened to all 6 trips in T17-T18, each trip
 on its own corridor (open + coming soon: with open chargers only there is
 no plan), ERA5 temperatures from T08, with each road piece at its own ERA5
 cell and each charger at its own cell (planner.Climate).

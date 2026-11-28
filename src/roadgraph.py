@@ -1,5 +1,5 @@
 """
-Load the road graph built by data/roads/build_graph.py (T09; all 12 trips
+Load the road graph built by data/roads/build_graph.py (T09; all 6 trips
 since T17, each planned on its own corridor)
 into the planner's Graph.
 
@@ -84,7 +84,7 @@ def load_graph(trip="riyadh-jeddah", statuses=("open", "coming soon"), folder=PR
                     seen.add(v)
                     stack.append(v)
         # If the destination is not connected (the corridor's motorways and
-        # trunk roads do not join up, e.g. Riyadh-Abha, whose direct road is
+        # trunk roads do not join up, e.g. Riyadh-Abha before T18, whose direct road is
         # a primary road), no planner finds a plan; keep it as a lone place.
         connected = dest in seen
         g.edges = {u: es for u, es in g.edges.items() if u in seen}

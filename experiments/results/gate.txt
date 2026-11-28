@@ -1,7 +1,7 @@
 T14 gate, battery step 0.1 %, start at 90 %
 
 1. P1, P2, P3 x trips x 24 departure hours x 2 days x 2 charger cases, every plan replayed
-   3456 runs finished (1728 in case A), 1469 plans, all replayed
+   1728 runs finished (864 in case A), 1469 plans, all replayed
 
 2. Checks on every run
    no errors; nobody strands; P1 has a plan wherever any planner does; P2 and P3 plans replay safely in exactly
@@ -20,54 +20,30 @@ T14 gate, battery step 0.1 %, start at 90 %
    madinah-dammam   A all chargers             winter  |       0        24          0 |       6 |      24       18 |                 0
    madinah-dammam   B without Tesla planned    summer  |       0        24          0 |       5 |      24       19 |                 0
    madinah-dammam   B without Tesla planned    winter  |       0        24          0 |       6 |      24       18 |                 0
-   riyadh-abha      A all chargers             summer  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-abha      A all chargers             winter  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-abha      B without Tesla planned    summer  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-abha      B without Tesla planned    winter  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-tabuk     A all chargers             summer  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-tabuk     A all chargers             winter  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-tabuk     B without Tesla planned    summer  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-tabuk     B without Tesla planned    winter  |       0         0         24 |       0 |       0        0 |                 0
    riyadh-madinah   A all chargers             summer  |      10        14          0 |      24 |      24        0 |                 0
    riyadh-madinah   A all chargers             winter  |      11        13          0 |      24 |      24        0 |                 0
    riyadh-madinah   B without Tesla planned    summer  |      10        14          0 |      24 |      24        0 |                 0
    riyadh-madinah   B without Tesla planned    winter  |      11        13          0 |      24 |      24        0 |                 0
-   riyadh-jazan     A all chargers             summer  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-jazan     A all chargers             winter  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-jazan     B without Tesla planned    summer  |       0         0         24 |       0 |       0        0 |                 0
-   riyadh-jazan     B without Tesla planned    winter  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-tabuk     A all chargers             summer  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-tabuk     A all chargers             winter  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-tabuk     B without Tesla planned    summer  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-tabuk     B without Tesla planned    winter  |       0         0         24 |       0 |       0        0 |                 0
    makkah-buraydah  A all chargers             summer  |      17         7          0 |      24 |      24        0 |                 0
    makkah-buraydah  A all chargers             winter  |      21         3          0 |      24 |      24        0 |                 0
    makkah-buraydah  B without Tesla planned    summer  |      17         7          0 |      24 |      24        0 |                 0
    makkah-buraydah  B without Tesla planned    winter  |      21         3          0 |      24 |      24        0 |                 0
-   jeddah-hail      A all chargers             summer  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-hail      A all chargers             winter  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-hail      B without Tesla planned    summer  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-hail      B without Tesla planned    winter  |       0         0         24 |       0 |       0        0 |                 0
    dammam-buraydah  A all chargers             summer  |       0        24          0 |       5 |      24       19 |                 0
    dammam-buraydah  A all chargers             winter  |       0        24          0 |       8 |      24       16 |                 0
    dammam-buraydah  B without Tesla planned    summer  |       0        24          0 |       5 |      24       19 |                 0
    dammam-buraydah  B without Tesla planned    winter  |       0        24          0 |       8 |      24       16 |                 0
-   jeddah-jazan     A all chargers             summer  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-jazan     A all chargers             winter  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-jazan     B without Tesla planned    summer  |       0         0         24 |       0 |       0        0 |                 0
-   jeddah-jazan     B without Tesla planned    winter  |       0         0         24 |       0 |       0        0 |                 0
    (out of 24 departure hours each)
 
 3. Reproducible
    same as the committed experiments/results/scenarios_0.1.csv (all columns but seconds)
 
 4. A* = UCS on real trips (P3, waiting allowed)
-   riyadh-jeddah   case A summer 14:00  A* 600 min (687 states)  UCS 600 min (28,754 states, 2 s)  waits 0 min  ok
-   riyadh-jeddah   case A winter 05:00  A* 585 min (480 states)  UCS 585 min (25,393 states, 2 s)  waits 0 min  ok
-   riyadh-jeddah   case B summer 02:00  A* 600 min (582 states)  UCS 600 min (23,356 states, 1 s)  waits 0 min  ok
-   riyadh-jeddah   case B summer 14:00  A* 960 min (3,753 states)  UCS 960 min (36,781 states, 2 s)  waits 360 min  ok
-   riyadh-jeddah   case B winter 20:00  A* 1290 min (6,586 states)  UCS 1290 min (49,691 states, 2 s)  waits 690 min  ok
-   jeddah-dammam   case A summer 14:00  A* 885 min (5,196 states)  UCS 885 min (236,174 states, 19 s)  waits 30 min  ok
-   riyadh-madinah  case B summer 14:00  A* 510 min (669 states)  UCS 510 min (39,978 states, 3 s)  waits 0 min  ok
+   riyadh-jeddah   case A summer 14:00  A* 600 min (687 states)  UCS 600 min (27,925 states, 4 s)  waits 0 min  ok
+   riyadh-jeddah   case A winter 05:00  A* 585 min (480 states)  UCS 585 min (24,830 states, 3 s)  waits 0 min  ok
+   riyadh-jeddah   case B summer 02:00  A* 600 min (582 states)  UCS 600 min (22,905 states, 2 s)  waits 0 min  ok
+   riyadh-jeddah   case B summer 14:00  A* 960 min (3,753 states)  UCS 960 min (36,297 states, 3 s)  waits 360 min  ok
+   riyadh-jeddah   case B winter 20:00  A* 1290 min (6,586 states)  UCS 1290 min (49,174 states, 3 s)  waits 690 min  ok
+   jeddah-dammam   case A summer 14:00  A* 885 min (4,383 states)  UCS 885 min (178,359 states, 30 s)  waits 30 min  ok
+   riyadh-madinah  case B summer 14:00  A* 510 min (648 states)  UCS 510 min (37,043 states, 4 s)  waits 0 min  ok
 
-GATE PASSED (364 s)
+GATE PASSED (875 s)

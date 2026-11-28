@@ -11,6 +11,7 @@ Planner colours are the Okabe-Ito colour-blind-safe palette, and every
 planner also has its own marker and line style, so the figures still read
 in black and white.
 """
+import os
 from pathlib import Path
 
 import matplotlib
@@ -37,6 +38,15 @@ OUTCOME = {"safe": "#e4e4e4", "unsafe": "#CC79A7", "no plan": "#2b2b2b"}
 OUTCOME_LABEL = {"safe": "safe", "unsafe": "goes below the 10 % reserve",
                  "no plan": "no plan found"}
 RESULTS = Path(__file__).resolve().parent / "results"
+
+# FIG_MONO=1: black and greys only, written to figures/mono/ (the T18 slides:
+# white background, black text). Planners stay apart by marker and line style.
+MONO = os.environ.get("FIG_MONO") == "1"
+if MONO:
+    FIGURES = FIGURES / "mono"
+    COLORS = {"P1": "#6e6e6e", "P2": "#3c3c3c", "P3": "#000000"}
+    GREY, LIGHT = "#8c8c8c", "#d9d9d9"
+    OUTCOME = {"safe": "#ededed", "unsafe": "#8f8f8f", "no plan": "#1a1a1a"}
 
 
 def outcome(verdict):

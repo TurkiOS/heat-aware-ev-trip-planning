@@ -11,7 +11,19 @@ manual53,"PlugShare DC pin, north Riyadh, Princess Nourah University / Roshn Fro
 manual15,"PlugShare DC pin, central Riyadh",24.772682,46.668622,,plugshare,2026-11-12,open,c206978642,0.26
 manual14,"PlugShare DC pin, central Riyadh",24.777728,46.658067,,plugshare,2026-11-12,open,c206978642,1.41
 manual16,"PlugShare DC pin, central Riyadh",24.765869,46.652789,,plugshare,2026-11-12,open,c206978642,1.76
+eviq07,EVIQ Jeddah Yacht Club,21.653351,39.103022,,eviq.sa,2026-11-12,open,c572590284,3.17
+eviq08,EVIQ Jeddah Promenade,21.63809,39.102052,,eviq.sa,2026-11-12,open,c572590284,4.14
+manual01,EVIQ apsco,21.6541,39.1111,,plugshare,2026-11-12,open,c572590284,2.36
+manual02,EVIQ Tamimi Prince Sultan (التميمي الامير سلطان),21.634,39.1311,,plugshare,2026-11-12,open,c572590284,3.20
+sc10720,"Jeddah, Saudi Arabia - Al Amir Sultan",21.583839,39.140636,250,supercharge.info+osm,2026-11-12,open,c3115466180,2.34
 eviq06,EVIQ Alandalus Mall,21.507885,39.216302,,eviq.sa,2026-11-12,open,c354668513,0.23
+eviq17,EVIQ Al Marwa Center,21.614701,39.187831,,eviq.sa,2026-11-12,open,c3115466180,3.80
+eviq24,"EVIQ Petromin, Madinah Road",21.594687,39.161517,,eviq.sa,2026-11-12,open,c3115466180,0.50
+eviq31,EVIQ Al Yasmin Mall,21.593433,39.22883,,eviq.sa,2026-11-12,open,c287866339,0.24
+manual03,"PlugShare DC pin, Al Salamah",21.5869,39.1639,,plugshare,2026-11-12,open,c3115466180,0.42
+manual04,"PlugShare DC pins (2-3), Al Faisaliyah",21.5557,39.1844,,plugshare,2026-11-12,open,c3115466180,4.48
+sc10374,"Jeddah, Saudi Arabia - Al Ajawad Street",21.593529,39.227552,250,supercharge.info+osm,2026-11-12,open,c287866339,0.11
+sc9756,"Jeddah, Saudi Arabia",21.632777,39.155361,250,supercharge.info+osm,2026-11-12,open,c572590284,4.12
 sc11924,"Makkah, Saudi Arabia",21.382554,39.891458,,supercharge.info,2026-11-12,coming soon,c2621587982,0.58
 manual35,"PlugShare DC pin, Ash Shara'i, Route 80, SASCO (OSM fuel n12360622537)",21.49477,40.01022,,plugshare,2026-11-12,coming soon,c4898990702,0.05
 manual37,"PlugShare DC pin, Route 15 east of Makkah, SASCO / The Water Park",21.356025,40.117348,,plugshare,2026-11-12,coming soon,c3355945629,0.03
@@ -36,25 +48,9 @@ sc9757,"Riyadh, Saudi Arabia",24.765447,46.716396,250,supercharge.info,2026-11-1
 manual21,"PlugShare DC pin, central Riyadh",24.732313,46.789733,,plugshare,2026-11-12,open,c665113439,0.11
 eviq14,EVIQ Alyarmouk Center,24.81742,46.78238,,eviq.sa,2026-11-12,open,c1710707763,0.19
 manual12,"PlugShare DC pin, central Riyadh",24.806238,46.813622,,plugshare,2026-11-12,open,c1710707763,3.33
-manual46,"PlugShare DC pin, Madinah east",24.442722,39.710022,,plugshare,2026-11-12,open,c693187869,0.47
-manual05,"PlugShare DC pin, south of central Jeddah (half hidden)",21.5107,39.1677,,plugshare,2026-11-12,open,c289244713,4.84
-manual04,"PlugShare DC pins (2-3), Al Faisaliyah",21.5557,39.1844,,plugshare,2026-11-12,open,c289244713,1.06
-eviq31,EVIQ Al Yasmin Mall,21.593433,39.22883,,eviq.sa,2026-11-12,open,c287866339,0.24
-sc10374,"Jeddah, Saudi Arabia - Al Ajawad Street",21.593529,39.227552,250,supercharge.info+osm,2026-11-12,open,c287866339,0.11
-manual03,"PlugShare DC pin, Al Salamah",21.5869,39.1639,,plugshare,2026-11-12,open,c289244713,3.84
-sc10720,"Jeddah, Saudi Arabia - Al Amir Sultan",21.583839,39.140636,250,supercharge.info+osm,2026-11-12,open,c289244713,4.83
-eviq24,"EVIQ Petromin, Madinah Road",21.594687,39.161517,,eviq.sa,2026-11-12,open,c5300091123,4.41
-eviq17,EVIQ Al Marwa Center,21.614701,39.187831,,eviq.sa,2026-11-12,open,c5300091123,4.08
-sc9756,"Jeddah, Saudi Arabia",21.632777,39.155361,250,supercharge.info+osm,2026-11-12,open,c5300091123,0.17
-manual02,EVIQ Tamimi Prince Sultan (التميمي الامير سلطان),21.634,39.1311,,plugshare,2026-11-12,open,c5300091123,2.38
-eviq08,EVIQ Jeddah Promenade,21.63809,39.102052,,eviq.sa,2026-11-12,open,c5300091123,5.41
-eviq07,EVIQ Jeddah Yacht Club,21.653351,39.103022,,eviq.sa,2026-11-12,open,c5300091123,5.71
-manual01,EVIQ apsco,21.6541,39.1111,,plugshare,2026-11-12,open,c5300091123,4.99
-manual08,"PlugShare DC pin, Al Riyadh district (north Jeddah)",21.8187,39.1767,,plugshare,2026-11-12,open,c2996188231,3.80
-manual07,"PlugShare DC pin, Highway 55 north (south of manual06)",21.8775,39.1278,,plugshare,2026-11-12,open,c1769528149,0.25
-manual06,"PlugShare DC pin, Highway 55 north (near Dahaban)",21.8968,39.125,,plugshare,2026-11-12,open,c1769528149,2.13
 sc11925,"Madinah, Saudi Arabia",24.489905,39.590006,,supercharge.info,2026-11-23,coming soon,c14406927234,0.05
 manual45,"PlugShare DC pin, Madinah south-central",24.404939,39.631422,,plugshare,2026-11-12,open,c2620189368,1.83
+manual46,"PlugShare DC pin, Madinah east",24.442722,39.710022,,plugshare,2026-11-12,open,c693187869,0.47
 manual47,"PlugShare DC pin, Madinah east, Route 60",24.449682,39.742772,,plugshare,2026-11-12,coming soon,c693187869,3.86
 manual49,"PlugShare DC pin, Route 60 near Al Hinakiyah",24.827505,40.564798,,plugshare,2026-11-12,open,c3075295151,0.47
 manual40,"PlugShare DC pin, Al Bukayriyah",26.081722,43.57386,,plugshare,2026-11-12,coming soon,c2942068710,0.73
@@ -67,6 +63,9 @@ manual10,"PlugShare DC pin, central Riyadh",24.827431,46.6014,,plugshare,2026-11
 eviq16,EVIQ Tilal Center,24.808221,46.616715,,eviq.sa,2026-11-12,open,c5479445728,0.60
 manual13,"PlugShare DC pin, central Riyadh",24.781512,46.635289,,plugshare,2026-11-12,open,c5479445728,3.49
 manual36,"PlugShare DC pin, Makkah central, just south of the Haram",21.418613,39.825195,,plugshare,2026-11-12,open,c4852028420,0.12
+manual08,"PlugShare DC pin, Al Riyadh district (north Jeddah)",21.8187,39.1767,,plugshare,2026-11-12,open,c2996188231,3.80
+manual06,"PlugShare DC pin, Highway 55 north (near Dahaban)",21.8968,39.125,,plugshare,2026-11-12,open,c1769528640,0.19
+manual07,"PlugShare DC pin, Highway 55 north (south of manual06)",21.8775,39.1278,,plugshare,2026-11-12,open,c1769528640,2.10
 manual20,"PlugShare DC pin, central Riyadh",24.72096,46.689456,,plugshare,2026-11-12,coming soon,c9182534392,2.51
 eviq09,EVIQ Century Corner,24.700964,46.676359,,eviq.sa,2026-11-12,open,c9182534392,0.12
 eviq28,EVIQ Altamimi S163 - Al Malaz,24.689525,46.733133,,eviq.sa,2026-11-12,open,c5476858614,0.65
@@ -84,6 +83,7 @@ sc11576,"Zalim, Saudi Arabia",22.725536,42.174353,,supercharge.info,2026-11-12,c
 manual31,"PlugShare DC pin, Zalim, SASCO (OSM fuel n12360609056)",22.7062,42.1446,,plugshare,2026-11-12,coming soon,c13231628289,0.46
 manual33,"PlugShare DC pin, As Sayl As Saghir, north of Taif",21.514638,40.487594,,plugshare,2026-11-12,open,c295933347,0.23
 manual38,"PlugShare DC pin, Makkah west entrance, Al Takhassusi (by Albaik), Jeddah-Makkah road",21.390035,39.703459,,plugshare,2026-11-12,open,c289345561,0.24
+manual05,"PlugShare DC pin, south of central Jeddah (half hidden)",21.5107,39.1677,,plugshare,2026-11-12,open,c354668513,5.16
 eviq03,EVIQ Hayat Mall,24.741632,46.679148,,eviq.sa,2026-11-12,open,c9182534392,4.50
 eviq10,EVIQ The Zone,24.732489,46.648992,,eviq.sa,2026-11-12,open,c9182534392,4.52
 eviq15,EVIQ Sahafa Center Plaza,24.811957,46.646831,,eviq.sa,2026-11-12,open,c5479445728,2.50

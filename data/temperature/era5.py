@@ -1,6 +1,6 @@
 """
 ERA5 hourly 2 m temperature for the trips' road network (task T08; widened
-to the 10 cities of data/cities.csv and 72 hours in T17).
+to the 6 cities of data/cities.csv and 72 hours in T17-T18).
 
     python data/temperature/era5.py download [--year 2025]
         Request "ERA5 hourly data on single levels", 2 m temperature, for
@@ -37,8 +37,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 RAW = HERE / "raw"
 ROUTES = ROOT / "data" / "chargers" / "raw" / "routes_osrm.json"   # all trips (T17)
-AREA = [29.5, 35.5, 16, 50.5]     # N, W, S, E: the 10 cities of data/cities.csv (T17;
-                                  # T08 used 27, 38.5, 21, 47.5 for Riyadh-Jeddah)
+AREA = [27.25, 38.25, 20.5, 50.5] # N, W, S, E: the routes of data/trips.csv with 0.75 deg
+                                  # to spare (T18; T08 used 27, 38.5, 21, 47.5 for
+                                  # Riyadh-Jeddah). Files downloaded for a larger area
+                                  # (T17: 29.5, 35.5, 16, 50.5) are cropped to it by build.
 UTC_OFFSET_H = 3                  # Saudi Arabia, no daylight saving
 HOURS = 72                        # a day and the next two: departures up to 23:00
                                   # plus the planner's 48 h horizon (T08 used 48)
@@ -135,7 +137,8 @@ def pick(series, days, how):
 def write_day(da, day, season, pts):
     import pandas as pd
     hours = [day + pd.Timedelta(hours=h) for h in range(HOURS)]
-    sub = da.sel(local=hours)
+    n, w, s, e = AREA                                   # ERA5 latitudes run north to south
+    sub = da.sel(local=hours).sel(latitude=slice(n, s), longitude=slice(w, e))
     out = HERE / f"era5_{day.date()}.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
