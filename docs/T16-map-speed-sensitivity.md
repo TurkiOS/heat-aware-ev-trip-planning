@@ -3,6 +3,8 @@
 **Status:** done
 **Last updated:** 2026-11-22
 
+> **T17 update (2026-11-24):** the map stays Riyadh → Jeddah (regenerated; Al Quwayiyah at km 147). Search speed and the sensitivity test now run on every possible trip. A* = UCS on 96 searches, 94.8 % fewer states. Sensitivity: P3 still never fails on Riyadh → Jeddah at 50/100/150 %; at 150 % no safe plan exists at all for the summer Dammam trips (P3 is complete, so it reports none). See [T17](T17-more-trips.md).
+
 ## What it is
 
 The supporting results: a map of our planner's plan, how much faster A* is than UCS, and whether the conclusion survives weaker or stronger heat.

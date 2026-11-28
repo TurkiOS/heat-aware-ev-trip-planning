@@ -3,6 +3,8 @@
 **Status:** done (gate passed); the two reviews and the professor questions are still open
 **Last updated:** 2026-11-19
 
+> **T17 update (2026-11-24):** the gate now runs all 12 trips (3,456 runs) and passed; see `experiments/results/gate.txt` and [T17](T17-more-trips.md).
+
 ## What it is
 
 The check that everything is ready for the experiments (T15 figures, T16 map, table and sensitivity).

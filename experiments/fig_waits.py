@@ -64,7 +64,7 @@ def main():
         temp = [sum(edge_T(clim, *uv)(t * 60) * km[uv] for uv in legs) / total for t in ts]
         top, ax = axes[0, j], axes[1, j]
         top.plot(ts, temp, color="#7a7a7a", lw=1.0)
-        top.set_ylim(min(temp) - 2, max(temp) + 2)
+        top.set_ylim(min(temp) - 2, max(temp) + 4)   # room for the labels
         top.set_ylabel("°C on the\n381 km leg" if j == 0 else "")
         top.tick_params(axis="x", length=0)
         n_wait, ends = 0, set()
@@ -94,6 +94,7 @@ def main():
         for a_ in (top, ax):
             a_.axvline(24, color="#9a9a9a", lw=0.6, zorder=0)
         ax.grid(axis="y", visible=False)
+        ax.set_axisbelow(True)                    # grid behind the bars
         for e in sorted(ends):
             for a_ in (top, ax):
                 a_.axvline(e / 60, color=COLORS["P3"], lw=0.7, ls=(0, (2, 2)), zorder=0)
@@ -106,8 +107,10 @@ def main():
               f"leg; waits end at {sorted(clock_min(x) for x in ends)}; "
               f"leg temperature {min(temp):.1f}-{max(temp):.1f} C")
     fig.legend(handles=[Patch(color=TRAVEL, label="driving and charging"),
-                        Patch(color=COLORS["P3"], label="waiting at Al Quwayiyah (km 165)")],
-               loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.975))
+                        Patch(color=COLORS["P3"], label="waiting at Al Quwayiyah (km 147)")],
+               loc="lower center", ncol=2, bbox_to_anchor=(0.56, 0.975))
+    fig.text(0.0, 1.0, "Riyadh → Jeddah", fontsize=9, fontweight="bold", ha="left",
+             va="center")
     print("wrote", save(fig, "fig_waits").relative_to(HERE.parent))
     a = sum(bool(runs[("A", d, hr, "P3")]["wait_min"]) for d in ("summer", "winter")
             for hr in range(24))

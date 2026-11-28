@@ -1,5 +1,6 @@
 """
-ERA5 hourly 2 m temperature for the Riyadh-Jeddah corridor (task T08).
+ERA5 hourly 2 m temperature for the trips' road network (task T08; widened
+to the 10 cities of data/cities.csv and 72 hours in T17).
 
     python data/temperature/era5.py download [--year 2025]
         Request "ERA5 hourly data on single levels", 2 m temperature, for
@@ -35,10 +36,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 RAW = HERE / "raw"
-ROUTE = ROOT / "data" / "chargers" / "raw" / "route_osrm.json"
-AREA = [27, 38.5, 21, 47.5]       # N, W, S, E (covers Riyadh, Jeddah, Taif, Madinah)
+ROUTES = ROOT / "data" / "chargers" / "raw" / "routes_osrm.json"   # all trips (T17)
+AREA = [29.5, 35.5, 16, 50.5]     # N, W, S, E: the 10 cities of data/cities.csv (T17;
+                                  # T08 used 27, 38.5, 21, 47.5 for Riyadh-Jeddah)
 UTC_OFFSET_H = 3                  # Saudi Arabia, no daylight saving
-HOURS = 48
+HOURS = 72                        # a day and the next two: departures up to 23:00
+                                  # plus the planner's 48 h horizon (T08 used 48)
+# T17 keeps T08's two days so results stay comparable with Riyadh-Jeddah;
+# set to None to pick them again (hottest July day / median January day).
+DAYS = {"summer": "2025-07-23", "winter": "2025-01-12"}
 
 
 def download(year):
@@ -50,12 +56,12 @@ def download(year):
     client = cdsapi.Client()
     RAW.mkdir(exist_ok=True)
     for month in ("07", "01"):
-        out = RAW / f"era5_t2m_{year}_{month}.nc"
+        out = RAW / f"era5_t2m_{year}_{month}_saudi.nc"
         if out.exists():
             print(f"have {out.name}")
             continue
         # one extra day on each side would need other months; the build step
-        # only picks days whose 48 local hours lie inside the month
+        # only uses days whose 72 local hours lie inside the month
         client.retrieve("reanalysis-era5-single-levels", {
             "product_type": ["reanalysis"],
             "variable": ["2m_temperature"],
@@ -69,14 +75,18 @@ def download(year):
 
 
 def route_points(step_km=10):
-    coords = json.loads(ROUTE.read_text())["data"]["coordinates"]   # [lon, lat]
-    pts, acc = [(coords[0][1], coords[0][0])], 0.0
-    for (x1, y1), (x2, y2) in zip(coords, coords[1:]):
-        dx = (x2 - x1) * 111.32 * math.cos(math.radians((y1 + y2) / 2))
-        acc += math.hypot(dx, (y2 - y1) * 110.57)
-        if acc >= step_km:
-            pts.append((y2, x2))
-            acc = 0.0
+    """Points every step_km along every trip's OSRM route."""
+    pts = []
+    for r in json.loads(ROUTES.read_text(encoding="utf-8"))["data"].values():
+        coords = r["coordinates"]                           # [lon, lat]
+        pts.append((coords[0][1], coords[0][0]))
+        acc = 0.0
+        for (x1, y1), (x2, y2) in zip(coords, coords[1:]):
+            dx = (x2 - x1) * 111.32 * math.cos(math.radians((y1 + y2) / 2))
+            acc += math.hypot(dx, (y2 - y1) * 110.57)
+            if acc >= step_km:
+                pts.append((y2, x2))
+                acc = 0.0
     return pts
 
 
@@ -99,7 +109,7 @@ def corridor_series(da, pts):
 
 
 def full_days(series):
-    """Local dates whose 48 hours (that day and the next) are all in the data."""
+    """Local dates whose HOURS hours are all in the data."""
     import pandas as pd
     t = pd.DatetimeIndex(series["local"].values)
     have = set(t)
@@ -127,7 +137,7 @@ def write_day(da, day, season, pts):
     hours = [day + pd.Timedelta(hours=h) for h in range(HOURS)]
     sub = da.sel(local=hours)
     out = HERE / f"era5_{day.date()}.csv"
-    with open(out, "w", newline="") as f:
+    with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["date", "local_hour", "lat", "lon", "t_c"])
         vals = sub.values                                 # (hour, lat, lon)
@@ -154,14 +164,20 @@ def build(year):
     pts = route_points()
     rows = []
     for month, season, how in (("07", "summer", "hottest"), ("01", "winter", "median")):
-        path = RAW / f"era5_t2m_{year}_{month}.nc"
+        path = RAW / f"era5_t2m_{year}_{month}_saudi.nc"
         if not path.exists():
             sys.exit(f"missing {path}: run download first")
         da = load_local(path)
         series = corridor_series(da, pts)
-        day = pick(series, full_days(series), how)
+        days = full_days(series)
+        if DAYS:
+            import pandas as pd
+            day = pd.Timestamp(DAYS[season])
+            assert day in days, f"{day.date()} does not have {HOURS} hours in the data"
+        else:
+            day = pick(series, days, how)
         rows.append(write_day(da, day, season, pts))
-    with open(HERE / "days.csv", "w", newline="") as f:
+    with open(HERE / "days.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

@@ -43,16 +43,24 @@ RAW = HERE / "raw"
 CANDIDATES = HERE / "candidates.csv"
 FINAL = HERE / "chargers.csv"
 ON_GRAPH = HERE / "chargers_on_graph.csv"
+CHECKPOINTS = HERE / "checkpoints.csv"
 
-ORIGIN = (24.7136, 46.6753)       # Riyadh centre (lat, lon)
-DEST = (21.4858, 39.1925)         # Jeddah centre
-BUFFER_KM = 25                    # "near the corridor": within this of the route
+DATA = HERE.parent
+BUFFER_KM = 25                    # "near the corridor": within this of a trip's route
 DUP_M = 150                       # flag two candidates closer than this
 USER_AGENT = "heat-aware-ev-trip-planning (CS220 course project)"
 
-OSRM = ("https://router.project-osrm.org/route/v1/driving/"
-        f"{ORIGIN[1]},{ORIGIN[0]};{DEST[1]},{DEST[0]}"
-        "?overview=full&geometries=geojson&steps=false")
+OSRM = "https://router.project-osrm.org/route/v1/driving/"
+
+
+def load_trips():
+    """The experiment's trips (data/trips.csv) with their city coordinates
+    (data/cities.csv): {trip: ((lat, lon), (lat, lon))}."""
+    with (DATA / "cities.csv").open(encoding="utf-8", newline="") as f:
+        cities = {r["city"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(f)}
+    with (DATA / "trips.csv").open(encoding="utf-8", newline="") as f:
+        return {r["trip"]: (cities[r["origin"]], cities[r["destination"]])
+                for r in csv.DictReader(f)}, cities
 OVERPASS = ["https://overpass-api.de/api/interpreter",
             "https://overpass.private.coffee/api/interpreter",
             "https://overpass.kumi.systems/api/interpreter"]
@@ -63,9 +71,10 @@ EVIQ = "https://www.eviq.sa/en/locations"
 PLACES = {"Riyadh": (24.7136, 46.6753), "Al Quwayiyah": (24.0737, 45.2806),
           "Taif": (21.2703, 40.4158), "Makkah": (21.4225, 39.8262),
           "Jeddah": (21.5433, 39.1728)}
+PLACES.update({c: ll for c, ll in load_trips()[1].items() if c not in PLACES})
 
 CHECK_COLS = ["exists", "dc", "power_kw", "date_checked", "checked_with", "notes"]
-COLS = (["id", "name", "operator", "lat", "lon", "km_along_route", "km_from_route",
+COLS = (["id", "name", "operator", "lat", "lon", "trip", "km_along_route", "km_from_route",
          "area", "source", "source_ref", "listed_status", "listed_power_kw",
          "maps_url", "source_url"] + CHECK_COLS)
 
@@ -89,9 +98,25 @@ def cached(name, download, refresh):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def get_route():
-    r = json.loads(http(OSRM))["routes"][0]
-    return {"distance_m": r["distance"], "coordinates": r["geometry"]["coordinates"]}
+def get_routes():
+    """OSRM route of every trip: {trip: {distance_m, coordinates [[lon, lat]]}}."""
+    out = {}
+    for trip, (a, b) in load_trips()[0].items():
+        url = f"{OSRM}{a[1]},{a[0]};{b[1]},{b[0]}?overview=full&geometries=geojson&steps=false"
+        r = json.loads(http(url))["routes"][0]
+        out[trip] = {"distance_m": r["distance"], "coordinates": r["geometry"]["coordinates"]}
+        time.sleep(1)                      # be gentle with the public demo server
+    return out
+
+
+def nearest_trip(lat, lon, routes):
+    """(trip, km from its route, km along it) for the nearest trip route."""
+    best = None
+    for trip, coords in routes.items():
+        d, along = project(lat, lon, coords)
+        if best is None or d < best[1]:
+            best = (trip, d, along)
+    return best
 
 
 def get_osm(bbox):
@@ -182,17 +207,17 @@ def osm_power(tags):
 
 def candidates(refresh):
     print("Sources:")
-    route_raw = cached("route_osrm.json", get_route, refresh)
-    route = route_raw["data"]["coordinates"]
-    lats = [p[1] for p in route]
-    lons = [p[0] for p in route]
+    routes_raw = cached("routes_osrm.json", get_routes, refresh)
+    routes = {t: r["coordinates"] for t, r in routes_raw["data"].items()}
+    lats = [p[1] for c in routes.values() for p in c]
+    lons = [p[0] for c in routes.values() for p in c]
     pad = BUFFER_KM / 100.0
     bbox = (min(lats) - pad, min(lons) - pad, max(lats) + pad, max(lons) + pad)
-    osm = cached("osm_charging_stations.json", lambda: get_osm(bbox), refresh)
+    osm = cached("osm_charging_stations_network.json", lambda: get_osm(bbox), refresh)
     sc = cached("supercharge_saudi.json", get_supercharge, refresh)
     ev = cached("eviq_sites.json", get_eviq, refresh)
-    print(f"  route {route_raw['data']['distance_m'] / 1000:.0f} km "
-          f"(OSRM, fetched {route_raw['fetched']})")
+    print(f"  {len(routes)} trip routes, {sum(r['distance_m'] for r in routes_raw['data'].values()) / 1000:,.0f} km "
+          f"(OSRM, fetched {routes_raw['fetched']})")
 
     rows = []
     # Tesla: supercharge.info, merged with its OSM node when it names one.
@@ -236,24 +261,24 @@ def candidates(refresh):
     near = []
     for r in rows:
         r.pop("_osm", None)
-        d, along = project(r["lat"], r["lon"], route)
+        trip, d, along = nearest_trip(r["lat"], r["lon"], routes)
         if d > BUFFER_KM:
             continue
-        r.update(km_from_route=round(d, 1), km_along_route=round(along),
+        r.update(trip=trip, km_from_route=round(d, 1), km_along_route=round(along),
                  area=area(r["lat"], r["lon"]), maps_url=maps_url(r["lat"], r["lon"]))
         near.append(r)
-    near.sort(key=lambda r: (r["km_along_route"], r["id"]))
+    near.sort(key=lambda r: (r["trip"], r["km_along_route"], r["id"]))
 
     # Flag (do not merge) candidates that may be the same site.
     for a in near:
         dups = [b["id"] for b in near if b is not a and
                 haversine_km((a["lat"], a["lon"]), (b["lat"], b["lon"])) * 1000 < DUP_M]
         a["_dups"] = dups
-    return near
+    return near, routes
 
 
 def fetch(refresh):
-    rows = candidates(refresh)
+    rows, routes = candidates(refresh)
     old = {}
     if CANDIDATES.exists():
         with CANDIDATES.open(encoding="utf-8-sig", newline="") as f:
@@ -266,9 +291,13 @@ def fetch(refresh):
         if dups and not r["notes"]:
             r["notes"] = "within %d m of %s" % (DUP_M, ", ".join(dups))
     manual = [r for i, r in old.items() if i.startswith("manual")]
+    for r in manual:                       # place hand-added rows on the new routes too
+        trip, d, along = nearest_trip(float(r["lat"]), float(r["lon"]), routes)
+        r.update(trip=trip, km_from_route=round(d, 1), km_along_route=round(along),
+                 area=area(float(r["lat"]), float(r["lon"])))
     lost = [i for i, r in old.items() if any(r.get(c) for c in CHECK_COLS)
             and not i.startswith("manual") and i not in {x["id"] for x in rows}]
-    rows = sorted(rows + manual, key=lambda r: (float(r["km_along_route"] or 0), r["id"]))
+    rows = sorted(rows + manual, key=lambda r: (r["trip"], float(r["km_along_route"] or 0), r["id"]))
     with CANDIDATES.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         w.writeheader()
@@ -276,10 +305,69 @@ def fetch(refresh):
     by_source = {}
     for r in rows:
         by_source[r["source"]] = by_source.get(r["source"], 0) + 1
-    print(f"Wrote {CANDIDATES.name}: {len(rows)} candidates within {BUFFER_KM} km of the route",
+    print(f"Wrote {CANDIDATES.name}: {len(rows)} candidates within {BUFFER_KM} km of a trip route",
           by_source)
     if lost:
         print("Warning: these checked rows are no longer candidates:", ", ".join(lost))
+
+
+# Areas already searched on PlugShare (2026-11-12/13 screenshots), as
+# (south, north, west, east). Circles inside are marked "probably done".
+SEARCHED = {"Riyadh-Qassim road": (25.0, 26.6, 42.6, 46.7), "Qassim": (25.6, 26.8, 43.0, 45.1),
+            "Madinah": (24.0, 24.95, 39.0, 41.1), "Shaqra-Malham": (24.8, 25.8, 44.6, 46.7),
+            "Thuwal-KAEC": (22.1, 22.6, 38.9, 39.8), "north Jeddah": (21.67, 21.92, 38.87, 39.4),
+            "Al-Kharj": (24.1, 24.25, 47.15, 47.5)}
+CIRCLE_KM, SPACING_KM = 30, 33
+
+
+def checkpoints():
+    """Circles (30 km radius, every 33 km along each trip route) that together
+    cover the 25 km band, for searching PlugShare; written to checkpoints.csv.
+    A circle near an earlier one (any trip) is left out; circles within 30 km
+    of the Riyadh-Jeddah route are already done (T10)."""
+    routes = {t: r["coordinates"] for t, r in
+              json.loads((RAW / "routes_osrm.json").read_text(encoding="utf-8"))["data"].items()}
+    done_route = routes["riyadh-jeddah"]
+    old = {}
+    if CHECKPOINTS.exists():
+        with CHECKPOINTS.open(encoding="utf-8-sig", newline="") as f:
+            old = {(r["lat"], r["lon"]): r for r in csv.DictReader(f)}
+    out, centres = [], []
+    for trip, coords in routes.items():
+        cum = [0.0]
+        for (x1, y1), (x2, y2) in zip(coords, coords[1:]):
+            cum.append(cum[-1] + haversine_km((y1, x1), (y2, x2)))
+        km, i = 0.0, 0
+        while km <= cum[-1]:
+            while cum[i + 1] < km and i < len(cum) - 2:
+                i += 1
+            f = (km - cum[i]) / ((cum[i + 1] - cum[i]) or 1)
+            (x1, y1), (x2, y2) = coords[i], coords[i + 1]
+            la, lo = y1 + f * (y2 - y1), x1 + f * (x2 - x1)
+            km += SPACING_KM
+            if any(haversine_km((la, lo), c) < SPACING_KM * 0.8 for c in centres):
+                continue
+            centres.append((la, lo))
+            if project(la, lo, done_route)[0] <= CIRCLE_KM:
+                status = "done (Riyadh-Jeddah, T10)"
+            else:
+                hit = [n for n, (s_, n_, w, e) in SEARCHED.items() if s_ <= la <= n_ and w <= lo <= e]
+                status = f"probably done ({hit[0]} screenshot)" if hit else "to check"
+            key = (f"{la:.4f}", f"{lo:.4f}")
+            prev = old.get(key, {})
+            out.append({"circle": f"c{len(out) + 1:03d}", "trip": trip, "km_along_route": round(km - SPACING_KM),
+                        "lat": key[0], "lon": key[1], "radius_km": CIRCLE_KM, "near": area(la, lo),
+                        "status": prev.get("status") or status, "maps_url": maps_url(la, lo),
+                        "notes": prev.get("notes", "")})
+    with CHECKPOINTS.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    count = {}
+    for r in out:
+        k = r["status"].split(" (")[0]
+        count[k] = count.get(k, 0) + 1
+    print(f"Wrote {CHECKPOINTS.name}: {len(out)} circles", count)
 
 
 def final():
@@ -334,6 +422,8 @@ if __name__ == "__main__":
         fetch("--refresh" in sys.argv)
     elif cmd == "final":
         final()
+    elif cmd == "checkpoints":
+        checkpoints()
     elif cmd == "attach" and len(sys.argv) > 2:
         max_km = float(sys.argv[sys.argv.index("--max-km") + 1]) if "--max-km" in sys.argv else 5.0
         attach(sys.argv[2], max_km)

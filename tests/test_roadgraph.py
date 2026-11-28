@@ -49,7 +49,10 @@ attached = sum(len(v) for v in info["chargers_at"].values())
 print(f"  {attached} chargers attached at {len(g.chargers)} places")
 assert attached >= 70
 
-# temperatures: one row per road piece and hour, for both days
+# temperatures: one row per road piece and hour, for both days (the tables
+# cover the whole network of all trips, T17)
+g_all, _ = load_graph(corridor=False)
+n_roads = sum(len(v) for v in g_all.edges.values()) // 2
 for season in ("summer", "winter"):
     seen = {}
     with open(PROCESSED / f"temps_{season}.csv", newline="") as f:
@@ -69,7 +72,9 @@ print(f"  P3, leave 14:00 summer, all chargers: {p['cost'] / 60:.2f} h, {charges
       f"{p['expansions']:,} states")
 assert mins <= p["cost"] <= 14 * 60
 
-# open chargers only: a 443 km gap with no open charger, so no plan in summer
+# open chargers only: a long gap with no open charger, so no plan on the corridor
+# (T09, T17); on the whole 12-trip network (corridor=False) the planner could
+# detour via Buraydah and Madinah (about 1,275 km)
 g_open, _ = load_graph(statuses={"open"})
 p_open = search(g_open, O, D, 90, 14 * 60, T, make_h2(g_open, D))
 print(f"  open chargers only: {'no plan' if p_open['plan'] is None else 'plan found'}")

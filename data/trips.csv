@@ -1,0 +1,13 @@
+trip,origin,destination,osrm_km
+riyadh-jeddah,Riyadh,Jeddah,948
+jeddah-dammam,Jeddah,Dammam,1353
+madinah-dammam,Madinah,Dammam,1225
+riyadh-abha,Riyadh,Abha,946
+riyadh-tabuk,Riyadh,Tabuk,1349
+riyadh-madinah,Riyadh,Madinah,826
+riyadh-jazan,Riyadh,Jazan,1141
+jeddah-tabuk,Jeddah,Tabuk,994
+makkah-buraydah,Makkah,Buraydah,928
+jeddah-hail,Jeddah,Hail,834
+dammam-buraydah,Dammam,Buraydah,745
+jeddah-jazan,Jeddah,Jazan,702

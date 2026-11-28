@@ -8,11 +8,13 @@ temperatures (for P2 and P3 it equals the planned time; P1's plans take up
 to 30 min longer than P1 promised, because it charges in heat it ignored).
 Open P1 markers: the plan goes below the 10 % reserve. Crosses on the axis:
 P2 finds no plan. P3 is shown for every hour because it never fails.
+Case A has its own, zoomed y scale (all plans take 9.75-10.25 h); case B
+runs from 0 to 26 h because P3 waits up to 16 h.
 
 The plan asked for "extra time of P1 and P2 compared with P3". Whenever P2
-has a plan it takes exactly as long as P3 (68 of 68 departures), and P1 is
-faster than P3 only where its plan goes below the reserve (the 28 case-B
-departures where P3 waits). So the extra time is zero wherever the
+has a plan it takes exactly as long as P3 (67 of 67 departures, T17 graph),
+and P1 is faster than P3 only where its plan goes below the reserve (44
+departures, among them all 29 case-B departures where P3 waits). So the extra time is zero wherever the
 comparison is fair; the honest picture is the trip time itself, with the
 failures marked.
 
@@ -35,7 +37,7 @@ CASE_TITLE = {"A": "Case A: all chargers", "B": "Case B: without Tesla's planned
 def main():
     runs = load_scenarios()
     apply()
-    fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.15), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(TWO_COL, 2.3))
     hours = list(range(24))
     for ax, case in zip(axes, "AB"):
         r = {p: [runs[(case, DAY, h, p)] for h in hours] for p in ("P1", "P2", "P3")}
@@ -56,20 +58,26 @@ def main():
             bad = x["outcome"] != "safe"
             ax.plot([h], [x["replayed_h"]], marker=MARKERS["P1"], ms=3.4, zorder=6,
                     mfc="white" if bad else COLORS["P1"], mec=COLORS["P1"], mew=0.9)
-        ax.set_title(f"Summer, {CASE_TITLE[case][0].lower()}{CASE_TITLE[case][1:]}")
+        ax.set_title(f"Summer, {CASE_TITLE[case][0].lower()}{CASE_TITLE[case][1:]}"
+                     + ("  (zoomed in)" if case == "A" else ""))
         ax.set_xlim(-0.6, 23.6)
         ax.set_xticks([0, 3, 6, 9, 12, 15, 18, 21])
         ax.set_xticklabels([f"{h:02d}:00" for h in (0, 3, 6, 9, 12, 15, 18, 21)])
         ax.set_xlabel("departure time from Riyadh")
-    axes[0].set_ylim(0, 26.5)
-    axes[0].set_yticks([0, 5, 10, 15, 20, 25])
-    axes[0].set_ylabel("trip time to Jeddah (h)")
-    # the explanation where it matters: case B, P3's waiting
-    axes[0].text(11.5, 17.5, "All three take about 9.75 h:\nP2 and P3 are safe at no extra time,\n"
-                 "P1 goes below the reserve on 14 of 24\ndepartures and is up to 30 min late",
-                 fontsize=6.5, ha="center", va="center")
+    # case A on its own scale: all plans take 9.75-10.25 h, the differences are 15 min
+    a = axes[0]
+    a.set_ylim(9.35, 10.45)
+    a.set_yticks([9.75, 10, 10.25])
+    a.set_yticklabels(["9:45", "10:00", "10:15"])
+    a.set_ylabel("trip time (h:mm)")
+    a.text(11.5, 9.47, "P2 and P3 (same line) are always safe. P1 is 15 min faster only at\n"
+           "05:00–08:00 and 17:00, where its plan goes below the reserve",
+           fontsize=6.5, ha="center", va="center")
     b = axes[1]
-    b.annotate("P3 waits at Al Quwayiyah\nuntil 22:00, then crosses\nthe 381 km gap at night",
+    b.set_ylim(0, 26.5)
+    b.set_yticks([0, 5, 10, 15, 20, 25])
+    b.set_ylabel("trip time (h)")
+    b.annotate("P3 waits at Al Quwayiyah\nuntil 22:15, then crosses\nthe 381 km gap at night",
                xy=(9, 21), xytext=(12.2, 22.2), fontsize=6.5, ha="left", va="center",
                arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6))
     b.annotate("P2: no plan", xy=(12, 0.7), xytext=(12, 4.2), fontsize=6.5, ha="center",
@@ -80,9 +88,10 @@ def main():
                        mec=COLORS["P1"], label="P1 plan goes below the 10 % reserve"),
                 Line2D([], [], ls="", marker="x", ms=3.6, color=COLORS["P2"],
                        label="P2 finds no plan")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.99),
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.56, 0.99),
                handlelength=2.2, columnspacing=1.2)
-    fig.subplots_adjust(wspace=0.07)
+    fig.text(0.01, 1.17, "Riyadh → Jeddah", ha="left", fontsize=9, fontweight="bold")
+    fig.subplots_adjust(wspace=0.2)
     print("wrote", save(fig, "fig_trip_time").relative_to(HERE.parent))
     for case in "AB":
         p1 = [runs[(case, DAY, h, "P1")] for h in hours]

@@ -3,6 +3,8 @@
 **Status:** in progress (all 133 candidates checked: 89 DC chargers, 17 coming soon; power values optional; attached to T09's graph)
 **Last updated:** 2026-11-12
 
+> **T17 update (2026-11-24):** 45 new candidates along the 11 new routes, classified with the source rules (`checked_with = "source rule (T17)"`): now 178 candidates and 98 DC chargers (18 coming soon); `chargers.py checkpoints` lists the 30 km circles still to check on PlugShare. See [T17](T17-more-trips.md).
+
 ## What it is
 
 The DC fast chargers along the corridor today.

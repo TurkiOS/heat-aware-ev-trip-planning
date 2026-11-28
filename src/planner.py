@@ -338,6 +338,14 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
     with AT LEAST as much battery.
       "safe" (default with waiting): only at places where waiting is allowed,
              because there the earlier visit can wait. Never loses a plan.
+             At the other places (T17): skip a state if the same place at
+             the SAME time was already reached with at least as much battery.
+             From there only drives follow (no waiting, no charging), and
+             a drive's cost depends only on the clock, so the fuller state
+             can do every continuation at the same times. Never changes the
+             optimal cost (it may pick another plan of the same cost); on
+             the long trips it removes most states (up to 812 battery levels
+             per place and time between two chargers on Jeddah-Dammam).
       "fifo": everywhere. This is the classic "arriving earlier is never
              worse" assumption; used for baseline P2. Can miss plans in heat.
       False : no pruning.
@@ -351,6 +359,7 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
     parent = {s0: None}
     closed = set()
     front = {}                # node -> [(battery, time)] expanded there
+    level = {}                # (node, time) -> most battery pushed there (no-wait places)
     expansions = 0
     violations = 0
     pruned = 0
@@ -385,6 +394,12 @@ def search(g, start, goal, b0, t0, Tfun, h=ZERO_H, allow_wait=True,
                 violations += 1
             if s2 in closed:
                 continue
+            if dominance == "safe" and not g.can_wait(s2[0]):
+                key = (s2[0], s2[2])
+                if level.get(key, -1) >= s2[1]:
+                    pruned += 1        # same place, same time, no more battery
+                    continue
+                level[key] = s2[1]
             g2 = gcost + step
             if s2 not in parent:
                 parent[s2] = (s, action)

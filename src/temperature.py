@@ -25,7 +25,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "temperature"
 GRID_DEG = 0.25           # ERA5 grid spacing
-HOURS = 48
+HOURS = 72                # T17's tables; T08's had 48 (both load)
 
 
 class CellTemps:
@@ -40,7 +40,7 @@ class CellTemps:
         h = t_minutes / 60.0
         if h <= 0:
             return self.hourly[0]
-        if h >= HOURS - 1:
+        if h >= len(self.hourly) - 1:
             return self.hourly[-1]
         i = int(h)
         f = h - i
@@ -63,13 +63,14 @@ class Temperatures:
     def load(cls, which):
         """which: "summer", "winter", or a date "YYYY-MM-DD"."""
         if which in ("summer", "winter"):
-            with open(DATA / "days.csv", newline="") as f:
+            with open(DATA / "days.csv", newline="", encoding="utf-8") as f:
                 which = next(r["date"] for r in csv.DictReader(f) if r["season"] == which)
         hourly = {}
-        with open(DATA / f"era5_{which}.csv", newline="") as f:
+        with open(DATA / f"era5_{which}.csv", newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 key = (float(r["lat"]), float(r["lon"]))
-                hourly.setdefault(key, [None] * HOURS)[int(r["local_hour"])] = float(r["t_c"])
+                hourly.setdefault(key, {})[int(r["local_hour"])] = float(r["t_c"])
+        hourly = {k: [v[h] for h in range(len(v))] for k, v in hourly.items()}
         cells = {k: CellTemps(v, f"{which} {k[0]:.2f}N {k[1]:.2f}E") for k, v in hourly.items()}
         return cls(which, cells)
 
@@ -78,6 +79,13 @@ class Temperatures:
         la = min(max(round(lat / GRID_DEG) * GRID_DEG, self.lat_range[0]), self.lat_range[1])
         lo = min(max(round(lon / GRID_DEG) * GRID_DEG, self.lon_range[0]), self.lon_range[1])
         return self.cells[(round(la, 2), round(lo, 2))]
+
+    def covers(self, lat, lon, margin=None):
+        """Is (lat, lon) inside the table's grid (within half a cell, or
+        within `margin` degrees: cell() then uses the nearest edge cell)?"""
+        h = GRID_DEG / 2 if margin is None else margin
+        return (self.lat_range[0] - h <= lat <= self.lat_range[1] + h and
+                self.lon_range[0] - h <= lon <= self.lon_range[1] + h)
 
     def tfun(self, lat, lon):
         return self.cell(lat, lon)
@@ -91,7 +99,7 @@ class Temperatures:
         rows = []
         for seg_id, la, lo in segments:
             c = self.cell(la, lo)
-            rows += [(seg_id, h, c.hourly[h]) for h in range(HOURS)]
+            rows += [(seg_id, h, c.hourly[h]) for h in range(len(c.hourly))]
         return rows
 
 

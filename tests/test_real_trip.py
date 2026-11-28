@@ -7,7 +7,7 @@ trip leaving at 14:00, and each plan is replayed in the simulator under the
 real temperatures, for both charger cases:
 
   case A: all chargers (open + coming soon, Tesla's planned sites included)
-  case B: without Tesla's planned sites (the 385 km gap Al Quwayiyah -> Zalim)
+  case B: without Tesla's planned sites (the 381 km gap Al Quwayiyah -> Zalim)
 
 Takes about a minute.
 """

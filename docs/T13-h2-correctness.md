@@ -3,6 +3,8 @@
 **Status:** written; waiting for Turki's review
 **Last updated:** 2026-11-18
 
+> **T17 update (2026-11-24):** the safe shortcut now also skips, at places without waiting, a state reached at the same place and time with no more charge (never changes the optimal cost). `test_h2_real.py` still gives A* = UCS on 48/48, now with 27,174 vs 1,298,467 states (97.9 % fewer) in 3 min. See [T17](T17-more-trips.md).
+
 ## What it is
 
 One paragraph for the report on why A* with h₂ returns the fastest plan. It is supporting evidence, not a contribution.

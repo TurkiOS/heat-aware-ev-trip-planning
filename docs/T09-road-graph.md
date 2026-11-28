@@ -3,6 +3,8 @@
 **Status:** done
 **Last updated:** 2026-11-13
 
+> **T17 update (2026-11-24):** the graph now covers all 12 trips of `data/trips.csv` and each trip is planned on its own corridor. Charger places now sit on both carriageways of a divided highway (T09 reached Zalim on the right side by luck), so Riyadh → Jeddah is 926 km by road (the direct Zalim → Makkah road; T09 went via Taif). With open chargers only, Riyadh → Jeddah still has no plan on its corridor. Numbers below are T09's; see [T17](T17-more-trips.md).
+
 ## What it is
 
 The real Riyadh–Jeddah roads as the planner's graph, with T10's chargers on it and a T08 temperature for every road piece.

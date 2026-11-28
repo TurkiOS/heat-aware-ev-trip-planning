@@ -5,7 +5,7 @@ wait labelled, for both charger cases (T11), leaving Riyadh at 14:00.
     .venv/bin/python experiments/fig_map.py [--hour 14] [--day summer]
 
 Left: case A (all chargers), P3 does not wait. Right: case B (without
-Tesla's planned sites, the 385 km gap), P3 waits at Al Quwayiyah for the
+Tesla's planned sites, the 381 km gap), P3 waits at Al Quwayiyah for the
 night. Grey: the T09 road graph; small dots: charger places.
 Writes figures/fig_map.pdf and .png.
 """
@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE.parent / "src"))
 sys.path.insert(0, str(HERE))
 import math  # noqa: E402
 
+import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 import planner  # noqa: E402
@@ -108,7 +109,8 @@ def draw(ax, g, info, case, day, hour):
         ax.scatter([lon(n)], [lat(n)], s=30, marker="s", color="black", zorder=5)
         ax.annotate(name, (lon(n), lat(n)), xytext=off, textcoords="offset points",
                     ha="left" if name == "Jeddah" else "center", va=va, fontsize=7,
-                    fontweight="bold", zorder=6)
+                    fontweight="bold", zorder=6,
+                    path_effects=[pe.withStroke(linewidth=2.2, foreground="white")])
     # the longest leg without a charger stop, labelled where it is
     k = max(range(len(st) - 1), key=lambda i: st[i + 1]["km"] - st[i]["km"])
     a, b = st[k], st[k + 1]
@@ -124,7 +126,7 @@ def draw(ax, g, info, case, day, hour):
             fontsize=6.5, linespacing=1.35)
     waits = sum(s["wait"] for s in st)
     title = {"A": "Case A, all chargers", "B": "Case B, without Tesla's planned sites"}[case]
-    ax.set_title(f"{title}: {p['cost'] / 60:.2f} h, "
+    ax.set_title(f"{title}: {hm(p['cost'])}, "
                  f"{'no waiting' if not waits else f'waits {waits / 60:.0f} h'}")
     ax.set_aspect(1 / math.cos(math.radians(23)))
     ax.set_xlim(38.5, 47.1)
@@ -133,6 +135,11 @@ def draw(ax, g, info, case, day, hour):
     ax.yaxis.set_major_formatter(lambda y, _: f"{y:.0f}°N")
     ax.grid(False)
     return p, st
+
+
+def hm(minutes):
+    h, m = divmod(round(minutes), 60)
+    return f"{h} h" if not m else f"{h} h {m:02d} min"
 
 
 def main():

@@ -1,0 +1,13 @@
+﻿section,trip,km_from,km_to,circles,n,start,start_near,end,end_near,done
+S01,jeddah-dammam,990,1320,c029-c039,11,"24.9435, 46.9828",Rumah,"26.3000, 49.8347",Eastern Province,
+S02,madinah-dammam,165,330,c045-c050,6,"25.0680, 41.0346",Medina Province,"25.7518, 42.4793",Al-Qassim Province,
+S03,riyadh-abha,132,924,c065-c088,24,"23.9804, 45.8525",Al Quwayiyah,"18.2946, 42.6840",Khamis Mushayt,
+S04,riyadh-tabuk,462,1320,c092-c118,27,"26.9028, 43.0116",Al-Qassim Province,"28.3895, 36.8281",Tabuk Province,
+S05,riyadh-jazan,990,1122,c119-c122,4,"17.9205, 42.4531",Abha,"17.0284, 42.6280",Jazan Province,
+S06,jeddah-tabuk,66,66,c124-c124,1,"22.0294, 39.1204",Governorate of Jeddah,"22.0294, 39.1204",Governorate of Jeddah,
+S07,jeddah-tabuk,165,990,c127-c150,24,"22.8766, 39.0425",Makkah Region,"28.4001, 36.5305",Tabuk,
+S08,makkah-buraydah,66,66,c152-c152,1,"21.7813, 39.4455",Makkah Region,"21.7813, 39.4455",Makkah Region,
+S09,makkah-buraydah,198,363,c154-c159,6,"22.6569, 39.6672",Makkah Region,"23.9130, 39.5840",Medina Province,
+S10,jeddah-hail,495,792,c162-c171,10,"24.9761, 40.1370",Medina Province,"27.2281, 41.6048",Hail,
+S11,dammam-buraydah,0,0,c172-c172,1,"26.4207, 50.0888",Dammam,"26.4207, 50.0888",Dammam,
+S12,jeddah-jazan,66,594,c173-c189,17,"20.9821, 39.3275",Governorate of Jeddah,"17.6249, 42.2034",Jazan Province,
