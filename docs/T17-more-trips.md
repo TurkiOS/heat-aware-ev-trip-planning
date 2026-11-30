@@ -1,7 +1,7 @@
-# T17 — More trips (10 cities, 12 trips)
+# T17 — More trips (6 cities, 6 trips)
 
 **Status:** done (waiting for Mohammed's review)
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-28 (T18: the six trips with no DC charger removed)
 
 ## What it is
 
@@ -13,9 +13,9 @@ One trip (Riyadh → Jeddah) is not enough evidence. Turki and Mohammed decided 
 
 | # | Step | Status |
 | --- | --- | --- |
-| 1 | Pick the cities and trips | Done: 10 cities, 12 trips (`data/cities.csv`, `data/trips.csv`) |
-| 2 | OSRM route per trip; charger candidates along every route (T10's sources) | Done: 178 candidates (45 new), 98 DC chargers (18 coming soon) |
-| 3 | Road graph for all routes (T09's method) | Done: OSM download over all 12 corridors; 93 of 98 chargers attached |
+| 1 | Pick the cities and trips | Done: 6 cities, 6 trips (`data/cities.csv`, `data/trips.csv`); 12 at first, see below |
+| 2 | OSRM route per trip; charger candidates along every route (T10's sources) | Done: 163 candidates (30 new), 98 DC chargers (18 coming soon) |
+| 3 | Road graph for all routes (T09's method) | Done: 694 places, 926 road pieces; 93 of 98 chargers attached |
 | 4 | ERA5 for the whole area, 72 h tables (T08's two days) | Done |
 | 5 | Plan each trip on its own corridor; faster exact pruning | Done |
 | 6 | Run everything, gate, figures, sensitivity, search speed | Done |
@@ -23,38 +23,30 @@ One trip (Riyadh → Jeddah) is not enough evidence. Turki and Mohammed decided 
 
 ## The trips
 
-| Trip | Road km (graph) | Possible? |
-| --- | ---: | --- |
-| Riyadh → Jeddah | 926 | yes |
-| Jeddah → Dammam | 1,328 | yes |
-| Madinah → Dammam | 1,232 | yes |
-| Riyadh → Madinah | 836 | yes |
-| Makkah → Buraydah | 934 | yes |
-| Dammam → Buraydah | 736 | yes |
-| Jeddah → Hail | 833 | no: 418 km without a DC charger (Madinah east → Hail) |
-| Jeddah → Jazan | 694 | no: 694 km without a DC charger (the whole way) |
-| Riyadh → Abha | 1,517 | no: 655 km without a DC charger (Makkah → Abha) |
-| Riyadh → Jazan | 1,561 | no: 698 km without a DC charger (Jeddah → Jazan) |
-| Jeddah → Tabuk | 998 | no: 946 km without a DC charger (north of Jeddah → Tabuk) |
-| Riyadh → Tabuk | 1,377 | no: 1,055 km without a DC charger (Buraydah → Tabuk) |
+| Trip | Road km (graph) |
+| --- | ---: |
+| Riyadh → Jeddah | 926 |
+| Jeddah → Dammam | 1,328 |
+| Madinah → Dammam | 1,232 |
+| Riyadh → Madinah | 836 |
+| Makkah → Buraydah | 934 |
+| Dammam → Buraydah | 736 |
 
-Jeddah → Hail is only just impossible: its 418 km stretch is 21 km longer than the car's range. On the whole 12-trip network a detour via Buraydah would exist, but each trip is planned on its own corridor (below).
+The car's range from 100 % down to the 10 % reserve is 397 km at the best temperature.
 
-The car's range from 100 % down to the 10 % reserve is 397 km at the best temperature. "Impossible" means no planner has a plan at any hour, even at the best temperature with a full charge at every charger (`scenarios.reachable_at_best`). The search is skipped and the rows say "no plan".
-
-Every charger we know of south of Makkah (Abha, Jazan) and on the roads to Tabuk is an Electromin AC point. Electromin counts as AC because all 34 Electromin sites hand-checked in T10 were AC or not listed. **PlugShare screenshots of those areas** are the only way to make these trips possible. If Turki and Mohammed decide to take screenshots, the trips can be rerun with `scenarios.py --trip`. Riyadh → Abha and Riyadh → Jazan would also need the direct road (Route 10/15 south). It is an OSM *primary* road, and the graph keeps only motorway and trunk roads, so their corridors do not connect; their distance and gap are measured on the whole network.
+**Six more trips were dropped in T18.** T17 first had 12 trips between 10 cities. Six of them (Jeddah → Hail, Jeddah → Jazan, Riyadh → Abha, Riyadh → Jazan, Jeddah → Tabuk, Riyadh → Tabuk) had a stretch of 418–1,055 km without any DC charger we know of, longer than the car's range. No planner could plan them at any hour, so they added no comparison. Turki decided to keep only the trips that give results, and T18 removed the six trips, Abha, Jazan, Tabuk and Hail from every file (cities, trips, routes, candidates, checkpoints, graph, ERA5 tables). On the six trips that stayed, every result is the same as with 12; only the "states" column of the result files changed, because the graph is smaller. `scenarios.reachable_at_best` (no plan even at the best temperature with a full charge at every charger) is kept as a guard.
 
 ## What was done
 
 ### Data
 
 - **Cities and trips:**
-  - `data/cities.csv`: the 10 city centres.
-  - `data/trips.csv`: the 12 trips, with their OSRM distance.
+  - `data/cities.csv`: the 6 city centres.
+  - `data/trips.csv`: the 6 trips, with their OSRM distance.
 - **Chargers** (`data/chargers/chargers.py`):
   - **Routes:** OSRM routes for all trips go to `raw/routes_osrm.json`.
-  - **Candidates:** they are fetched over the whole area and each is assigned to its nearest trip, giving 178 candidates (45 new).
-  - **Classifying the 45 new ones:** T10's rules, with `checked_with = "source rule (T17)"`:
+  - **Candidates:** they are fetched over the whole area and each is assigned to its nearest trip, giving 163 candidates (30 new).
+  - **Classifying the 30 new ones:** T10's rules, with `checked_with = "source rule (T17)"`:
 
     | Candidates | Classified as |
     | --- | --- |
@@ -66,21 +58,21 @@ Every charger we know of south of Makkah (Abha, Jazan) and on the roads to Tabuk
     | OSM duplicates and untagged points | not counted |
 
   - **Result:** `chargers.csv` has 98 DC chargers, 18 of them coming soon.
-  - **Checkpoints:** `chargers.py checkpoints` writes `checkpoints.csv`, 189 circles of 30 km along the routes, each marked done, probably done (PlugShare screenshot) or to check. This is for a later PlugShare pass.
+  - **Checkpoints:** `chargers.py checkpoints` writes `checkpoints.csv`, 77 circles of 30 km along the routes: 29 done, 22 probably done (PlugShare screenshot), 26 to check. This is for a later PlugShare pass.
 - **Roads** (`data/roads/build_graph.py`):
-  - **Download:** motorway and trunk roads within 25 km of every route, 38 Overpass queries; `raw/network.graphml` has 136,002 OSM nodes.
-  - **Built graph:** 1,472 places and 1,802 road pieces; 93 of 98 chargers are attached (5 are more than 5 km from a motorway or trunk road).
+  - **Download:** motorway and trunk roads within 25 km of every route, 38 Overpass queries; `raw/network.graphml` has 136,002 OSM nodes. (It was downloaded for the first 12 trips; the build keeps only what the 6 trips use.)
+  - **Built graph:** 694 places and 926 road pieces, only pieces inside some trip's corridor; 93 of 98 chargers are attached (5 are more than 5 km from a motorway or trunk road).
+  - **Speeds without pyproj (T18):** Windows Application Control on Turki's laptop now blocks pyproj's DLL, which osmnx's `add_edge_speeds` imports. `build_graph.add_speeds` does the same thing (OSM `maxspeed`, else the road type's speed) without it; the rebuilt graph has the same minutes on every piece.
   - **New column:** `edges.csv` now says which trips' corridors each piece belongs to.
 - **Temperatures** (`data/temperature/era5.py`):
-  - **Download:** ERA5 for 16–29.5° N, 35.5–50.5° E, July and January 2025. Copernicus kept the January request queued for 4 h.
+  - **Download:** ERA5 for 16–29.5° N, 35.5–50.5° E, July and January 2025. Copernicus kept the January request queued for 4 h. The build crops it to the 6 trips' area, 20.5–27.25° N, 38.25–50.5° E (`AREA`), 100,800 values per table.
   - **Days and table length:** the same two days as T08 (2025-07-23, 2025-01-12), now 72 h long, because a long trip leaving at 23:00 can run 48 h.
   - **Check:** on T08's area and hours the new tables equal T08's, except 53 of 44,400 values that differ by 0.1 °C (rounding).
-  - **Edge cells:** 14 road pieces of the Hail → Tabuk motorway reach 29.9° N, just north of the downloaded area. They use the nearest edge cell; only Riyadh → Tabuk uses them, and it is impossible anyway.
 
 ### Two fixes to the graph
 
 1. **Charger places on divided highways.** In OSM each carriageway of a motorway is a separate one-way road. T09 put a charger place on one OSM node, so on one carriageway only. In the new build, Zalim landed on the carriageway the road from Riyadh does not use, so Riyadh → Jeddah without Tesla's planned sites became impossible: the road from Riyadh passed Zalim without touching it, and the first crossing was 200 km on. T09's graph had it right by luck, because of the order of `chargers.csv`. **Now a charger place holds every OSM node within 300 m of its chargers**, so it is on both carriageways; real stations serve both directions by U-turn. A side effect is that the Riyadh → Jeddah road is 926 km instead of 945. T09's graph could not use the direct Zalim → Makkah road and went through Taif instead.
-2. **Each trip on its own corridor.** On the whole 12-trip network, P3's search explored roads to every other city and one Jeddah → Dammam run took hours. Now each trip uses only the road pieces within 25 km of its own OSRM route (`load_graph(trip)`; `corridor=False` gives the whole network). This is what T09 did for Riyadh → Jeddah.
+2. **Each trip on its own corridor.** On the whole network of the first 12 trips, P3's search explored roads to every other city and one Jeddah → Dammam run took hours. Now each trip uses only the road pieces within 25 km of its own OSRM route (`load_graph(trip)`; `corridor=False` gives the whole network). This is what T09 did for Riyadh → Jeddah.
 
 ### A faster search that gives the same answers
 
@@ -100,12 +92,13 @@ One place at one clock time was reached with up to **812 different charge levels
 | Check | Result |
 | --- | --- |
 | Jeddah → Dammam, winter, noon | 5.6 million → 38,600 states, 58 s → 3 s, same cost |
+| Same, on the 6-trip graph (T19) | 3.3 million → 32,556 states, 32 s → 3 s, same cost (1,620 min) |
 | Same check at 00:00 and 06:00, summer and winter | same cost |
 | `test_optimality.py` (whole percent and 0.1 %) | pruning changed the optimal cost: 0 |
 | `test_counterexample.py`, `test_corridor.py`, `test_real_trip.py` | pass |
 | `test_h2_real.py` | A* = UCS 48/48; 97.9 % fewer states (was 99.7 %, because UCS also got much faster); 3 min instead of 17 |
 | Real trips against no pruning at all | see "Pruning check on real trips" below |
-| All 12 trips (`scenarios.py --jobs 2`) | 5½ minutes |
+| All 6 trips (`scenarios.py --jobs 2`) | 5 minutes (1,728 runs, 302 s on an idle laptop) |
 
 The report's Method section (§3, "The safe shortcut") now describes the rule.
 
@@ -156,12 +149,12 @@ The conclusions are unchanged. The small differences come from the graph fixes a
 
 **GATE PASSED:**
 
-- 3,456 runs, no errors, nobody strands.
+- 1,728 runs, no errors, nobody strands (about 15 min, T18).
 - P1 has a plan wherever any planner does.
 - Every P2 and P3 plan replays safely in exactly the planned time.
 - P3 has a plan whenever P2 does and is never slower.
 - A rerun reproduces `scenarios_0.1.csv`.
-- A* = UCS on 7 real trips, including Jeddah → Dammam (5,196 vs 236,174 states) and Riyadh → Madinah.
+- A* = UCS on 7 real trips, including Jeddah → Dammam (4,383 vs 178,359 states) and Riyadh → Madinah.
 
 ### Search speed (`experiments/search_speed.py`, `figures/table_search_speed.tex`)
 
@@ -169,19 +162,19 @@ P3 at 02:00, 08:00, 14:00 and 20:00, both days, both cases: 16 searches per poss
 
 | Trip | UCS states | A* states | Fewer | UCS s | A* s | P3 waits |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Riyadh → Jeddah | 29,814 | 1,661 | 94.4 % | 1.61 | 0.10 | 4/16 |
-| Jeddah → Dammam | 556,653 | 34,969 | 93.7 % | 31.65 | 1.93 | 14/16 |
-| Madinah → Dammam | 411,929 | 19,222 | 95.3 % | 52.58 | 3.02 | 12/16 |
-| Riyadh → Madinah | 40,763 | 577 | 98.6 % | 6.25 | 0.15 | 0/16 |
-| Makkah → Buraydah | 161,381 | 3,021 | 98.1 % | 4.93 | 0.22 | 0/16 |
-| Dammam → Buraydah | 68,627 | 6,499 | 90.5 % | 3.13 | 0.24 | 10/16 |
-| **All 96** | 211,528 | 10,992 | **94.8 %** | 16.69 | 0.94 | |
+| Riyadh → Jeddah | 29,238 | 1,661 | 94.3 % | 1.81 | 0.13 | 4/16 |
+| Jeddah → Dammam | 442,754 | 28,725 | 93.5 % | 35.96 | 2.17 | 14/16 |
+| Madinah → Dammam | 389,903 | 18,075 | 95.4 % | 30.84 | 1.76 | 12/16 |
+| Riyadh → Madinah | 37,697 | 562 | 98.5 % | 2.51 | 0.06 | 0/16 |
+| Makkah → Buraydah | 108,806 | 2,454 | 97.7 % | 2.04 | 0.09 | 0/16 |
+| Dammam → Buraydah | 68,521 | 6,499 | 90.5 % | 1.84 | 0.14 | 10/16 |
+| **All 96** | 179,486 | 9,663 | **94.6 %** | 12.50 | 0.72 | |
 
-A* = UCS cost on all 96. A* is 18× faster overall (1,602 s vs 91 s). T16's table (Riyadh → Jeddah only, on the T09 graph, before the same-time rule) said 85 % fewer states. Both searches changed since then, so the numbers are not directly comparable.
+A* = UCS cost on all 96. A* is 17× faster overall (1,200 s vs 69 s, run alone on the laptop in T19). On the 12-trip graph the same table said 94.8 %: the graph is smaller now, so both searches see fewer states. T16's table (Riyadh → Jeddah only, on the T09 graph, before the same-time rule) said 85 % fewer states. Both searches changed since then, so the numbers are not directly comparable.
 
 ### Sensitivity (`experiments/sensitivity.py`, `figures/fig_sensitivity.pdf`)
 
-This is T16's test on the 6 possible trips: the heat effect on driving energy and charger power at 50 %, 100 % and 150 % of our model. Failed departures are out of 144 (6 trips × 24 hours):
+This is T16's test on the 6 trips: the heat effect on driving energy and charger power at 50 %, 100 % and 150 % of our model. Failed departures are out of 144 (6 trips × 24 hours):
 
 | Case, day | Heat | P1 | P2 | P3 | P3 departures with a wait |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -225,7 +218,7 @@ Per trip, failed departures P1/P2/P3 (of 24) at 50 / 100 / 150 %:
 
 ### Pruning check on real trips
 
-P3 with the safe shortcut (including the new same-time rule) against the same search with **no pruning at all**, on real trips:
+P3 with the safe shortcut (including the new same-time rule) against the same search with **no pruning at all**, on real trips (measured on the 12-trip graph, before T18; the 6-trip results are the same):
 
 | Trip | Case, day, departure | Cost with pruning | Cost without | States with / without |
 | --- | --- | ---: | ---: | ---: |
@@ -241,14 +234,14 @@ Same cost every time, so the report's sentence "search with it returned the same
 
 | File | What |
 | --- | --- |
-| `data/cities.csv`, `data/trips.csv` | the 10 cities and 12 trips |
+| `data/cities.csv`, `data/trips.csv` | the 6 cities and 6 trips |
 | `data/chargers/chargers.py` | routes for all trips, candidates per trip, `checkpoints` command |
-| `data/roads/build_graph.py` | network download, two-sided charger places, corridor column |
+| `data/roads/build_graph.py` | network download, two-sided charger places, corridor column, corridor pieces only, `add_speeds` |
 | `data/temperature/era5.py`, `src/temperature.py` | wider area, 72 h tables |
 | `src/roadgraph.py` | `load_graph(trip)` on the trip's corridor; `trips()` |
 | `src/planner.py` | same-time pruning at places without waiting |
 | `experiments/scenarios.py` | all trips, `--trip`, `--jobs`, impossibility checks, `longest_gap` |
-| `experiments/fig_trips.py` | **new** figure and table: all 12 trips (`figures/fig_trips.pdf`, `figures/table_trips.tex`) |
+| `experiments/fig_trips.py` | **new** figure and table: all 6 trips (`figures/fig_trips.pdf`, `figures/table_trips.tex`) |
 | `experiments/gate.py`, `sensitivity.py`, `search_speed.py` | all trips |
 | `experiments/fig_*.py` (T15/T16) | still the Riyadh → Jeddah detail figures, regenerated with the new numbers |
 
@@ -256,8 +249,8 @@ Run everything again:
 
 ```bash
 python data/roads/build_graph.py build        # after download; needs the ERA5 tables
-python experiments/scenarios.py --jobs 2      # about 6 min
-python experiments/gate.py                    # about 6 min
+python experiments/scenarios.py --jobs 2      # about 5 min
+python experiments/gate.py                    # about 15 min
 python experiments/fig_trips.py               # and the other fig_*.py
 python experiments/search_speed.py
 python experiments/sensitivity.py
@@ -266,5 +259,5 @@ python experiments/sensitivity.py
 ## What is left
 
 - Mohammed's review.
-- If Turki and Mohammed want the five impossible trips in the comparison: PlugShare screenshots for Makkah → Abha/Jazan, Jeddah → Jazan (coast road), Madinah → Hail and Jeddah/Madinah → Tabuk (see `data/chargers/checkpoints.csv`). Riyadh → Abha and Riyadh → Jazan would also need primary roads in the graph.
+- If DC chargers open (or are found on PlugShare) south of Makkah, towards Tabuk or towards Hail, the dropped trips can be added back to `data/cities.csv` and `data/trips.csv`; Riyadh → Abha and Riyadh → Jazan would also need primary roads in the graph.
 - The report has no evaluation section yet. When it is written, `fig_trips.pdf` and `table_trips.tex` are the all-trips results.

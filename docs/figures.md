@@ -1,33 +1,31 @@
 # All figures, in report order
 
-**Last updated:** 2026-11-27 (on branch `figures-revision`, built on T17)
+**Last updated:** 2026-11-29 (T19: six trips, planners P1–P3 only)
 
 Every figure was redrawn and checked by eye. There is no overlapping text and no clipped labels, every number matches `experiments/results/`, and every figure that shows only Riyadh → Jeddah says so. All figures use one style (`experiments/figstyle.py`): each planner has the same colour, marker and line everywhere, and the figures still read in grey print.
 
 | # | File | Script | What it shows | Main text or appendix |
 | --- | --- | --- | --- | --- |
 | 1 | `fig_network` | `fig_network.py` | The setting: all roads, 98 chargers, the long stretches without a charger, summer heat ([details](fig-network-map.md)) | main |
-| 2 | `fig_compare` | `fig_compare.py` | **The headline: how often each planner gives a safe plan, on all six possible trips** | main |
+| 2 | `fig_compare` | `fig_compare.py` | **The headline: how often each planner gives a safe plan, on all six trips** | main |
 | 3 | `fig_outcomes` | `fig_outcomes.py` | Riyadh → Jeddah: which departure hours fail, for each planner | main |
 | 4 | `fig_waits` | `fig_waits.py` | Riyadh → Jeddah, case B: when and why P3 waits | main |
 | 5b | `fig_trip_time_all` | `fig_trip_time_all.py` | Trip time of every planner on all six trips (summer, all chargers): who arrives when | main or appendix |
 | 5 | `fig_trip_time` | `fig_trip_time.py` | Riyadh → Jeddah, summer: what safety costs in time | main or appendix |
 | 6 | `fig_map` | `fig_map.py` | One plan on the map (14:00, summer), cases A and B | appendix |
-| 7 | `fig_trips` + `table_trips.tex` | `fig_trips.py` | Per trip and season: failed departures, P3's waits, the impossible trips | appendix (the table in the main text if space) |
+| 7 | `fig_trips` + `table_trips.tex` | `fig_trips.py` | Per trip and season: failed departures, P3's waits | appendix (the table in the main text if space) |
 | 8 | `fig_sensitivity` | `sensitivity.py --plot-only` | The result at 50 % and 150 % of our heat model | main or appendix |
-| — | `table_search_speed.tex` | `search_speed.py` | A* against uniform-cost search: same answers, 94.8 % fewer states | main |
+| — | `table_search_speed.tex` | `search_speed.py` | A* against uniform-cost search: same answers, 94.6 % fewer states | main |
 
 ## Fig. 2 — Ours against the other approaches (new)
 
 ![compare](../figures/fig_compare.png)
 
-P1 stands for the planners that ignore the day's heat, and P2 for time-dependent planners that cannot wait. B1 and B2 are realistic drivers (see below). Both run on the same roads, chargers, car and weather as ours, so only the idea differs. Each bar covers one trip's 96 departures (24 hours × 2 days × 2 charger cases).
+P1 stands for the planners that ignore the day's heat, and P2 for time-dependent planners that cannot wait. Both run on the same roads, chargers, car and weather as ours, so only the idea differs. Each bar covers one trip's 96 departures (24 hours × 2 days × 2 charger cases).
 
 | Planner | Safe | Below the 10 % reserve | No plan |
 | --- | ---: | ---: | ---: |
 | P1: ignores the heat | **28 %** (160 / 576) | 416 | 0 |
-| B1: P1, but always fills to 100 % | **41 %** (238 / 576) | 338 | 0 |
-| B2: B1 + leaves at 20:00 in summer | **46 %** (266 / 576) | 310 | 0 |
 | P2: heat, no waiting | **55 %** (318 / 576) | 0 | 258 |
 | P3: heat + waiting (ours) | **99.8 %** (575 / 576) | 0 | 1 |
 
@@ -35,6 +33,19 @@ P1 stands for the planners that ignore the day's heat, and P2 for time-dependent
 - **P2 is always safe but often has nothing to offer.** On the Dammam trips it has a plan for only 11–27 % of departures.
 - **P3 is safe on all of them but one,** and that one departure (Jeddah → Dammam, case B, winter, 14:00) has no safe plan at all. P3 finds a plan whenever one exists (T13).
 - **The safety does not cost speed:** wherever P2 has a plan, P3's is exactly as fast (318 of 318). The time P3 adds is waiting, and only where nothing else is safe.
+
+## T19: six trips, P1–P3 only (2026-11-29)
+
+- **Trips.** The six trips with no DC charger for longer than the car's range (to Abha, Jazan, Tabuk and Hail) were dropped from the whole project in T18, so every figure now shows the six trips that give results. On these six, every result is the same as before.
+- **Planners.** The realistic-driver baselines B1 ("fill up") and B2 ("travel at night") were removed with `baselines.py` and `baselines_0.1.csv`; the comparison is P1, P2 and P3 only.
+
+| Figure | Change |
+| --- | --- |
+| `fig_compare` | three panels (P1, P2, P3) instead of five |
+| `fig_network` | six trips and cities; the map is the ERA5 box of the six trips, so there is no "outside the temperature data" grey |
+| `fig_trips` | the six trips only (no impossible rows) |
+| `fig_sensitivity` | the * note says the summer Dammam trips *almost* never have a safe plan at 150 % (P3 finds one on 8 of 144 departures) |
+| all | redrawn; `FIG_MONO=1` also writes black-and-white copies to `figures/mono/` for the slides |
 
 ## What changed in this revision
 
@@ -64,7 +75,7 @@ Every figure was opened and read as a reviewer would. Fixes:
 ## Run them all
 
 ```bash
-for f in fig_network fig_compare fig_outcomes fig_trip_time fig_map fig_trips; do .venv/bin/python experiments/$f.py; done
+for f in fig_network fig_compare fig_outcomes fig_trip_time fig_trip_time_all fig_map fig_trips; do .venv/bin/python experiments/$f.py; done
 .venv/bin/python experiments/fig_waits.py              # about 1.5 min (reruns P3 for case B)
 .venv/bin/python experiments/sensitivity.py --plot-only
 ```
@@ -85,34 +96,3 @@ Summer day, all chargers, one panel per trip, all on one 0–35 h scale. Over al
 - **Top row (chargers close together):** all three take about the same time, and P2 and P3 are on the same line.
 - **Bottom row (the 381 km stretch into or out of Dammam):** P3 waits for the night and takes up to about 33 h. P1 takes 7.5–14 h but goes below the reserve at every hour. P2 has a plan only at the few cool hours.
 - **Waiting never shortens a trip in our results.** It turns a trip that is impossible now into a safe one later.
-
-## Realistic-driver baselines B1 and B2 (`baselines.py`)
-
-**Why.** P1 and P2 are algorithm baselines. A sensible driver with an ordinary, heat-blind route planner would do better than P1, so a reviewer could say we beat a straw man. B1 and B2 model what such a driver does, using only what that driver knows (no hourly temperature model):
-
-| Baseline | Rule |
-| --- | --- |
-| **B1 "fill up"** | Plans like P1 (assumes 25 °C, no waiting), but charges to 100 % at every stop it makes. |
-| **B2 "travel at night"** | B1, plus the common summer rule: a departure between 06:00 and 19:00 waits at home and leaves at 20:00. Drivers do not use this rule in winter, so on the winter day B2 is B1. Trip time counts from the departure the driver wanted, so the wait at home is included. |
-
-`experiments/baselines.py` writes `experiments/results/baselines_0.1.csv` (same columns as `scenarios_0.1.csv`) in about 10 s. Every plan is replayed under the real ERA5 temperatures, as for P1–P3.
-
-**Results (576 departures on the six possible trips):**
-
-| | B1 | B2 | P3 (ours) |
-| --- | ---: | ---: | ---: |
-| Safe | 41 % | 46 % | 99.8 % |
-| Dammam trips safe | 0 % | 0 % | 99–100 % |
-| Where both are safe, compared with P3 | always slower: median +30 min, at most +45 min | always slower: median +30 min, at most +14.75 h | — |
-
-**What it shows:**
-
-- **Common sense helps, but not enough.** Filling up fixes Riyadh → Madinah (44 % → 100 %). Leaving at night helps on Makkah → Buraydah and Riyadh → Jeddah. Neither ever makes a Dammam trip safe.
-- **A full battery is not enough on the 381 km stretch.** B1 starts it at 100 % and still arrives with 3–9 %. What decides is *when* the car crosses, and B2's "leave at 20:00" does not control that: on a 12–14 h trip, leaving at 20:00 puts the stretch in the next morning's heat.
-- **Ours is safer and faster.** Wherever B1 or B2 is safe, our plan arrives earlier at every departure. It charges only as much as needed, instead of to 100 % on the slow part of the charging curve, and it waits only where waiting is needed.
-
-**Honest notes for the report:**
-
-- B1 and B2 never run out of battery. Their failures go down to a median of 6.5 % (lowest 2.7 %), which breaks the 10 % reserve but does not strand the car. The same holds for P1.
-- B1 uses the heat-blind planner's stops. On Dammam → Buraydah it drives 8 km past the first charger in Riyadh (km 388) to the next (km 396), as a 25 °C planner would. A very careful driver might stop at the first one. On those trips the miss is a few percent either way.
-- Speed choice is not modelled. A human could slow down to save energy, which none of the planners (ours included) can do. This is a limitation of the model, not of one planner.

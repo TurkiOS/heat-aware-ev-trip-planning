@@ -112,8 +112,8 @@ def plot(fails, n_trips):
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3,
                bbox_to_anchor=(0.5, 0.98))
     fig.supxlabel("heat effect on driving energy and charger power (100 % = our model)\n"
-                  "* no safe plan exists on the summer Dammam trips at 150 % "
-                  "(P3 finds a plan whenever one exists)", fontsize=8, y=-0.12)
+                  "* at 150 %, the summer Dammam trips almost never have a safe plan (8 of 144 departures); "
+                  "P3 finds a plan whenever one exists", fontsize=8, y=-0.12)
     fig.subplots_adjust(wspace=0.1)
     return save(fig, "fig_sensitivity")
 

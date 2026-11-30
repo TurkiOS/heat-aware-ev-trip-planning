@@ -3,7 +3,7 @@ T14 gate: is everything ready for the experiments (T15, T16)?
 
     python experiments/gate.py
 
-1. Runs P1, P2 and P3 for every trip of data/trips.csv (T17: 12 trips), every
+1. Runs P1, P2 and P3 for every trip of data/trips.csv (6 trips since T18), every
    departure hour (00-23), the summer and the winter ERA5 day, and both
    charger cases of T11, and replays every plan in the simulator.
    Uses experiments/scenarios.py, so the runs are exactly T15's inputs.

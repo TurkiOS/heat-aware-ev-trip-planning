@@ -5,9 +5,7 @@ where a plan can exist.
     .venv/bin/python experiments/fig_compare.py
 
 One panel per planner, from least to most knowledge: P1 assumes 25 C, as
-heat-blind planners do; B1 and B2 are realistic drivers with such a planner
-(B1 always fills to 100 %, B2 also leaves at 20:00 in summer; baselines.py);
-P2 knows the hourly heat but cannot wait, as time-dependent planners do; P3
+heat-blind planners do; P2 knows the hourly heat but cannot wait, as time-dependent planners do; P3
 is ours.
 One bar per possible trip, plus all six together, out of that trip's 96
 departures (24 hours x 2 ERA5 days x 2 charger cases). The filled part, in
@@ -16,7 +14,6 @@ under the real temperatures, it keeps the 10 % reserve). The empty part is
 the rest; a grey line under each title says what it is for that planner:
 P1's other plans go below the reserve (none strands the car), P2 finds no
 plan, and P3 has no plan on a single departure, where no safe plan exists.
-The six impossible trips (no planner has a plan, T17) are left out.
 
 Reads experiments/results/scenarios_0.1.csv; writes figures/fig_compare.pdf/.png.
 """
@@ -29,9 +26,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from figstyle import COLORS, TWO_COL, apply, load_scenarios, save  # noqa: E402
 
-PLANNERS = ["P1", "B1", "B2", "P2", "P3"]      # from least to most knowledge
-TITLE = {"P1": "P1\nignores the heat", "B1": "B1\nP1, but fills to 100 %",
-         "B2": "B2\nB1 + leaves at night", "P2": "P2\nheat, no waiting",
+PLANNERS = ["P1", "P2", "P3"]                  # from least to most knowledge
+TITLE = {"P1": "P1\nignores the heat", "P2": "P2\nheat, no waiting",
          "P3": "P3 (ours)\nheat + waiting"}
 # easiest first (by P2's safe share), all six on top
 TRIPS = [("riyadh-madinah", "Riyadh → Madinah"), ("makkah-buraydah", "Makkah → Buraydah"),
@@ -39,8 +35,7 @@ TRIPS = [("riyadh-madinah", "Riyadh → Madinah"), ("makkah-buraydah", "Makkah �
          ("madinah-dammam", "Madinah → Dammam"), ("jeddah-dammam", "Jeddah → Dammam")]
 KINDS = ["safe", "unsafe", "no plan"]
 TRACK = "#eeeeee"            # the empty part of a bar
-REST = {"P1": "rest: below the reserve", "B1": "rest: below the reserve",
-        "B2": "rest: below the reserve", "P2": "rest: no plan found",
+REST = {"P1": "rest: below the reserve", "P2": "rest: no plan found",
         "P3": "rest: no plan (1 departure)"}
 
 
@@ -51,12 +46,11 @@ def shares(runs, trips, planner):
 
 def main():
     runs = load_scenarios(trip=None)
-    runs.update(load_scenarios("baselines_0.1.csv", trip=None))   # B1, B2 (baselines.py)
     apply()
     labels = ["All 6 trips"] + [name for _, name in TRIPS]
     groups = [[t for t, _ in TRIPS]] + [[t] for t, _ in TRIPS]
     ys = [0] + [k + 1.45 for k in range(len(TRIPS))]          # gap under "All 6 trips"
-    fig, axes = plt.subplots(1, 5, figsize=(TWO_COL, 2.75), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(TWO_COL, 2.75), sharey=True)
     for ax, p in zip(axes, PLANNERS):
         for y, trips in zip(ys, groups):
             c, n = shares(runs, trips, p)
@@ -90,7 +84,7 @@ def main():
     axes[0].set_yticklabels(labels)
     axes[0].get_yticklabels()[0].set_fontweight("bold")
     axes[0].set_ylim(ys[-1] + 0.6, -0.6)
-    axes[2].set_xlabel("departures with a safe plan, % (each trip: 24 hours × 2 days × 2 charger cases)")
+    axes[1].set_xlabel("departures with a safe plan, % (each trip: 24 hours × 2 days × 2 charger cases)")
     fig.subplots_adjust(wspace=0.14)
     print("wrote", save(fig, "fig_compare").relative_to(HERE.parent))
 

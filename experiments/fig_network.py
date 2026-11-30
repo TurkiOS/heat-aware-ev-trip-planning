@@ -5,16 +5,16 @@ Fig. 1 (network map): everything the experiment runs on, on one map.
 
 - background: ERA5 2 m temperature on the summer day (2025-07-23) at 15:00
   Saudi time, the hottest hour (T08);
-- grey: the road graph, OSM motorway and trunk roads of all 12 trips (T09, T17);
+- grey: the road graph, OSM motorway and trunk roads of all 6 trips (T09, T17, T18);
 - markers: all 98 DC chargers of data/chargers/chargers.csv (T10, T17):
   open, coming soon, and Tesla's six planned sites (case A only);
-- squares: the 10 cities;
+- squares: the 6 cities;
 - black dashes: the long stretches without a DC charger that the trips must
   cross (every leg of 370 km or more on the trip's best stop-to-stop route,
   the route whose longest leg is shortest; the car's range from 100 % to the
   reserve is 397 km at the best temperature), with their road km. Stretches
-  that share much of their road (Makkah -> Abha, Jeddah -> Jazan along the
-  coast) are drawn once, labelled with the range of their lengths.
+  that share much of their road are drawn once, labelled with the range of
+  their lengths.
 
 Writes figures/fig_network.pdf/.png.
 """
@@ -39,10 +39,10 @@ from roadgraph import load_graph, trips  # noqa: E402
 
 DATA = ROOT / "data"
 LONG = 370                     # km: drawn if at least this long (best-case range: 397 km)
-LABEL_AT = {1055: (0, -10, "center")}   # label offsets where the default hits a line
-NO_DATA = "#e3e3e3"           # Saudi Arabia outside the ERA5 box
+LABEL_AT = {}                  # label offsets where the default hits a line, by km
+NO_DATA = "white"             # Saudi Arabia outside the ERA5 box (only a sliver since T18)
 HOUR = 15                      # summer temperature at 15:00 local time
-XLIM, YLIM = (34.3, 51.2), (16.2, 30.4)
+XLIM, YLIM = (38.125, 50.625), (20.375, 27.375)   # the ERA5 box of the 6 trips (T18)
 
 
 def dijkstra(g, s):
@@ -122,7 +122,7 @@ def same_stretch(s, t):
 
 def temperature_grid():
     lat, lon, val = [], [], []
-    with (DATA / "temperature" / "era5_2025-07-23.csv").open(newline="") as f:
+    with (DATA / "temperature" / "era5_2025-07-23.csv").open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["date"] == "2025-07-23" and int(r["local_hour"]) == HOUR:
                 lat.append(float(r["lat"]))
@@ -138,7 +138,7 @@ def temperature_grid():
 
 def main():
     apply()
-    fig, ax = plt.subplots(figsize=(TWO_COL, 6.1))
+    fig, ax = plt.subplots(figsize=(TWO_COL, 4.55))
 
     # temperature, then the border, then roads, gaps, chargers, cities
     la, lo, grid = temperature_grid()
@@ -146,7 +146,7 @@ def main():
     im = ax.imshow(grid, origin="lower", cmap="YlOrRd", vmin=25, vmax=50, alpha=0.45,
                    extent=(lo[0] - step / 2, lo[-1] + step / 2, la[0] - step / 2,
                            la[-1] + step / 2), interpolation="bilinear", zorder=0)
-    border = json.loads((DATA / "maps" / "saudi_arabia.geojson").read_text())
+    border = json.loads((DATA / "maps" / "saudi_arabia.geojson").read_text(encoding="utf-8"))
     for feat in border["features"]:
         geom = feat["geometry"]
         polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
@@ -163,10 +163,10 @@ def main():
             im.set_clip_path(clip)          # temperature inside Saudi Arabia only
 
     coords = {}
-    with (DATA / "processed" / "nodes.csv").open(newline="") as f:
+    with (DATA / "processed" / "nodes.csv").open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             coords[r["node_id"]] = (float(r["lat"]), float(r["lon"]))
-    with (DATA / "processed" / "edges.csv").open(newline="") as f:
+    with (DATA / "processed" / "edges.csv").open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             (a, b), (c, d) = coords[r["u"]], coords[r["v"]]
             ax.plot([b, d], [a, c], color="#3d3d3d", lw=0.8, solid_capstyle="round", zorder=2)
@@ -186,7 +186,7 @@ def main():
         print(f"{s['km']:6.0f} km  cases {''.join(sorted(s['cases']))}  {sorted(s['trips'])}")
     label_stretches(ax, drawn)
 
-    chargers = list(csv.DictReader((DATA / "chargers" / "chargers.csv").open(newline="")))
+    chargers = list(csv.DictReader((DATA / "chargers" / "chargers.csv").open(newline="", encoding="utf-8")))
     kinds = {   # Tesla first: at Zalim an open charger sits on the same spot and stays visible
         "tesla": dict(marker="D", s=26, facecolor="#0072B2", edgecolor="white", lw=0.5),
         "coming soon": dict(marker="o", s=16, facecolor="white", edgecolor="#1f1f1f", lw=0.8),
@@ -201,12 +201,10 @@ def main():
         ax.scatter([float(r["lon"]) for r in pick], [float(r["lat"]) for r in pick],
                    zorder=5, **style)
 
-    cities = list(csv.DictReader((DATA / "cities.csv").open(newline="")))
+    cities = list(csv.DictReader((DATA / "cities.csv").open(newline="", encoding="utf-8")))
     offset = {"Riyadh": (9, -2, "left"), "Jeddah": (-6, -6, "right"),
               "Makkah": (6, -9, "left"), "Madinah": (-6, 3, "right"),
-              "Dammam": (-6, 7, "right"), "Buraydah": (6, 3, "left"),
-              "Hail": (7, 7, "left"), "Tabuk": (0, 11, "center"),
-              "Abha": (6, 2, "left"), "Jazan": (6, -3, "left")}
+              "Dammam": (-6, 7, "right"), "Buraydah": (6, 3, "left")}
     for c in cities:
         x, y = float(c["lon"]), float(c["lat"])
         ax.scatter([x], [y], marker="s", s=30, color="black", zorder=6, edgecolor="white", lw=0.6)
@@ -218,10 +216,10 @@ def main():
     ax.set_ylim(*YLIM)
     ax.set_aspect(1 / np.cos(np.radians(23)))
     ax.grid(False)
-    ax.set_xticks(range(36, 51, 2))
-    ax.set_xticklabels([f"{x}°E" for x in range(36, 51, 2)])
-    ax.set_yticks(range(18, 31, 2))
-    ax.set_yticklabels([f"{y}°N" for y in range(18, 31, 2)])
+    ax.set_xticks(range(38, 51, 2))
+    ax.set_xticklabels([f"{x}°E" for x in range(38, 51, 2)])
+    ax.set_yticks(range(21, 28, 2))
+    ax.set_yticklabels([f"{y}°N" for y in range(21, 28, 2)])
     for side in ("top", "right"):
         ax.spines[side].set_visible(True)
 
@@ -236,11 +234,10 @@ def main():
                label=f"DC charger, coming soon ({n['coming soon']})"),
         Line2D([], [], ls="", marker="D", ms=4.5, mfc="#0072B2", mec="white",
                label=f"Tesla planned site, case A only ({n['tesla']})"),
-        Patch(color=NO_DATA, label="outside the temperature data"),
     ]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=3,
               frameon=False, handlelength=2.2, columnspacing=1.5)
-    cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.015)
+    cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.015, shrink=0.86)
     cb.set_label(f"air temperature, 23 July 2025, {HOUR}:00 (°C, ERA5)")
     cb.outline.set_visible(False)
     print("wrote", save(fig, "fig_network").relative_to(ROOT))

@@ -1,6 +1,6 @@
 """
 Saudi intercity road graph from OpenStreetMap (task T09; widened to the
-10 cities and 12 trips of data/trips.csv in T17).
+6 cities and 6 trips of data/trips.csv in T17-T18).
 
     python data/roads/build_graph.py download [--refresh]
         Download motorway and trunk roads (and their links) within 25 km of
@@ -68,7 +68,7 @@ MEMBER_KM = 0.3                   # OSM nodes this close to a charger belong to 
                                   # (both carriageways of a divided highway, T17)
 SEG_MIN = 15.0                    # road pieces at most this long (the planner's slot)
 EDGE_MARGIN_DEG = 0.5             # road pieces this far outside the ERA5 table use its edge
-                                  # cell (T17: 14 pieces of Hail-Tabuk, up to 29.9 N)
+                                  # cell (none since T18; T17 needed it for Hail-Tabuk)
 SPEEDS = {"motorway": 120, "trunk": 100, "motorway_link": 60, "trunk_link": 50}
 OVERPASS = "https://overpass-api.de/api"   # kumi.systems hung in T17
 FILTER = '["highway"~"^(motorway|trunk)(_link)?$"]'
@@ -108,12 +108,38 @@ def download(refresh):
 
 
 # --------------------------------------------------------------------- build
+def add_speeds(G, fallback=80.0):
+    """speed_kph and travel_time (s) on every edge, as ox.add_edge_speeds(G,
+    hwy_speeds=SPEEDS, fallback=80) and ox.add_edge_travel_times compute them
+    for this graph (downloaded with simplify=False, so no lists): the OSM
+    maxspeed, cleaned by osmnx's own parser, else SPEEDS by road type, else
+    the mean tagged speed of that road type, else fallback. Done here because
+    the osmnx functions go through geopandas/pyproj, whose DLL can be blocked
+    by Windows application control (T18)."""
+    from osmnx.routing import _clean_maxspeed
+    clean = {}
+    for _, _, d in G.edges(data=True):
+        hwy = d.get("highway")
+        d["_hwy"] = hwy[0] if isinstance(hwy, list) else hwy
+        d["_kph"] = _clean_maxspeed(str(d["maxspeed"])) if "maxspeed" in d else None
+        clean.setdefault(d["_hwy"], []).append(d["_kph"])
+    typ = {h: SPEEDS.get(h) for h in clean}
+    for h, vals in clean.items():
+        if typ[h] is None:
+            seen = [v for v in vals if v is not None]
+            typ[h] = sum(seen) / len(seen) if seen else fallback
+    for _, _, d in G.edges(data=True):
+        d["speed_kph"] = d["_kph"] if d["_kph"] is not None else typ[d["_hwy"]]
+        d["travel_time"] = (d["length"] / 1000) / (d["speed_kph"] / (60 * 60))
+        del d["_hwy"], d["_kph"]
+    return G
+
+
 def load_osm():
     import osmnx as ox
     G = ox.load_graphml(GRAPHML)
     G = ox.truncate.largest_component(G, strongly=True)
-    G = ox.add_edge_speeds(G, hwy_speeds=SPEEDS, fallback=80)
-    G = ox.add_edge_travel_times(G)
+    G = add_speeds(G)
     pos = {n: (d["y"], d["x"]) for n, d in G.nodes(data=True)}
     adj = {n: [] for n in G}
     for u, v, d in G.edges(data=True):
@@ -284,6 +310,13 @@ def build():
     inside = corridors(pos, {n for e in edges for n in e["osm"]})
     for e in edges:
         e["trips"] = ";".join(t for t in inside if any(n in inside[t] for n in e["osm"]))
+    # pieces in no trip's corridor are never used (T18: the download also has
+    # the roads of trips dropped since): keep only the corridors' pieces
+    n_all = len(edges)
+    edges = [e for e in edges if e["trips"]]
+    used = {n for e in edges for n in (e["u"], e["v"])}
+    nodes = {n: k for n, k in nodes.items() if n in used}
+    print(f"kept {len(edges)} of {n_all} road pieces (in a trip's corridor)")
     OUT.mkdir(exist_ok=True)
     with open(OUT / "nodes.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -299,9 +332,12 @@ def build():
                         e["trips"]])
     # 4. chargers on their key place
     places = [n for n, k in kinds.items() if k == "charger"]
-    rows = []
+    rows, off = [], []
     for c, n, km in snapped:
         p = min(places, key=lambda p: haversine_km(pos[p], pos[n]))
+        if p not in used:
+            off.append(c)
+            continue
         rows.append({**c, "node_id": nid[p],
                      "node_km": f"{haversine_km(pos[p], (float(c['lat']), float(c['lon']))):.2f}"})
     with open(OUT / "chargers_on_graph.csv", "w", newline="", encoding="utf-8") as f:
@@ -309,7 +345,9 @@ def build():
         w.writeheader()
         w.writerows(rows)
     print(f"graph: {len(nodes)} nodes, {len(edges)} roads; "
-          f"{len(rows)} of {len(rows) + len(far)} chargers attached")
+          f"{len(rows)} of {len(rows) + len(off) + len(far)} chargers attached")
+    for c in off:
+        print(f"  not attached (its place is in no trip's corridor): {c['id']} {c['name'][:50]}")
     for c, n, km in far:
         print(f"  not attached ({km:.0f} km from a motorway/trunk road): {c['id']} {c['name'][:50]}")
     write_temps(edges, nid)

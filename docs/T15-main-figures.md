@@ -3,7 +3,7 @@
 **Status:** done
 **Last updated:** 2026-11-24
 
-> **Updated 2026-11-24 for T17's graph.** Figs. 2–4 show Riyadh → Jeddah, now on the T17 road graph (926 km, Al Quwayiyah at km 147). The numbers below are the new ones. For all 12 trips see the headline comparison `fig_compare` ([figures.md](figures.md)) and [T17](T17-more-trips.md).
+> **Updated 2026-11-24 for T17's graph.** Figs. 2–4 show Riyadh → Jeddah, now on the T17 road graph (926 km, Al Quwayiyah at km 147). The numbers below are the new ones. For all 6 trips see the headline comparison `fig_compare` ([figures.md](figures.md)) and [T17](T17-more-trips.md).
 
 ## What it is
 

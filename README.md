@@ -33,15 +33,17 @@ The two tests on made-up graphs (`test_optimality`, `test_corridor`) use whole-p
 
 ## The real trips
 
-Twelve trips between ten Saudi cities (`data/trips.csv`, T17), each planned on its own
-corridor of the OSM road graph with the real chargers and ERA5 temperatures.
+Six long trips between six Saudi cities (Riyadh, Jeddah, Makkah, Madinah, Dammam, Buraydah;
+`data/trips.csv`, T17), each planned on its own corridor of the OSM road graph with the real
+chargers and ERA5 temperatures. Trips with no DC charger for longer than the car's range
+(to Abha, Jazan, Tabuk, Hail) were dropped in T18: no planner can do them.
 
 ```bash
 python experiments/real_trip.py                     # Riyadh -> Jeddah, summer day, leave at 14:00
 python experiments/real_trip.py --trip jeddah-dammam --all-hours   # any trip, every departure hour
 python experiments/real_trip.py --no-tesla-planned  # without Tesla's planned chargers (381 km gap)
-python experiments/scenarios.py --jobs 2            # all trips, both charger cases, both days, every hour (about 6 min)
-python experiments/gate.py                          # checks every run (T14); about 6 min
+python experiments/scenarios.py --jobs 2            # all trips, both charger cases, both days, every hour (about 5 min)
+python experiments/gate.py                          # checks every run (T14); about 15 min
 python experiments/fig_trips.py                     # all-trips figure and table (T17)
 ```
 
