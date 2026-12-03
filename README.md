@@ -56,7 +56,7 @@ for ERA5, a Copernicus CDS key in `.cdsapirc` at the repo root (git-ignored).
 
 ## Report
 
-The report is in [`report/`](report/): `main.tex` (USENIX two-column template), `main.bib` and the compiled `main.pdf`.
+The report is in [`report/`](report/): `main.tex` (NeurIPS 2026 template, `neurips_2026.sty`, preprint option), `checklist.tex` (the NeurIPS paper checklist), `main.bib` and the compiled `main.pdf`. The main text must stay within 10 pages (references, appendix and checklist do not count).
 
 Build it from the `report/` folder:
 

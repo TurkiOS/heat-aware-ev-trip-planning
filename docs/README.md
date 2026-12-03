@@ -20,6 +20,7 @@ One file per project task: what the task is, its steps, what was done and what i
 | All figures | [figures.md](figures.md) | Report order and one-line message per figure; new headline `fig_compare` (safe plans on the six trips: P1 28 %, P2 55 %, P3 99.8 %); revision of every figure; P1–P3 only since T19 |
 | T18 — Presentation | [T18-presentation.md](T18-presentation.md) | `presentation/heat_aware_ev_talk.pptx`: 12 timed slides (about 8 min of notes, for a 10-min slot) plus a backup and references, black on white; built by `presentation/build_deck.js`. Also removed the six impossible trips from the whole project |
 | T19 — Six trips, P1–P3 only | [T19-six-trips-p1-p3.md](T19-six-trips-p1-p3.md) | Done: merged `main` (Mohammed's figures and report draft) with T18; removed baselines B1/B2; network map, comparison and every figure on the 6 trips; report updated (99.8 % vs 28 % and 55 %; 94.6 % fewer states); gate passed |
+| T20 — NeurIPS report | [T20-neurips-report.md](T20-neurips-report.md) | Report moved to the NeurIPS 2026 template (main text 10 pages; appendix with full proofs and how to reproduce; checklist filled in); English simplified; "no plan" claim corrected to "within the 48-hour limit" |
 
 ## Template for a new task
 
