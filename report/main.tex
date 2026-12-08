@@ -20,6 +20,9 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{pifont}
+\usepackage{fontawesome5}   % GitHub icon under the authors
+\definecolor{linkblue}{RGB}{20,60,140}
+\hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \graphicspath{{../figures/}}
@@ -37,6 +40,8 @@
   \And
   Mohammed Balkhair \\
   KAUST \\
+  \AND
+  \faGithub\ \href{https://github.com/TurkiOS/heat-aware-ev-trip-planning}{\texttt{github.com/TurkiOS/heat-aware-ev-trip-planning}}
 }
 
 \begin{document}
@@ -44,80 +49,84 @@
 \maketitle
 
 \begin{abstract}
-In hot places like the Gulf countries or in our case Saudi Arabia electric vehicles (EVs) use more energy because of the battery cooler and AC cabin and fast chargers charge more slowly in the heat. Most trip planners ignore this property. Other planners include the heat property, but they do not include waiting as a decision. So in summer they either give plans that go below the battery reserve, which is not safe, or they give no plan at all. In this project, we have created a planner for EVs that covers long distances over place, battery level, and clock time, and we introduce \emph{Waiting} as a decision. We search this space with A* and a heuristic that is admissible and consistent, and we use a pruning rule that is safe when arriving earlier. We tested and validated that the planner returns the fastest plan. We also tested the planner on six long trips in Saudi Arabia with real road data from (OpenStreetMap), 98 manually collected DC fast chargers from (Plugshare) and real hourly temperatures (ERA5) for one summer day and one winter day. Over 576 departures, our planner gives a safe plan for 99.8\% of them; the only exception has no safe plan within our 48 hour limit. We also created other planners to compare them with our planner: one that ignores the heat is safe on 28\% of departures, and another planner that knows the heat property but cannot wait is safe on 55\%. When another planner is safe, our planner will always be faster and safer.
+Electric vehicles (EVs) in high temperature environments, such as Saudi Arabia and other countries of the Arabian Gulf, experience greater energy consumption because both battery cooling and cabin air conditioning systems are more active in such climates. In addition, the speed of fast charging is reduced at higher temperatures. Current EV trip planners either do not model temperature as a constraint, or do not incorporate the waiting of the vehicle as an option in the planning process. Hence, in summer trip planners usually produce infeasible plans requiring the battery to discharge below safe limits, or simply fail to provide a plan. In this work we present a long distance EV trip planner that takes into account battery status and time of day, and incorporates the possibility of vehicle wait times. Using A* search with an admissible and consistent heuristic, as well as a pruning rule, we determine the fastest feasible trip plan.
+
+We test the performance of our planner on 6 long distance inter-city trips in Saudi Arabia, using road networks from OpenStreetMap, 98 DC fast charging stations from Plugshare, and hourly temperature data from ERA5, for a typical summer and winter day. For 576 trip departures, the planner was able to find a feasible trip in 99.8\% of cases. For the remaining 0.2\%, no feasible trip could be found within a 48 hour time limit. For comparison, we developed two additional planners. The first, which did not account for any effects of temperature, was able to find a feasible plan for only 28\% of trips. The second, which accounted for temperature but was unable to wait, found feasible plans for 55\% of trips. For the remaining 45\% of trips, our planner was still able to find a safe route, while the second planner found none.
 \end{abstract}
 
 %-------------------------------------------------------------------------------
 \section{Introduction}
 %-------------------------------------------------------------------------------
-The range of an electric vehicle is not a fixed number, because it depends on the weather. In hot weather the car consumes more battery to cool the cabin and the battery, so every kilometer needs more energy. A study was done in Kuwait for more than 3,000 EV trips and showed that the energy per kilometer is about 6\% higher at 30\,$^\circ$C and 22\% higher at 40\,$^\circ$C than at a temperature of 22-23\,$^\circ$C~\cite{hamwi2022kuwait}. Heat is also bad for charging. In Qatar, another study was done for fast charger reduced its power in the summer heat, and the study showed same charge that took 86 minutes in winter took 169 minutes in peak summer~\cite{krama2026qatar}.
+EV range varies with temperature. High temperatures increase energy consumption of both battery and cabin cooling systems. Analysis of 3,000 EV trips in Kuwait with a reference range of 22--23\,$^\circ$C, showed increased consumption of 6\% at 30\,$^\circ$C and 22\% at 40\,$^\circ$C, respectively~\cite{hamwi2022kuwait}. High temperatures similarly affect charging. Fast charging times increase with high temperature. During Qatar's winter, a fast charger fully charged an EV's battery in 86 minutes, but in summer it took 169 minutes to complete the same charge~\cite{krama2026qatar}.
 
-Think about an EV that drives from Riyadh to Jeddah, which is 926\,km with several charging stops. If it leaves at 14:00, it will reach a 381\,km stretch of road with no charging station in the afternoon heat. Even with a full battery, it cannot cross this road and still keep the 10\% reserve that a careful driver will keep. If it leaves at 22:15, when the temperature is 36\,$^\circ$C it can cross the road safely. So the heat decides if the trip is safe, and sometimes the best plan is to \emph{stop and wait}.
+Consider a 926\,km EV trip from Riyadh to Jeddah, leaving at 14:00. One section of this trip, 381\,km in length, does not have any charging stations. If the battery was fully charged at the start of this section, it would be impossible to complete it and reach the next charging station with a 10\% reserve. However, starting this section at 22:15 when the ambient temperature drops to 36\,$^\circ$C, would allow completion of this section. Therefore, in hot conditions, it may be necessary to wait during a journey until ambient temperature is lower, in order to complete the trip safely.
 
-Why it matters is that more and more people are driving EVs in hot regions such as the Gulf, India, and Australia. In these places, long trips cross desert highways where chargers can be hundreds of kilometers apart. A plan that is fine at night may not work in the afternoon. A plan that ignores the heat is not an accurate plan because it does not consider varying energy consumption and charging speeds under different temperature conditions.
+This situation occurs mainly on long desert trips, such as on the Gulf region's, India's or Australia's roads, where EV charging stations are several hundred kilometers apart. Plans based on daytime trip durations are inadequate in these conditions.
 
-\textbf{Problem statement.} We plan one long EV trip between two cities in a hot climate.
+This work aims to identify the optimal solution for the single trip problem of an EV, which traverses a long distance between two cities, with high ambient temperatures along the route.
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Inputs.} The roads, with the length and driving time of each piece and the places with a DC fast charger. The car: its battery size ($B$), the energy it uses on each road at each temperature, and how fast it charges at each battery level and temperature. The trip: start ($s$), end ($d$), departure time ($t_0$) and starting battery ($b_0$). The temperature at every hour along the roads.
-\item \emph{Output.} One plan: the roads to take, the chargers to stop at, how much to charge at each one, and how long to wait at the start or at a charger.
-\item \emph{Goal.} Arrive as early as possible, and never let the battery go below a 10\% reserve ($r$). If no safe plan arrives within 48 hours, the answer is \emph{no plan}.
-\item \emph{Assumptions.} The hourly temperatures are known before the trip. The car drives at the speed limit. Every charger gives the car its full power, and there are no queues.
+\item \emph{Given:} Road lengths and trip durations. Locations of DC fast chargers. EV with battery size $B$ and energy usage on each road for different temperatures, fast charger speed for different state of charge of the battery and temperature. Trip from $s$ to $d$ starting at $t_0$, with initial state of charge $b_0$. Temperature profiles of roads for each hour.
+\item \emph{Determine:} The route, the fast chargers to stop at, and the duration of charging as well as waiting at the start and at each fast charger.
+\item \emph{Goal:} Minimize arrival time at destination, while maintaining at least $r$ (10\% state of charge) of the battery. If no feasible route can be found within 48 hours, return `no route'.
+\item \emph{Assumptions:} Hourly temperatures for the trip duration are known. The EV is driven at the speed limit of each road. Fast chargers operate at maximum capacity without queuing.
 \end{itemize}
 
-\textbf{Research question.} When the heat changes, what is the fastest safe trip plan that we can have between two places?
+\emph{How is the fastest trip with safe EV range computed, taking ambient temperature into account?}
 
 \textbf{Contributions.}
 \begin{enumerate}
-\item \emph{A model where waiting is a decision.} Drive, charge and wait as actions depend on the hourly temperature. We have also shown that heat breaks the FIFO property that exact EV planners rely on (Section 3).
-\item \emph{An exact and fast search.} We used A* with a consistent heuristic and introduced a pruning rule that stays optimal. It uses 94.6\% fewer states than UCS (Sections 3 and 5).
-\item \emph{Results on real data.} Gathered from six Saudi intercity trips, our planner is safe on 99.8\% of departures against 28\% and 55\% for the baselines (Section 5).
+\item In this paper, we propose incorporating waiting as an action within driving and charging, dependent on ambient temperature, within our framework. We discuss, in Section~3, how high ambient temperatures cause electric vehicle (EV) network graphs to fail the FIFO property.
+\item An admissible, consistent heuristic is used with the A* search algorithm, along with an optimal pruning rule to further reduce the search space. This results in a 94.6\% reduction in state space size in comparison with the uniform cost search (UCS) (Sections~3 and~5).
+\item \emph{Evaluation on real world data:} Safe paths are computed by the baseline methods for only 28\% and 55\% of the 6 long intercity trips in Saudi Arabia. Safe routes are computed by our proposed approach for 99.8\% of the cases (Section~5).
 \end{enumerate}
 
 %-------------------------------------------------------------------------------
 \section{Related work}
 %-------------------------------------------------------------------------------
-\textbf{What the problem needs.} We know that heat affects both driving and charging, and it changes hour by hour. Air-conditioning for the cabin makes driving use more energy~\cite{hamwi2022kuwait}, also heat makes fast charging slower~\cite{krama2026qatar}. So the same trip can have different cost at 2~pm and at 2~am. When the energy and the charging speed do not depend on the time of day, arriving earlier is never worse. This is called FIFO (first-in, first-out) property of a time dependent networks. With hourly heat this property fails, because reaching a charger in the hottest hour can make the whole trip slower, or it might be impossible. In networks without FIFO, waiting can be part of the fastest plan~\cite{orda1990shortest}, so a more accurate planner must treat \emph{waiting as a decision}. The search space also becomes larger because we have (place $\times$ battery $\times$ time of day), so it is harder to find the best plan quickly. We compare the closest work using the five things that the problem needs (Table~\ref{tab:related}): hourly temperature, heat that slows charging, waiting as a decision, an exact search, and a hot-climate setting.
+Range of an EV trip is temperature dependent. Cabin air conditioning in the EV further reduces the trip range~\cite{hamwi2022kuwait}. Fast charging of the EV battery takes more time in higher ambient temperatures~\cite{krama2026qatar}. Thus, waiting to charge the battery in lower ambient temperatures can make the EV trip possible. Hence, EV network flows, under hourly heat, do not satisfy the FIFO property~\cite{orda1990shortest}. This means the search space increases to (location $\times$ battery state $\times$ time of day) of the route. Table~\ref{tab:related} lists the literature on this topic and compares them with respect to: inclusion of hourly temperature, charging in high ambient temperature, waiting times, exact search algorithm, and high temperature routing.
 
 \begin{table}[t]
-\caption{The closest work compared on the five things the problem needs. \yes: covered; \no: not covered; ?: not stated in the parts we read.}
+\caption{Table~\ref{tab:related} summarizes existing literature on the five dimensions of the problem, where \yes\ means considered, \no\ means not considered and ? means can't tell.}
 \label{tab:related}
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{L{34mm}ccccc >{\raggedright\arraybackslash}X}
 \toprule
-Closest work & \shortstack{Hourly\\heat} & \shortstack{Heat slows\\charging} & Wait & Exact & Hot & What it solves; \emph{where it stops} \\
+Closest work & \shortstack{Hourly\\heat} & \shortstack{Heat slows\\charging} & Wait & Exact & Hot & Problem domain; limits \\
 \midrule
-Baum et al.~\cite{baum2019charge} & \no & \no & \no & \yes & \no & EV route with charging stops. \emph{Energy and charging do not change with time.} \\
-Zhang et al.~\cite{zhang2025longhaul} & \no & \no & \no & \no & \no & Long-haul route and charging. \emph{Heat by place only; cold climate; heuristic.} \\
-Aghalari et al.~\cite{aghalari2023fastcharger} & \no & \yes & \no & \no & \no & Charger locations and fleet routes. \emph{One fixed temperature; cold climate.} \\
-Osorio-Casta\~neda et al.~\cite{refrigerated2025} & \yes & \no & \yes & ? & ? & Delivery route with hourly cooling. \emph{No charging stops.} \\
-Lera-Romero et al.~\cite{tdevrptw2020} & \no & \no & \yes & \yes & \no & Fleet routes, speed changes with time. \emph{Time effect from traffic, not heat.} \\
+Baum et al.~\cite{baum2019charge} & \no & \no & \no & \yes & \no & EV routing with intermediate charging stops \\
+Zhang et al.~\cite{zhang2025longhaul} & \no & \no & \no & \no & \no & Long route stop allocation with temperature variation \\
+Aghalari et al.~\cite{aghalari2023fastcharger} & \no & \yes & \no & \no & \no & Route and charge stop allocation; constant temperature in a cold region \\
+Osorio-Casta\~neda et al.~\cite{refrigerated2025} & \yes & \no & \yes & ? & ? & Routing with hourly ambient cooling, no stops; \\
+Lera-Romero et al.~\cite{tdevrptw2020} & \no & \no & \yes & \yes & \no & Fleet routing with variable traffic velocity; temperature effects ignored. \\
 \midrule
 \textbf{Ours} & \yes & \yes & \yes & \yes & \yes & One EV trip in hourly heat. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Exact EV routing.} The CHArge planner of Baum et al.~\cite{baum2019charge} is one of the strongest exact planners. It chooses the route the stops and how much to charge, using realistic charging curves, and it answers queries on networks the size of a country in seconds. But nothing in it depends on the time of the day, so it cannot model heat. The authors list costs that change with time, and waiting at stations, as future work. Our baseline P1 stands for this kind of planner.
+\textbf{EV routing methods.} One of the strongest exact methods is the CHArge planner of Baum et al.~\cite{baum2019charge}. It determines route and stop locations as well as charge levels of the EV battery, considering the level-dependent charge rates. It solves the problem on large national scale networks in a matter of seconds. It doesn't consider the time of day. Hence, it can't incorporate the effect of heat on driving and charging. Authors identify more features, like time-dependent charge rates and wait times, to be considered in future work. We refer to these as P1.
 
-\textbf{Temperature-aware EV routing.} Zhang et al.~\cite{zhang2025longhaul} and Aghalari et al.~\cite{aghalari2023fastcharger} both modeing temperature, but in cold climates and without introducing time. Zhang uses an average temperature for each road segment, and Aghalari uses one value for each problem. Only Aghalari lets the temperature change the charging speed, and both use metaheuristics, so there is no guarantee that the plan is optimal. The work of Osorio-Casta\~neda et al.~\cite{refrigerated2025} on refrigerated vehicles is the only one that introduces hourly temperature and waiting. However, there the heat affects the cooling of the cargo, and there are no charging stops to plan.
+\textbf{Temperature aware EV routing.} Zhang et al.~\cite{zhang2025longhaul} and Aghalari et al.~\cite{aghalari2023fastcharger} integrate the effect of cold temperature on charging and travel time, though the travel times do not change on each link. Zhang takes average segment temperature. Aghalari uses segment temperature variations to model temperature dependent charging times. Meta-heuristics are used to find solutions in both papers. Osorio-Casta\~neda et al.~\cite{refrigerated2025} represent travel time variation of a refrigerated vehicle with temperature, but do not consider choice of stop locations to charge.
 
-\textbf{Time-dependent routing with waiting.} Lera-Romero et al.~\cite{tdevrptw2020} solves time-dependent EV routing problem with branch-cut-and-price. In their model the travel time and battery use change with the time of the day. But this comes mainly from traffic, the charging speed does not depend on temperature, and they plan a fleet for customer time window, not one long trip. Some consumer route planners change the expected energy used for the weather, but they plan for one departure time and do not consider waiting as a decision.
+\textbf{Time-dependent routing with wait times.} Lera-Romero et al.~\cite{tdevrptw2020} use a branch, cut and price algorithm to route a fleet of electric vehicles considering time dependent variations in both vehicle's state of charge and road travel times. Again, charging power is independent of temperature. They also address only fleet routes with time windows constraint.
 
-\textbf{The gap.} We did not find any work that combines hourly temperature, charging that depends on heat, waiting as a decision and exact search for a single EV trip. We also did not find a test of such a planner in a hot climate on real data. Our planner fills this gap.
+Many consumer routing services consider forecasted ambient temperatures, although waiting is typically not considered.
+
+There is no prior literature dealing with routing of an EV with temperatures varying, intermediate waits and exact determination of optimal paths, let alone evaluating such a model in a field trial in high temperature conditions. Hence we present such a model.
 
 %-------------------------------------------------------------------------------
 \section{Method}
 \label{sec:method}
 %-------------------------------------------------------------------------------
-Our planner search over \emph{place, battery and time}. Waiting is considered an action like driving and charging, and A* search finds the fastest plan in this space without losing any plan.
+Waiting, as well as moving and charging, is handled in a unified manner in the search to determine the path with shortest travel time with the state of charge in a given state, using the A* algorithm.
 
 \subsection{States and actions}
-A state is represented as $(v,b,t)$: the car is  $v$, with battery $b$ in steps of 0.1\% of $B$, at clock time $t$. The search starts at $(s,b_0,t_0)$, and a goal is any state $(d,b,t)$ with $b\ge r$. The cost of a plan is the time since departure, so cheapest plan is the one that arrives first. (Figure~\ref{fig:actions}):
+The state of an EV at place $v$ is given by $(v,b,t)$ where state of charge is given as percentage of max capacity $B$ by $b/10$. The starting state is given by $(s,b_0,t_0)$. The target state is of the form $(d,b,t)$ with $b\ge r$. Of all such target states, we first find the earliest arrival time target state. (Figure~\ref{fig:actions}).
 \begin{itemize}
-\item \emph{Drive} an edge $(v,u)$: new state $(u,\,b-e,\,t+\tau(v,u))$. It is allowed only if $b-e\ge r$.
-\item \emph{Charge} at a charger $v\in C$ to a target $b'>b$: the new state is $(v,\,b',\,t+\Delta)$.
-\item \emph{Wait} $w$ minutes at a charger or at the origin: the new state is $(v,\,b,\,t+w)$. Waiting at the origin is the same as choosing a later departure time.
+\item EV state changes from $(v,b,t)$ to $(u,\,b-e,\,t+\tau(v,u))$ as it traverses edge $(v,u)$, if state of charge remains $\ge r$.
+\item To increase EV state of charge $b$ to $b'$ at a charger $v\in C$, the EV state is updated to $(v,\,b',\,t+\Delta)$.
+\item To wait at charger $v$ or starting location for duration $w$, the EV state is updated to $(v,\,b,\,t+w)$.
 \end{itemize}
 
 \begin{figure}[t]
@@ -136,53 +145,52 @@ A state is represented as $(v,b,t)$: the car is  $v$, with battery $b$ in steps 
 \node[note] at ($(c.east)+(0.15,0)$) {$\Delta$ uses $p(b,T)$ at the hours of charging};
 \node[note] at ($(w.east)+(0.15,0)$) {no energy; it moves the hour of the next action};
 \end{tikzpicture}
-\caption{The three actions from a state (place, battery, clock time). Heat changes the cost only through the clock time of an action, so waiting changes the cost of every action after it.}
+\caption{State is represented by (place, battery, clock time). Waiting is incorporated by increasing the clock, although this would increase the cost of any subsequent action.}
 \label{fig:actions}
 \end{figure}
 
 \subsection{How heat enters the model}
-The temperature at hour of an action decides its cost, so the same action has a different cost at
-different hours.
+The temperature at each hour changes the costs of each action.
 
-\textbf{Driving energy.} The driving time $\tau(u,v)$ is fixed by the road, and heat will only changes energy $e$ that the drive uses. The car uses 0.17\,kWh per km at 110\,km/h, multiplied by energy factor $\varphi$ that depends on the temperature: 1.0 at 20--25\,$^\circ$C, 1.04 at 35\,$^\circ$C, 1.065 at 40\,$^\circ$C and 1.085 at 44\,$^\circ$C. The hot side follows the shape of Kuwait data~\cite{hamwi2022kuwait}, but we scale it down a little bit to highway speed, because at high speed the air-conditioning is a small part of the load. Below 20\,$^\circ$C the cabin heater will add load~\cite{iora2019}, so $\varphi$ goes up in the cold (1.09 at 10\,$^\circ$C). This will matter on winter day. A drive can take hours, so we average $\varphi$ over temperatures that the car meet during the drive, in 5-minute pieces, starting at the time the car leaves
+The time to travel $\tau(u,v)$ is constant; however, energy used for driving $e$ depends on temperature. For driving at 110\,km/h with energy use of 0.17\,kWh/km, we multiply by energy factor $\varphi$. For 20--25\,$^\circ$C, 35\,$^\circ$C, 40\,$^\circ$C and 44\,$^\circ$C, $\varphi$ is 1.0, 1.04, 1.065 and 1.085 respectively. This reflects the variation with temperature of energy use in Kuwait~\cite{hamwi2022kuwait}, although slightly less as at higher speeds energy used for operating the vehicle's air conditioning is negligible. Below 20\,$^\circ$C, some energy is used to heat the vehicle and $\varphi$ is taken as 1.09 at 10\,$^\circ$C~\cite{iora2019}. To account for more average conditions on a long journey, we compute the average of 5 minute temperature intervals from departure.
 
 \textbf{Charging speed.} Charging from $b$ to $b'$, starting at time $t$, takes
 \[
 \Delta=\sum_{k=b}^{b'-1}\frac{B/100}{p\bigl(k,\,T(v,t_k)\bigr)},
 \]
-where $t_k$ is the time when percent $k$ is charge enough. The power $p$ is the car charging curve multiply by the charger heat derating. The car takes 150\,kW below 80\% and then goes down to 40\,kW at 100\%. The charger give it's full power up to 40\,$^\circ$C~\cite{abb2023terra360}, and then its power goes down to 0.51 of full power at 50\,$^\circ$C. This is the ratio of 86 to 169 minutes for the same charge in winter and in extreme summer in Qatar~\cite{krama2026qatar}.
+$t_k$ is the time when percent $k$ is charged. The charging curve of the car is power $p$ adjusted for temperature. Below 80\% charge, the car takes 150\,kW, and above 80\% charge, the power drops gradually to 40\,kW at 100\%. Up to 40\,$^\circ$C, charger power is constant~\cite{abb2023terra360}, and it drops gradually to 51\% of maximum at 50\,$^\circ$C. This drop is comparable to the charging time variation in Qatar's summer and winter of 169 and 86 minutes respectively~\cite{krama2026qatar}.
 
-\textbf{Rounding.} We rounded the energy up to 0.1\% of the battery and the time up to 15 minute slots, so a plan never promise more than the model gives. The battery step is small because each road piece is rounded on its own. With a step of 1\%, a 381\,km leg made of 14 road pieces gets 5 to 9 extra percentage points from rounding, and then it looks too long.
+To represent energy as the percentage of the battery to the first decimal place and travel time in increments of 15 minutes, we round each parameter up accordingly. With 1\% battery steps, this would affect the state of charge up to 9\% on route segments, as demonstrated on a 14 leg 381\,km trip.
 
 \subsection{Why waiting must be an action}
 \label{sec:why-wait}
-On the Riyadh to Jeddah road without Tesla planned chargers, the gap from Al Quwayiyah charger (km 147) to the next charger at Zalim (km 528) is 381\,km. A car that leaves Al Quwayiyah with a full battery can use at most 90\% before it reaches the reserved. With the real ERA5 temperatures of 23 July 2025, crossing the gap uses 94.1\% of the battery if the car leaves at 14:00, 92.2\% at 18:00, 90.7\% at 21:00 and 89.9\% at 22:15. So 22:15 is the first safe hour. A planner without waiting that reaches Al Quwayiyah in the afternoon can only drive on, because the battery is already full and charging cannot help in this case. Driving on break the reserve, so this planner can only report \emph{no plan}. Our planner charges, waits until 22:15 and then crosses (Figure~\ref{fig:waits}).
+If Tesla's planned Supercharger is excluded, no charger is available on Riyadh--Jeddah highway, between the Al Quwayiyah charger (km 147) and the Zalim charger (km 528). A fully charged car starting at Al Quwayiyah can use at most 90\% of its battery capacity to reach the next charger. Using July 23, 2025 ERA5 temperature profile, the car would require 94.1\%, 92.2\%, 90.7\% and 89.9\% of its battery capacity for departure at 14:00, 18:00, 21:00 and 22:15, respectively. Therefore, departure is possible at the earliest at 22:15. A plan that doesn't allow for waiting at Al Quwayiyah will find no solution as on departure the battery would already be fully charged. Our algorithm would allow the car to wait at Al Quwayiyah until 22:15 (Figure~\ref{fig:waits}).
 
-When the costs do not change with the hour, arriving earlier is never worse (FIFO), so waiting will never help, and planners leave it out. Hourly heat breaks FIFO: being at Al Quwayiyah at 22:15 is better than being at 15:45. A planner that cannot wait never reaches the 22:15 state. Also, the usual FIFO shortcut, which removes a later arrival at a place that was already visited, would throw this state away. So waiting must be an action, and the time must be part of the state. With our numbers, waiting help only when a leg is close to the car range. The range from 100\% to the reserve is 397\,km at the best temperature and about 365\,km at 44\,$^\circ$C.
+In the absence of any travel time differences for different times of the day, there is no value in arriving early (FIFO). Thus plans do not allow for waiting. However, since the air temperature changes through the day, the FIFO property is violated. Here, arrival at Al Quwayiyah is optimal at 22:15 rather than 15:45. A planning algorithm would never suggest waiting in this case. Further, elimination of previous locations to accelerate progress toward the destination would also restrict the option to wait. Thus waiting must be included as an alternative path in the network search. In this context, waiting is appropriate only on a leg which is close to the vehicle range, which is 397\,km at best, and 365\,km at 44\,$^\circ$C.
 
 \subsection{A* search with \texorpdfstring{$h_2$}{h2}}
-A* expands states in the order of $g+h$, where $g$ is the time in minutes since $t_0$ and $h$ is a lower bound on the minutes still needed. We use
+Using $g$ as time elapsed from $t_0$, and $h$ as estimated remaining time in the shortest path from the current node to destination, the state space is expanded in order of increasing value of $g+h$ in the A* algorithm. Here we use:
 \[
 h_2(v,b)=D(v)+\frac{\max\bigl(0,\;E_{\min}(v)-(b-r)\,B/100\bigr)}{P_{\max}}.
 \]
-In simple words, from $v$ the car must always drive for at least $D(v)$ minutes, which is driving time of the fastest route to $d$. It also need at least $E_{\min}(v)$ energy, which is the energy of the route with the least energy at the best temperature ($\varphi=1$). The part of this energy that the battery cannot give above the reserve must be charged, and no charger is faster than $P_{\max}=150$\,kW at any temperature. We computed $D$ and $E_{\min}$ with two backward Dijkstra runs from $d$, once before the search.
+Here, $D(v)$ is the travel time on the shortest path from $v$ to $d$. $E_{\min}(v)$ is the minimum energy required to travel from $v$ to $d$ on the shortest path with energy factor $\varphi=1$. The vehicle can be either charged up to its maximum capacity to reach $d$, or use part of its current charge. Charging is limited to 150\,kW maximum power, $P_{\max}$. We precalculate values of $D$ and $E_{\min}$ using backwards Dijkstra from $d$.
 
 \begin{claim}
 \label{claim:h2}
-$h_2$ is admissible and consistent at every clock time, so A* with $h_2$ return fastest plan in the model.
+$h_2$ is admissible and consistent at any point in time. Therefore, the plan with the shortest time is generated by A* using heuristic $h_2$.
 \end{claim}
-\noindent\textit{Proof sketch.} \emph{Admissible:} any plan from $(v,b,t)$ drive some route to $d$. This takes at least $D(v)$ minutes and use at least $E_{\min}(v)$ energy, because $\varphi\ge 1$ at every temperature. The plan start with $(b-r)B/100$ usable energy and must end above the reserved, so it must charge the rest, at no more than $P_{\max}$. Waiting will only add time. \emph{Consistent:} a drive lower $D$ by at most its time (a property of Dijkstra distances), and it lowers the battery by at least edge part of $E_{\min}$, so the charging never goes down. A charge from $b$ to $b'$ lower the charging term by $(b'-b)B/100/P_{\max}$, and this is at most its time. A wait does not change $h_2$. All action costs are positive and the state space is finite (because of the 48\,h limit), so A* graph search with a consistent heuristic returns optimal plan~\cite{russell2020aima}. The full proof is in Appendix~\ref{app:proofs}. $\square$
+\noindent\textit{Proof Sketch:} \emph{Admissibility:} Any feasible plan from the state $(v,b,t)$ reaches the destination $d$ while traveling a minimum time of $D(v)$ and expending battery energy of at least $E_{\min}(v)$ (since $\varphi$ is at least 1, for all temperatures). Battery energy of $(b-r)B/100$ is initially expended. The destination state $d$ can only be reached by expending energy more than $r$, so the vehicle must be charged to $d$. The rate of charge, wait states etc, cannot be improved upon as the vehicle can only charge at power up to $P_{\max}$. Wait states only increase driving times. \emph{Consistent:} A drive reduces battery energy by at least the energy required to traverse an edge, while the value of $D$ is reduced by at most the time of the edge. Wait actions have no effect on $h_2$. Since all actions have positive cost and the state space is finite (with 48\,h limit), search using A* with consistent heuristic is optimal~\cite{russell2020aima}. Proof of the claim is detailed in Appendix~\ref{app:proofs}. $\square$
 
-\textbf{Step sizes.} The battery is in step of 0.1\% and the time is in 15 minute slots. Charge targets are 50, 60, \dots, 100\%. Wait are 15, 60 and 120 minutes. A 15 minute wait is one slot, so every later slot can be reached, and the longer waits let a long wait take only a few steps. A plan can last at most 48\,h, so the search ends even when no plan exists. ``Optimal'' means optimal within these steps.
+\textbf{Step Size:} Time is discretized in steps of 15\,min, battery state in steps of 0.1\%. Target state charges are 50, 60, \dots, 100\%. Wait times are 15, 60, and 120\,min. Multiple wait states can be combined to represent longer waits. Search space is finite as search is restricted to plans of duration $<$\,48\,h. Here `optimal' plan corresponds to the plan with shortest duration given wait times and target charges available.
 
 \subsection{A pruning rule that is safe without FIFO}
-Without pruning, the search visit the same place many times and with different battery level. Classic FIFO rule will skip a state if the same place was already reached \emph{earlier} with at least as much battery. This is wrong in our problem, because the earlier arrival may be forced to drive in the heat. We use two rules that never lose a plan.
+Pruning is necessary; otherwise, search may end up revisiting various places, each with a different battery charge. With FIFO rules, previously visited state with same location and charge equal to or greater than the current charge is ignored. Some states with less battery charge allow for a faster journey, so we should also look at the temperature of states. Thus we have two pruning rules.
 
-\textbf{At places where the car can wait} (chargers and the origin), we skip $(v,b,t)$ if $(v,b',t')$ was already expanded with $t'\le t$ and $b'\ge b$. The earlier visit can wait until $t$, and then it is at the same place at the same time with at least as much battery, so it can do everything later visit can do. This need charging itself to be FIFO, which means that starting a charge later never finishes it earlier. We checked that this is true on the real temperatures, every 5 minutes and at every battery level. States reached by waiting are never skipped, because they are how the earlier visit continues.
+At charging locations, if $(v,b',t')$ with $t'\le t$ and $b'\ge b$ has been previously visited, then $(v,b,t)$ is pruned. First vehicle being at location $v$, at time $t'$ with battery charge level $b'$ ($b'\ge b$) can wait at location $v$ until time $t$ and there will be more charge left in the battery than the vehicle at state $(v,b,t)$. For this rule, charging was checked to be FIFO for each 5\,min interval and each battery charge level.
 
-\textbf{At places where the car cannot wait} (road junctions), we skip $(v,b,t)$ only if $(v,b',t)$ with $b'\ge b$ was reached at the \emph{same} time $t$. From there only drives are possible, and the energy of a drive depends only on the clock, so the fuller state can do everything the other one can. This is important on the long trips. Between two chargers, one junction at one time was otherwise reached with up to 812 different battery levels, through slightly different routes in city road networks. On Jeddah--Dammam, leaving at noon on the winter day, this rule reduces the search from 3.3 million states to 32,600, with the same answer.
+No state can be visited twice at the same time with the same or lower charge level at road junctions, because the next step is drive, and energy used for drive doesn't depend on current state, other than the time of day. This was often the case during long trips. On one occasion, during a winter day trip from Jeddah to Dammam, we visited a single junction with 812 different battery charge levels between two charge stations using different routes through the city road network. Pruning states based on this condition reduced search space from 3.3 million to 32,600, while optimal solution was not affected.
 
-\textbf{Checks.} On 60 random graphs with random heat days, and on the real Riyadh to Jeddah graph at 48 departure, A* with both rules return an exact same cost as uniform-cost search without $h_2$ and as search without any pruning. No step broke consistency.
+\textbf{Validation:} For 60 randomly generated graphs with varying temperature profiles, and the Riyadh to Jeddah graph with 48 departure times, uniform cost search (with no pruning), uniform cost search with $h_2$, and search with both pruning rules found paths of identical cost.
 
 %-------------------------------------------------------------------------------
 \section{Experimental setup}
@@ -191,30 +199,30 @@ Without pruning, the search visit the same place many times and with different b
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_network.pdf}
-\caption{The setting: the roads of the six trips (OpenStreetMap motorway and trunk), the 98 DC fast chargers, the six cities, and the air temperature at 15:00 on the summer day (ERA5). Dashed lines are stretches of 370\,km or more without a DC charger on a trip's best stop-to-stop route, with their length. The car's range from 100\% to the 10\% reserve is at most 397\,km, so the 381\,km stretches east of Riyadh and (without Tesla's planned sites) west of Riyadh can be crossed only in the cool hours.}
+\caption{Road graph of the 6 trips (OSM motorways and trunk roads), 98 DC fast chargers, 6 cities and the air temperature at 15:00 on July 23, 2025 (ERA5). Segments $>$\,370\,km with no DC fast chargers on each trip are shown as dashed lines. This EV, with a 100\% to 10\% battery range of at most 397\,km, would be unable to cross the 381\,km segment east (and without Tesla's planned site west) of Riyadh in the hot hours.}
 \label{fig:network}
 \end{figure}
 
-\textbf{Roads.} For each trip we take the motorway and trunk roads of OpenStreetMap~\cite{osm} within 25\,km of its driving route. The whole network has 694 places and 926 road pieces, and each piece has a length and a driving time at 110\,km/h. Each trip is planned on its own corridor.
+\textbf{Roads:} For each trip, we select the sections of motorway and trunk roads within a 25\,km buffer of the trip route from OpenStreetMap~\cite{osm}. There are 694 nodes and 926 links in the entire road network. Lengths of the links and average drive times at 110\,km/h were calculated. We do calculations for each trip in a corridor independently.
 
-\textbf{Chargers.} We collected 163 possible charging sites along the routes from OpenStreetMap, the national operator EVIQ and Tesla's Supercharger list, and we checked them by hand on PlugShare and Google Maps. 98 of them are DC fast chargers: 80 are open, 12 are coming soon, and 6 are sites that Tesla has announced but not opened yet. 93 of them are within 5\,km of the road graph, so we connect them to it. One charger place covers both sides of a divided highway.
+\textbf{Chargers:} We have identified 163 locations of charging stations along the route using OpenStreetMap, Saudi charging company EVIQ, and Tesla Supercharger lists, and verified them with PlugShare and Google Maps. Of these 98 are DC fast chargers, with 80 in operation, 12 as `coming soon' and six planned by Tesla. 93 of these charges are within 5\,km of the road network and we linked them to the network. One charge station is on both sides of a divided highway.
 
-\textbf{Temperatures.} We use ERA5~\cite{hersbach2020era5}, the hourly air temperature at 2\,m on a 0.25$^\circ$ grid, for a hot summer day (23 July 2025) and a winter day (12 January 2025). Each day is a 72-hour table, so long trips can continue into the next days. Each road piece and each charger uses its nearest grid cell, with linear interpolation between hours.
+\textbf{Temperatures:} ERA5~\cite{hersbach2020era5} air temperatures on a 0.25$^\circ$ grid 2\,m above surface on July 23, 2025, representing a summer day, and January 12, 2025, representing a winter day, are utilized. Hourly fields (72 in total) were used to account for trips spanning multiple calendar days. Road segments and charge points are assigned to the closest ERA5 grid point, with linear interpolation applied to find temperatures in between grid points.
 
-\textbf{Car.} The car has a 75\,kWh battery, uses 0.17\,kWh/km at 110\,km/h and 20--25\,$^\circ$C, and charges at up to 150\,kW. Every trip starts with 90\% battery and must keep a 10\% reserve all the time.
+\textbf{Vehicle:} The vehicle has a 75\,kWh battery with energy consumption of 0.17\,kWh/km at 110\,km/h on a 20--25\,$^\circ$C day. Max power level for charging is 150\,kW. The initial state of charge of the battery is assumed to be 90\% with 10\% reserve charge throughout the trip.
 
-\textbf{Trips.} We use six long intercity trips between six Saudi cities, from 736 to 1,328\,km by road (Figure~\ref{fig:network}): Riyadh--Madinah (836\,km), Makkah--Buraydah (934\,km), Riyadh--Jeddah (926\,km), Dammam--Buraydah (736\,km), Madinah--Dammam (1,232\,km) and Jeddah--Dammam (1,328\,km). With today's DC chargers, each of them is possible for our car.
+\textbf{Trips:} We considered six long-distance trips (ranging from 736 to 1328\,km) between six large cities of Saudi Arabia: Riyadh--Madinah (836\,km), Makkah--Buraydah (934\,km), Riyadh--Jeddah (926\,km), Dammam--Buraydah (736\,km), Madinah--Dammam (1232\,km) and Jeddah--Dammam (1328\,km). With current DC fast charging network in Saudi Arabia, our car is capable of making all of these trips.
 
-\textbf{Scenarios.} We plan each trip for each of the 24 departure hours, on both days, and in two charger cases. \emph{Case A} uses all 98 chargers. \emph{Case B} leaves out Tesla's six planned sites, so it is the network that drivers have today. This gives $24\times2\times2=96$ departures per trip and 576 departures in total.
+\textbf{Scenarios:} Trips were scheduled to depart at 24 different hours on each of the two days. There were two charging network scenarios, case A and case B. Case A includes 98 chargers in the network. Case B, which represents the current scenario as of the date of the study, does not include 6 chargers planned by Tesla. Thus $24\times2\times2=96$ trips were planned for each journey, with a total of 576 trips.
 
-\textbf{Planners.} All planners use the same roads, chargers, car and search code. Only what they know and what they are allowed to do is different.
+\textbf{Planners:} All planners in the study used the same vehicle, road network, and search code with various levels of constraints and knowledge.
 \begin{itemize}
-\item \textbf{P1, heat-blind.} It plans as if it is 25\,$^\circ$C everywhere all day, for both driving energy and charging speed, and it cannot wait. It uses the FIFO pruning rule, which is correct under its own assumption. It stands for exact planners with costs that do not change with time~\cite{baum2019charge}.
-\item \textbf{P2, heat-aware, no waiting.} It knows the real hourly temperatures for driving and charging, but it cannot wait. It stands for time-dependent planners without waiting.
-\item \textbf{P3, ours.} It uses the real hourly temperatures, it can wait, and it uses A* with $h_2$ and the safe pruning rules.
+\item P1 assumes a constant global temperature of 25\,$^\circ$C. This planner uses a FIFO pruning strategy. This strategy is only correct for exact planners using static cost functions~\cite{baum2019charge}.
+\item P2 is heat-aware but is unable to incorporate waiting in its plans. It incorporates predicted ambient temperatures into its plans but is unable to defer departure times. Thus, plans generated by P2 can be described as time-varying without wait.
+\item P3 is our proposed planner. In addition to considering temperatures, it waits. P3 implements A* search with $h_2$ heuristic and safe pruning.
 \end{itemize}
 
-\textbf{Replay and outcomes.} We replay every plan, action by action, with the real temperatures. Each departure has one of three outcomes: \emph{safe} (the replay never goes below the 10\% reserve), \emph{below the reserve}, or \emph{no plan} (the planner finds no plan within 48\,h). P2 and P3 plan with the real temperatures, so their replays are exactly the same as their plans. P1 can get a surprise. We also record the trip time in the replay, the number of states the search expands, and the runtime (one core of a laptop, Python).
+\textbf{Replays and outcomes.} We test each plan using actual temperatures encountered on the route. Many of these plans fall below the battery reserve of 10\% or are outright failures (search duration $>$\,48 hours). Planners P2 and P3 take actual temperature as input to generate the plans, so replays are the same as generated plans. For planner P1, actual temperature is not taken into account, so its replays can differ from its generated plans. Trip time and state space of the search as expanded states are reported, as well as the execution time on a single CPU core of a laptop using Python.
 
 %-------------------------------------------------------------------------------
 \section{Results}
@@ -223,14 +231,14 @@ Without pruning, the search visit the same place many times and with different b
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_compare.pdf}
-\caption{How often each planner gives a safe plan on the six trips. Each bar is the 96 departures of one trip (24 hours $\times$ 2 days $\times$ 2 charger cases), and the top row is all 576. Filled means safe under the real temperatures. The text under each title says what the rest of the bar is. P1 always has a plan but often goes below the reserve. P2 is always safe but often has no plan. Ours is safe on all departures except one, which has no safe plan within the 48-hour limit.}
+\caption{Safe plans generated by each planner across 6 different trips. 576 departures in total. Fill in bar indicates a safe plan generated for the given trip using the real temperatures. Below the titles of bar graphs is text that describes remaining parts of the bars. Plans generated by P1 may result in the reserve state of charge of the battery being violated, whereas plans produced by P2 may not even exist. Planner P3, which is the planner proposed in this paper, is able to successfully find a safe plan for all 576 departures except one, in which a safe plan is unable to be found within 48 hours.}
 \label{fig:compare}
 \end{figure}
 
-\subsection{Safety: how often each planner gives a safe plan}
+\subsection{Safety: incidence of successful plan generation}
 
 \begin{table}[t]
-\caption{Outcomes over the 576 departures on the six trips. ``Below reserve'' and ``No plan'' are numbers of departures.}
+\caption{Outcome for 6 trips (576 departures). Columns `Below reserve' and `No plan' contain number of departures.}
 \label{tab:outcomes}
 \centering\small
 \begin{tabular}{lrrrrr}
@@ -244,42 +252,40 @@ P2 heat, no wait & 55.2\% & 0 & 258 & 53\% & 57\% \\
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:compare} and Table~\ref{tab:outcomes} show the main result. Our planner gives a safe plan for 575 of the 576 departures. The one exception is Jeddah--Dammam without Tesla's planned sites, leaving at 14:00 on the winter day. It has no safe plan within the 48-hour limit. Our search is exact, so ``no plan'' from P3 means that no safe plan of 48 hours or less exists. With a longer limit, the fastest safe plan for this departure takes 48.25\,h.
-
-The other planners fail in two opposite ways:
+Figure~\ref{fig:compare} and Table~\ref{tab:outcomes} show the output of each of the planners. For 575 departures our planner found safe plans. The only departure for which our planner failed to produce a safe plan is the departure from Jeddah to Dammam at 14:00 during the winter, if the Tesla charging locations are not considered. Since P3 is an exact search algorithm, for this departure a safe plan of 48.25\,h would have been found if the search time limit was greater than 48 hours. The other planners fail in two different ways.
 \begin{itemize}
-\item \textbf{The heat-blind planner gives plans that are not safe.} P1 always has a plan, but 72\% of its plans go below the reserve under the real temperatures, down to 1.6\% (median 7\%). On the three trips to or from Dammam, which cross a 381\,km stretch without a charger, all 288 plans of P1 break the reserve.
-\item \textbf{The heat-aware planner without waiting often has no plan.} P2's plans are always safe, but on 45\% of departures it finds no plan. On the Dammam trips it has a plan for only 11--27\% of departures, which are the few hours when the long stretch can be crossed without waiting.
+\item The first planner, P1, always yields a plan; however in 72\% of the cases (median value 7\%), when temperature conditions of the real world are considered, the SoC falls below the reserve value. For the 288 departures of the trips to and from Dammam, P1 plans break the reserve since no charger is available for a distance of 381\,km on this route.
+\item On 45\% of the total departures the second planner, P2, fails to generate a plan. On the Dammam trips, P2 produces plans on 11--27\% of departures only during which crossing the 381\,km distance is possible without waiting.
 \end{itemize}
 
-\textbf{Charger cases and seasons.} Without Tesla's planned sites (Case B), the safe share of P2 goes down from 61\% to 49\%, because the Riyadh--Jeddah stretch from Al Quwayiyah to Zalim becomes 381\,km long. Ours stays at 100\%. Winter is not easy either: P1 is safe on only 31\% of winter departures. On the winter day the Riyadh--Jeddah stretch is at 9--19\,$^\circ$C. In the cold, the cabin heater raises the driving energy almost as much as air-conditioning does at 44\,$^\circ$C, and P1's 25\,$^\circ$C assumption also misses this.
+\textbf{Charging conditions and seasonal differences:} If Tesla's charger locations are omitted (Case B), then the safety rate of P2 is reduced from 61\% to 49\% due to the distance of 381\,km between Al Quwayiyah and Zalim. P3 remains 100\% safe. At temperatures of 9--19\,$^\circ$C in winter on the Riyadh--Jeddah road, P1 has a safety rate of 31\%. At 44\,$^\circ$C, cabin cooling with the vehicle's AC is as energy intensive as cabin heating in winter, a factor P1 also fails to consider.
 
 \subsection{Why waiting works}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_waits.pdf}
-\caption{Riyadh--Jeddah without Tesla's planned sites: when and why our planner waits. Top: the temperature on the 381\,km stretch from Al Quwayiyah to Zalim. Bottom: each row is one departure hour from Riyadh. Grey is driving and charging, and green is waiting at Al Quwayiyah. In summer, every departure from 04:00 to 19:00 waits until 22:15, the first hour when the stretch can be crossed with the reserve. P2 has no plan at exactly these 16 hours. In winter the waits end at 07:45 or 09:45, after the coldest hours.}
+\caption{Riyadh--Jeddah without Tesla's planned sites: waiting locations and times for our planner. The top graph is temperature along the 381\,km distance between Al Quwayiyah and Zalim. In the bottom graph each row corresponds to a departure hour from Riyadh. driving and charging sections are shown in grey, and waiting times at Al Quwayiyah in green. All departures between 04:00 and 19:00 in summer wait until 22:15 to cross the section when it becomes safe to do so. No safe plans can be generated for these 16 departure times by P2. Wait times in winter are reduced, with departure from Al Quwayiyah at 07:45 or 09:45, once the ambient temperature increases.}
 \label{fig:waits}
 \end{figure}
 
-Figure~\ref{fig:waits} shows how this works on Riyadh--Jeddah. In summer, every departure from 04:00 to 19:00 reaches Al Quwayiyah when the 381\,km stretch is too hot to cross. Our planner charges there and waits until 22:15, when the stretch is at 36.0\,$^\circ$C and not 43.6\,$^\circ$C like at 15:00, and then it crosses. All 16 departures leave Al Quwayiyah at the same time, so the right hour does not depend on when the driver left home. P2 has no plan at exactly these 16 hours, and P1 drives on and goes below the reserve. In winter the waits end in the morning. Now the cold night is the problem, because the cabin heater raises the energy for the stretch, so the planner waits until 07:45 or 09:45, when the morning is warmer. The planner does not follow a fixed rule like ``travel at night''. It finds the right hour for each trip and season from the temperatures.
+Figure~\ref{fig:waits} illustrates this scenario for Riyadh--Jeddah. During the summer, for departures from Riyadh between 04:00 to 19:00, crossing the 381\,km stretch is dangerous due to the heat. Our algorithm charges and waits until 22:15 when the temperature of the stretch has dropped to 36.0\,$^\circ$C from the 43.6\,$^\circ$C recorded at 15:00, to make the crossing. All 16 departures from Al Quwayiyah occur at the same time, making initial departure time from home irrelevant. P2 is unable to find a plan for any of these 16 departure times. P1 on the other hand decides to proceed, in some cases falling below the SoC reserve. In winter, wait times of the planner are extended to morning hours. Again, this is because the heater must be turned on to traverse the cold stretch, which uses more energy at night. The planner waiting is done for some of these winter departures to avoid travelling during the cold night. Hence the wait may extend up to 07:45 or 09:45. The planner wait hours are calculated using the temperature of the corresponding road section, rather than pre-determined rules such as travelling in the night.
 
-Over all six trips, our planner waits on 257 of the 576 departures, and P2 has no plan on all of them. The median wait is 11.25\,h. In our results, waiting never makes a trip shorter. It changes a trip that is impossible or unsafe now into a safe trip later.
+Out of 576 departures, our planner waits in 257 cases, whereas P2 is unable to find any plan. The median wait time of our planner is 11.25 hours. Waiting, although, does not decrease the duration of a trip, it allows an otherwise unsafe or impossible trip to be undertaken safely.
 
 \subsection{Trip time: does safety cost time?}
 
-Safety would be less useful if it made every trip slower, but it does not:
+Safety does not increase total trip duration:
 \begin{itemize}
-\item \textbf{Compared with P2:} when P2 has a plan (318 departures), ours arrives at \emph{exactly} the same time. Our planner adds waiting only when nothing else is safe.
-\item \textbf{Compared with P1:} P1 arrives earlier than ours on 335 departures, but all of these plans go below the reserve. When P1 is safe, it is never faster than ours. P1 is also wrong about its own arrival time on 248 departures, by up to 45 minutes, because it charges in heat that it did not plan for. In our model, P2 and P3 arrive exactly when they plan.
+\item \emph{Relative to P2:} For 318 departure plans generated by P2, the total duration of the trip remains unchanged in comparison to our planner. Our model introduces wait times only in the interest of safety.
+\item \emph{Relative to P1:} On 335 departures P1 generates a shorter total duration of the plan compared to our planner. However on these departures P1 violates the planning reserve level of safety of the battery. On safe plans P1 is never faster than our planner. On 248 departures P1 underestimates trip duration by up to 45 minutes as it does not model slower charging in hot air.
 \end{itemize}
-Plans without a wait take 7.5--14.25\,h, and the median trip time over all of our plans is 10\,h. Plans with long waits can take much longer, up to 47\,h on Jeddah--Dammam without Tesla's planned sites in winter. This is the real cost of these trips today: there is no faster safe plan, and the other options are a plan that breaks the reserve or no plan.
+Plans without wait durations have trip times of 7.5 to 14.25 hours with our model's median at 10 hours. Longest wait duration plans can exceed 47 hours like on the winter route between Jeddah and Dammam if Tesla planned sites are excluded. At present, there are only three planning options available to execute this trip within the safety limits of the battery: breach the planning reserve, cancel the trip or wait for 47 hours.
 
 \subsection{Algorithm: exactness and speed}
 
 \begin{table}[t]
-\caption{A* with $h_2$ against uniform-cost search (UCS, $h=0$), both with the safe pruning rules, for our planner. The numbers are means over both charger cases, both days and departures at 02:00, 08:00, 14:00 and 20:00. Both searches return the same trip time on every run.}
+\caption{Comparison of our implementation of A* with the $h_2$ heuristic to uniform cost search ($h=0$) for 02:00, 08:00, 14:00, and 20:00 departures for both types of chargers, both days. For each run, both search methods yield identical trip duration.}
 \label{tab:speed}
 \centering\small
 \begin{tabular}{lrrrrr}
@@ -300,39 +306,39 @@ All & 179{,}486 & 9{,}663 & 94.6\% & 12.50 & 0.72 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:speed} compares A* with $h_2$ and uniform-cost search, which explores states only in the order of elapsed time. Both searches always return the same trip time, as Claim~\ref{claim:h2} says, but A* explores 94.6\% fewer states and is about 17 times faster. The heuristic helps most on trips without waits (98\% fewer states on Riyadh--Madinah). It helps least when the plan must wait for many hours, because $h_2$ cannot predict the waiting time.
+Table~\ref{tab:speed} compares the performance of A* with $h_2$, to uniform-cost search (which evaluates nodes strictly in chronological order). Per Claim~\ref{claim:h2}, both produce identical trip durations. However, A* decreases the number of node expansions by 94.6\% and executes 17 times faster than uniform-cost search. This heuristic is best utilized in the absence of travel delays. For example, on the Riyadh--Madinah trip 98\% of the nodes expanded are eliminated. On the contrary, this heuristic is ineffective for trips containing extended wait times since $h_2$ is incapable of evaluating wait times.
 
-Over all 576 runs, our planner takes 0.12\,s (median) and at most 6.7\,s, on one laptop core in Python. P1 and P2 take at most 0.17\,s, because they cannot wait, so their search space is smaller. So planning with time and waiting costs a few seconds at most, which is small compared with a trip of half a day.
+Across 576 runs, our planner executes in 0.12\,s (median) up to 6.7\,s using a single laptop core in Python. P1 and P2 can take up to 0.17\,s, as they do not plan for wait times. Incorporating both waiting and time costs into the model results in planning durations of only a few seconds, compared to the hours of travel.
 
 \subsection{Robustness to the heat model}
-Our heat numbers come from a few published studies. So we scaled both heat effects (the extra driving energy above 25\,$^\circ$C and the charger derating) to 50\% and 150\% of our model and ran everything again. With half the effect, P1 is safe on 39\% of departures, P2 on 66\% and ours on 99.8\%. With 50\% more effect, P1 goes down to 24\%, P2 to 51\% and ours to 76\%. Ours goes down because at 150\% the summer Dammam trips almost never have a safe plan (8 of their 144 departures): even at night the 381\,km stretch is too long. When a safe plan exists, ours finds it at every scale. The order of the planners does not change.
+We adjusted the extra driving energy above 25\,$^\circ$C and the charger derating by 50\% and 150\% from our model to represent different levels of heat effects based on published studies. On the lower end of the effect size, 39\% of departures in P1 are safe, 66\% in P2, and 99.8\% in ours. At the higher effect size, 24\% of departures in P1 are safe, 51\% in P2, and 76\% in ours. The safe rate of our model at the higher effect size is reduced because in summer almost no trips can safely be completed from Dammam (8 out of 144 departures) because the distance of 381\,km is too far to drive at night safely. Regardless of effect size, if a safe path exists, our model always found it. The rank of the three planners remains unchanged in this analysis.
 
 %-------------------------------------------------------------------------------
 \section{Discussion and limitations}
 %-------------------------------------------------------------------------------
-\textbf{What the results mean.} Two things decide if a trip in a hot climate is safe: knowing the hourly heat, and being allowed to wait for it. Knowing the heat (from P1 to P2) removes every unsafe plan, but it leaves 45\% of departures without a plan. Waiting (from P2 to P3) fills this gap, and it costs nothing when it is not needed.
+There are two primary determinants of plan feasibility in extreme heat: prediction of hourly temperatures and the flexibility to schedule wait times. Transitioning from P1 to P2, temperature prediction eliminates many unfeasible plans. Wait times are then used in P2 to create plans (P3).
 
-\textbf{Infrastructure.} The trips depend on single chargers. The three Dammam trips cross a 381\,km stretch without a DC charger (Figure~\ref{fig:network}), which is close to the car's best range of 397\,km. Removing Tesla's six planned sites changes Riyadh--Jeddah into a trip that is possible only at night in summer. A planner like ours can show a charging network operator which gaps matter, and at which hours.
+\textbf{Infrastructure.} Plans are dependent on single charging stations. The 3 Dammam plans depend on a 381\,km charging-station free route (Figure~\ref{fig:network}). Maximum range of the vehicle is 397\,km. Removing the six Tesla locations means summer trips from Riyadh to Jeddah would only be possible at night. A planner such as the one described in this work would allow a charging network operator to identify gaps in its network.
 
 \textbf{Limitations.}
 \begin{itemize}
-\item \emph{Known temperatures.} We plan with the temperatures that really happened. A real planner would use a forecast. Forecasts of highway air temperature are good for one or two days, but they are not exact, so a margin above the reserve would be needed.
-\item \emph{Heat model.} The heat effects come from one study of a car in Kuwait and one study of chargers in Qatar. Our sensitivity test shows that the conclusions hold from half to one and a half times these effects, but a real car and a real charger should be measured.
-\item \emph{Fixed speed and no queues.} The car drives at 110\,km/h, and no planner can drive slower to save energy. Chargers have no queues. We also assume that the car waits at a charger, which in summer means a service area with shade and air-conditioning.
-\item \emph{Discrete steps and time limit.} The plan is optimal only within 15-minute slots, 0.1\% battery steps, charge targets in steps of 10\%, three wait lengths and the 48-hour limit. Finer steps (any charge target, any wait length) could give slightly faster plans.
-\item \emph{Data.} We checked the charger list by hand, but it may miss some sites. Two days of weather and six trips are a small sample of Saudi conditions.
-\item \emph{Baselines.} P1 and P2 stand for planners that ignore heat and planners that cannot wait, but they are not copies of specific published systems.
+\item In this work we use recorded temperature data, in practice forecast data would be used. Highway air temperature estimates are accurate up to several days in advance, so in practice larger margins would be needed to accommodate this forecast.
+\item \emph{Heat model.} Vehicle and charger heat loss is based on single studies conducted in Kuwait and Qatar, respectively. Sensitivity analysis indicates that even with losses 50\% higher than the reported losses in those studies, conclusions would remain unchanged. Actual measurements on both vehicle and charger would be needed for a thorough evaluation.
+\item \emph{Fixed speed and lack of queuing:} The planner cannot generate trips with intermediate speed targets less than 110\,km/h to reduce energy consumption. There are also no charger queues. The vehicle is assumed to wait at a charging station. During summer the waiting station must be shaded and air conditioned.
+\item \emph{Step and time limits:} The trip plan is optimal given step sizes in charge target of 10\% and maximum plan duration of 48 hours, with step wait durations and battery capacity resolution of 15 minutes and 0.1\% respectively. More optimal trip plans could be generated using smaller step sizes in both target charge and wait duration.
+\item \emph{Data:} The list of charging stations was manually checked but some could have been left out. Weather was checked on two days with six trips. Thus more data would be required to analyze potential trip plans in Saudi Arabia.
+\item \emph{Baselines:} Plans that do not model heat are represented by P1 and plans that do not permit waiting by P2.
 \end{itemize}
 
-\textbf{Broader impact.} A planner like ours can make EV trips in hot regions safer, and it can help operators decide where new chargers are needed. But there are also risks. A driver may trust a plan too much: if the forecast is wrong, or a charger is broken or busy, a plan that uses almost all of the usable battery can still leave the driver stranded. Long waits in extreme heat are also not safe for everyone, so a real system should show the margin it keeps and should suggest waiting only at places with shade and air-conditioning.
+\textbf{Wider impacts:} Our system would help to implement safer travel of electric vehicles in hot climates, and assist operators of charging infrastructure with facility location. However, use of such a system may result in travelers being stranded because they could run out of range of their electric vehicle due to out of order charging stations, forecast errors or wait times at the charging station. Traveling on trips with extreme wait times, generated by such a planning system, during very hot weather, should be avoided, unless full shelter from the elements and air conditioning is available at the charging station.
 
 %-------------------------------------------------------------------------------
 \section{Conclusion}
 %-------------------------------------------------------------------------------
-Heat makes the cost of an EV trip depend on the hour, and this breaks the assumption behind exact EV route planners that arriving earlier is never worse. We plan over place, battery and clock time, we make waiting a decision, and we search with A*, a heuristic that is admissible and consistent at every hour, and pruning rules that are safe without FIFO. The result is the fastest plan in the model, and it takes about a tenth of a second to find. On real Saudi roads, chargers and temperatures, our planner gives a safe plan for 99.8\% of departures, while heat-blind planning gives 28\% and a heat-aware planner without waiting gives 55\%. It is also never slower than another planner's safe plan. In future work we want to plan with forecasts and their uncertainty, let the car choose its speed, and add queues at chargers.
+With respect to exact path planners, wait times must be included in plans, because the assumption that early arrival is always better is broken when planning travel on hot days with an EV. We generate plans considering place, state of charge, and time of day, allow waiting, search plans with A*, and use safe pruning. This approach generates the most efficient plan possible given the constraints in about 0.1 seconds. Under real conditions in Saudi Arabia, 99.8\% of plans generated by our system are safe, whereas heat-blind plans are safe in 28\% of cases, and plans that consider heat without waiting are safe in 55\% of cases. The trip time of our plan is also no worse than the trip times of safe plans generated by any other system. In future work we would also represent the speed of the EV as a decision variable, allow forecasts of temperature, and add delays caused by queues at chargers.
 
 \begin{ack}
-This work was done as a course project for CS 220 at KAUST. It received no external funding, and the authors have no competing interests. Road data \copyright\ OpenStreetMap contributors, available under the Open Database License (ODbL). The temperature data contains modified Copernicus Climate Change Service information 2025 (ERA5, via the Copernicus Climate Data Store).
+The current work was completed as a class project for CS 220 at KAUST. No funding was received for this project, and the authors do not have any conflicting interests to disclose. Road data is copyright of OpenStreetMap contributors, and can be accessed via the Open Database License (ODbL). The temperature data includes modified Copernicus Climate Change Service information 2025 (ERA5, from Copernicus Climate Data Store).
 \end{ack}
 
 {\small
@@ -374,8 +380,5 @@ FIFO charging holds when one percent of charging never becomes shorter by more t
 \section{Reproducing the results}
 \label{app:repro}
 The planner needs only Python 3 and its standard library. The data scripts, some experiments and the figures also use the packages in \texttt{requirements.txt} (for example cdsapi, xarray, osmnx, pandas and matplotlib). The planner is \texttt{src/planner.py}; the road graph and the temperatures are loaded by \texttt{src/roadgraph.py} and \texttt{src/temperature.py}. The data is built by \texttt{data/roads/build\_graph.py} (OpenStreetMap through the Overpass API), \texttt{data/chargers/} (the charger list and the hand checks) and \texttt{data/temperature/era5.py} (ERA5 through the Copernicus Climate Data Store API). The charger candidates come from OpenStreetMap, the site list on the EVIQ website (read once) and the list of Saudi sites on supercharge.info. We checked each candidate by hand on PlugShare and Google Maps in a browser, and we did not scrape these two sites. The results come from \texttt{experiments/scenarios.py} (all 1,728 runs, Figure~\ref{fig:compare} and Table~\ref{tab:outcomes}; 302\,s), \texttt{experiments/search\_speed.py} (Table~\ref{tab:speed}) and \texttt{experiments/sensitivity.py} (the robustness test). \texttt{experiments/gate.py} checks that every number in this report matches the result files. All runs used one core of a laptop with an Intel Core i5-1155G7 CPU at 2.50\,GHz and 8\,GB of memory. Earlier tests during the project (for example, A* against UCS on the real graph at 48 departures) took up to 17 minutes each.
-
-\newpage
-\input{checklist.tex}
 
 \end{document}
